@@ -122,6 +122,12 @@ details .inside{padding:2px 14px 12px;color:#c9d6e5;font-size:.9rem}
 
 .tag{display:inline-block;background:#203450;color:#d6e7fa;border-radius:6px;padding:1px 6px;font-size:.74rem;margin:1px 2px 1px 0;white-space:nowrap}
 .tag.fire{background:#3d2014;color:#ffc19c}.tag.holy{background:#2f2d16;color:#fff0a6}.tag.earth{background:#2b2615;color:#e6cf98}
+.tag.water{background:#132a3d;color:#a9d8ff}
+.tag.wind{background:#173328;color:#b4f0cf}
+.tag.shadow{background:#2a2233;color:#cdb8e8}
+.tag.ghost{background:#26283a;color:#d4d8ff}
+.sub-h{margin:18px 0 8px;font-size:1rem;color:#fff}
+#bio2 .cols>details,#bio3 .cols>details{margin:0}
 .tag.solo{background:#173528;color:#a7eac3}.tag.party{background:#2a1f3d;color:#d1b9ff}
 
 /* tables */
@@ -217,7 +223,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
 <nav class="topbar"><div class="wrap bar-inner">
   <div class="brand">GUIA EDDA</div>
   <div class="nav" id="nav">
-    <a href="#norte">Norte</a><a href="#rota">Rota</a><a href="#up">Onde upar</a><a href="#instancias">Instâncias</a><a href="#equip">Equipamentos</a><a href="#build">Build</a><a href="#npcs">NPCs</a><a href="#conta">Conta</a><a href="#comandos">Comandos</a><a href="#fontes">Fontes</a>
+    <a href="#norte">Norte</a><a href="#rota">Rota</a><a href="#up">Onde upar</a><a href="#instancias">Instâncias</a><a href="#bio2">Bio2</a><a href="#bio3">Bio3</a><a href="#equip">Equipamentos</a><a href="#build">Build</a><a href="#npcs">NPCs</a><a href="#conta">Conta</a><a href="#comandos">Comandos</a><a href="#fontes">Fontes</a>
   </div>
   <div class="tools">
     <input id="search" class="search" type="search" placeholder="Buscar: mapa, NPC, item…" aria-label="Buscar no guia">
@@ -475,6 +481,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     </div>
     <details><summary>Taxas de drop, bônus e armadilhas</summary><div class="inside"><div class="cols">
       <div><h4>Biolab 2: Arco Rubi <span class="src wiki">Wiki</span></h4><ul>
+        <li>Guia de farm completo, também para quem está sem equipamento: <a href="#bio2">Biolab 2</a>.</li>
         <li>Os 6 Aprendizes têm <b>2,5%</b> de Fragmento Escarlate, que cai no chão. A Goma de Mascar aumenta a chance.</li>
         <li>A Egnigem Cenia também conta para a Placa 4.</li>
         <li>O Arco Rubi é <b>nível 45</b>. Bônus da arma: <b>Tiro Preciso +20%</b>.</li>
@@ -487,7 +494,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
         <li>Colar Rubi: <b>3.000 fragmentos</b>, nível 70. Com o arco forma conjunto: <b>+20% de dano nas habilidades</b>, ou <b>+40% com o arco +7</b>.</li>
       </ul></div>
     </div>
-    <div class="note red">O Biolab 3 é perigoso. Os monstros são as versões transcendentes de Seyren, Eremes, Harword, Margaretha, Cecil e Kathryne. Entre com grupo preparado.</div>
+    <div class="note red">O Biolab 3 é perigoso. Os guardiões são Seyren, Eremes, Harword, Margaretha, Cecil e Kathryne, e quando nasce o MVP o mapa vira PvP. Entre com grupo preparado: veja <a href="#bio3">Biolab 3: como se preparar</a>.</div>
     <div class="note"><b>Coordenada da Madame Carmine:</b> a Trilha do Iniciante diz <span class="loc">prontera 196,219</span>, mas a página Armas Prismáticas diz <span class="loc">prontera 191,228</span>. O Rekenber também aparece em 196,219. Confira no jogo. <span class="src chk">Conferir</span></div>
     </div></details>
   </article>
@@ -579,7 +586,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
         <li>NPC <b>Rekenber</b> <span class="loc">prontera 196,219</span>. Elmo do topo, nível 90 trans, +3 em todos os atributos.</li>
         <li><b>1.000 Vontades + 5 Frios</b> compra o Espólio da sua classe; 500 Vontades + 3 Frios compra uma caixa aleatória (1 de 16).</li>
         <li>Espólio do <b>Cecil</b> (Atirador de Elite): aumenta o dano de <b>Tiro Preciso, Ataque Aéreo e Assalto do Falcão</b>. Com arma prismática equipada: <b>+5% com a Rubi, +10% com a Safira</b>.</li>
-        <li>A Vontade do Guerreiro cai no Bio3: 20% por jogador, não recebe bônus de drop.</li>
+        <li>A Vontade do Guerreiro cai no Bio3: 20% por jogador, não recebe bônus de drop. Preparação do farm em <a href="#bio3">Biolab 3</a>.</li>
       </ul>
       <p class="smallprint">“Frios” é o nome que aparece na Wiki; confirme o item no NPC. <span class="src chk">Conferir</span></p></div>
     </div>
@@ -652,6 +659,215 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       </ul>
     </div>
   </div>
+</section>
+
+<!-- ===================== BIO2 ===================== -->
+<section class="section" id="bio2">
+  <div class="sec-head"><div><div class="kicker">Guia de farm · antes da Rubi</div><h2>🧪 Biolab 2: o Arco Rubi sem equipamento</h2><p>Para quem ainda não tem Arco Rubi, set Ferlock nem acessórios bons. O <span class="loc">lhz_dun02</span> é o farm solo do <a href="#s06">Arco Rubi</a> (1.000 Fragmentos Escarlates). No fim da seção está quando já vale entrar no <a href="#bio3">Biolab 3</a> em grupo mesmo sem o equipamento.</p></div></div>
+
+  <div class="cards">
+    <div class="card searchable" data-search="bio2 drop fragmento escarlate 2,5% chao goma de mascar bonus de drop">
+      <h4>O que cai <span class="src wiki">Wiki</span></h4>
+      <p class="big">2,5% no chão</p>
+      <ul>
+        <li>Os 6 aprendizes têm <b>2,5%</b> de Fragmento Escarlate, que cai <b>no chão</b>.</li>
+        <li>Aqui não existe rolagem por jogador. Em compensação, <b>todo o drop recebe bônus</b>: Goma de Mascar, Pedras de Rate e as rates do servidor.</li>
+        <li>Não há Vontade do Guerreiro no Bio2. Ela só cai no Bio3.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="quantos abates arco rubi 1000 fragmentos bio2 tempo">
+      <h4>Quanto tempo leva <span class="src int">Interpretação</span></h4>
+      <ul>
+        <li>Os 2,5% são do banco de monstros. Com o drop 2× do servidor, dá <b>cerca de 5%</b>, ou 1 fragmento a cada 20 abates. <span class="src chk">Conferir</span></li>
+        <li><b>Arco Rubi</b> (1.000): cerca de <b>20.000 abates</b>, ou bem menos com Goma ativa o tempo todo.</li>
+        <li>Não troque 500 pela <b>Arca Escarlate</b>: ela dá uma arma aleatória entre 23.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="bio2 ou bio3 comparar grupo sem rubi">
+      <h4>Bio2 solo ou Bio3 em grupo? <span class="src int">Interpretação</span></h4>
+      <ul>
+        <li>No Bio3, quem está no grupo e a até 20 células recebe <b>20% por abate</b> no inventário. Isso é cerca de <b>4× mais</b> que o Bio2 por monstro abatido, e ainda soma Vontades do Guerreiro.</li>
+        <li><b>Bio2</b> é a rota quando você joga sozinho ou não acha grupo.</li>
+        <li>Se um grupo de Bio3 aceitar você, vá. Veja <a href="#bio3-cedo">como ajudar sem equipamento</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Os 6 aprendizes</h3>
+  <div class="table-wrap searchable" data-search="aprendizes egnigem cenia wickebine tres armeyer dinze errende ebecee kavach icarus laurell weinder elemento flecha humanoide medio"><table><thead><tr><th>Aprendiz</th><th>Nv</th><th>Elemento</th><th>Flecha (Atirador)</th><th>Cuidado</th></tr></thead><tbody>
+    <tr><td><b>Egnigem Cenia</b> <span class="muted">(Espadachim)</span></td><td class="lv">58</td><td>Fogo 2</td><td><span class="tag water">Flecha de Cristal</span> (Água)</td><td>Corpo a corpo. Conta para a <b>Placa 4</b> (80 abates, 24 MoEdda).</td></tr>
+    <tr><td><b>Wickebine Tres</b> <span class="muted">(Gatuna)</span></td><td class="lv">62</td><td>Veneno 3</td><td>Neutra / Flecha Afiada</td><td>Rápida e chega perto. Não use Flecha Envenenada nem Sombria.</td></tr>
+    <tr><td><b>Armeyer Dinze</b> <span class="muted">(Mercador)</span></td><td class="lv">66</td><td>Terra 3</td><td><span class="tag fire">Flecha de Fogo</span></td><td>O mais alto da lista. Bate forte de perto.</td></tr>
+    <tr><td><b>Errende Ebecee</b> <span class="muted">(Noviça)</span></td><td class="lv">59</td><td>Sagrado 2</td><td><span class="tag shadow">Flecha Sombria</span></td><td>Pode curar os outros: mate primeiro quando vier em grupo.</td></tr>
+    <tr><td><b>Kavach Icarus</b> <span class="muted">(Arqueiro)</span></td><td class="lv">60</td><td>Vento 2</td><td><span class="tag earth">Flecha de Pedra</span> (Terra)</td><td>Ataca de longe, como você.</td></tr>
+    <tr><td><b>Laurell Weinder</b> <span class="muted">(Mago)</span></td><td class="lv">61</td><td>Fantasma 2</td><td><span class="tag ghost">Flecha Imaterial</span></td><td>Magia de longe. Flecha neutra causa pouco dano em Fantasma.</td></tr>
+  </tbody></table></div>
+  <p class="smallprint">Nível e elemento: Armas Prismáticas. Placa 4: Grupo Éden <span class="src wiki">Wiki</span>. <b>Os 6 são Humanoides de tamanho Médio</b>, então um único encantamento ou carta contra Humanoide vale para o mapa inteiro. Flechas pela tabela de elementos clássica e comportamento pelos monstros originais. Confira com <code>@mi NOME</code> <span class="src int">Interpretação</span>. O MVP do mapa é o <b>Espadachim Egnigem</b> (Nv 79, 428.400 HP, Fogo 2). Ele entra na rotação de MVPs com Aura Verde e <b>não liga PvP</b>. Solo e sem Rubi, deixe-o para quem estiver preparado.</p>
+
+  <div class="cols">
+    <details open class="searchable" data-search="equipamento sem rubi arco aprimoravel refino encantamento humanoide kit aprimoravel capa neutro anel dos orcs carta hidra flechas"><summary>Equipamento sem Rubi, Ferlock nem acessórios</summary><div class="inside"><ul>
+      <li><b>Arco Aprimorável refinado:</b> o refino custa 1 MoEdda por tentativa e a falha não destrói o arco. Suba o máximo que puder antes de começar.</li>
+      <li><b>Arma contra Humanoide:</b> no Bio2, isso cobre 100% dos monstros. É o melhor investimento enquanto você não tem a Rubi. <span class="src int">Interpretação</span></li>
+      <li><b>Kit Aprimorável de defesa</b> refinado e encantado. Na capa, use resistência a <b>Neutro</b> (ataques normais) ou a Fantasma/Sagrado, que são os elementos das magias do Laurell e da Errende. <span class="src int">Interpretação</span></li>
+      <li><b>Anel dos Orcs:</b> é o acessório mais fácil de conseguir. A Batalha dos Orcs (Trans 60+, solo, 1×/dia) roda em paralelo com o farm. Veja a <a href="#s07">etapa 07</a>.</li>
+      <li><b>Flechas:</b> Cristal, Fogo, Sombria, Pedra, Imaterial e uma neutra. Se faltar alguma, a neutra resolve todos menos o Laurell.</li>
+      <li>O arco ocupa as duas mãos, então não há escudo. Compense com poções e distância.</li>
+    </ul></div></details>
+
+    <details open class="searchable" data-search="buffs bio2 goma de mascar pedra de rate pk raca do dia humanoide curandeira colar elo espiritual"><summary>Buffs: aqui a Goma vale a pena</summary><div class="inside"><ul>
+      <li><b>Goma de Mascar</b> (+50% de drop por 30 min): no Bio2, <b>todo o fragmento é drop de chão</b>, então ela vale de verdade. Ela custa 3 Pontos de Voto, vem na Sequência de Votos e na Caixa do Iniciante. Junte e use em sessões longas.</li>
+      <li><b>Pedras de Rate</b> (+5% a +15% de EXP e drop): também ajudam aqui.</li>
+      <li><b>Raça do Dia = Humanoide</b>: +20% de EXP no mapa inteiro. Bom dia para fazer sessão longa.</li>
+      <li><b>Curandeira</b> (Bênção + Agilidade, 1.500z) e, se tiver, o <b>Colar do Elo Espiritual</b> para o Espírito do Caçador. Detalhes na <a href="#bio3">tabela de buffs do Bio3</a>.</li>
+      <li><b>Modo PK</b> (+15% de drop): só se você topa ser atacado por outros jogadores com PK. O Bio2 não vira PvP sozinho. <span class="src int">Interpretação</span></li>
+      <li><b>VIP</b>: <code>@autoloot</code> para não perder fragmento no chão.</li>
+    </ul></div></details>
+  </div>
+
+  <details class="searchable" data-search="outras fontes fragmento comprar ws rubi raro mineracao minerio raro de rubi madame carmine"><summary>Atalhos: comprar e minerar</summary><div class="inside"><ul>
+    <li><b>Comprar:</b> procure Fragmento Escarlate e Rubi Raro com <code>@ws</code>. Zeny da 1ª volta pode virar fragmento.</li>
+    <li><b>Mineração:</b> 2 Minérios Raros de Rubi viram 1 <b>Rubi Raro</b> (Mineração 40, sem limite diário). A Madame Carmine aceita o Rubi Raro 1 por 1 no lugar do fragmento. O minério sai dos veios de Elunium e Oridecon, com Picareta de Prata ou melhor. <span class="src wiki">Wiki</span></li>
+    <li><b>Contratos:</b> a Egnigem Cenia é alvo da Placa 4. Pegue o contrato antes de entrar para juntar MoEdda enquanto farma.</li>
+  </ul></div></details>
+
+  <details open id="bio3-cedo" class="searchable" data-search="bio3 sem rubi sem ferlock sem equipamento iniciante grupo suporte 20 celulas ajudar"><summary>Biolab 3 antes de ter o equipamento</summary><div class="inside"><div class="cols">
+    <div><h4>Por que dá para ir cedo <span class="src wiki">Wiki</span></h4><ul>
+      <li>A rolagem vale para <b>quem está no grupo e a até 20 células</b> do abate, não só para quem mata. Mesmo dando pouco dano, você recebe 20% de Fragmento e 20% de Vontade por monstro.</li>
+      <li>O grupo também não perde nada: cada jogador rola sozinho, até 6 por abate. Um 6º membro não divide o drop de ninguém.</li>
+      <li>Contas no mesmo dispositivo contam como uma só. Não adianta levar o seu segundo personagem.</li>
+    </ul></div>
+    <div><h4>Como ir sem atrapalhar <span class="src int">Interpretação</span></h4><ul>
+      <li><b>Nível:</b> Trans 70+ e Arco Aprimorável bem refinado. Antes disso, um golpe em área da Kathryne pode derrubar você.</li>
+      <li><b>Fique atrás</b> do grupo, sempre dentro das 20 células. Ataque o alvo que o grupo escolheu, com a flecha certa da <a href="#bio3">tabela dos guardiões</a>.</li>
+      <li><b>Leve suas poções</b> e Folhas de Yggdrasil para não depender só do Sacerdote.</li>
+      <li><b>Avise que está sem Rubi.</b> Muitos grupos aceitam porque você não diminui o drop deles.</li>
+      <li>Quando o MVP nascer e o mapa virar PvP, saia primeiro. Sem equipamento você é o alvo mais fácil.</li>
+      <li>Com 1.000 fragmentos, pegue o <b>Arco Rubi</b> e siga o <a href="#bio3">guia completo do Bio3</a> rumo ao Colar.</li>
+    </ul></div>
+  </div></div></details>
+
+  <details class="searchable" data-search="ordem sugerida sem rubi rotina diaria"><summary>Rotina sugerida até o Arco Rubi</summary><div class="inside"><ol>
+    <li>Todo dia: <b>Batalha dos Orcs</b> até ter o Anel dos Orcs.</li>
+    <li>Procure grupo para o <b>Bio3</b>. Se achar, farme lá.</li>
+    <li>Sem grupo: <b>Bio2 solo</b>, com Goma de Mascar e o contrato da Placa 4 ativos.</li>
+    <li>Use o zeny que sobrar para comprar fragmentos ou Rubi Raro com <code>@ws</code>.</li>
+    <li>Com 1.000 fragmentos: <b>Arco Rubi</b> na Madame Carmine <span class="loc">prontera 196,219</span>.</li>
+  </ol><p class="smallprint">Ordem montada por este guia <span class="src int">Interpretação</span>.</p></div></details>
+</section>
+
+<!-- ===================== BIO3 ===================== -->
+<section class="section" id="bio3">
+  <div class="sec-head"><div><div class="kicker">Guia de farm</div><h2>🧪 Biolab 3: como se preparar</h2><p>O <span class="loc">lhz_dun03</span> rende ao mesmo tempo o <b>Fragmento Escarlate</b> (<a href="#s06">Colar Rubi</a>) e a <b>Vontade do Guerreiro</b> (<a href="#s09">Espólio do Cecil</a>). Esta seção reúne o que levar, quais buffs usar, como lidar com cada guardião e o que fazer quando nasce o MVP.</p></div></div>
+
+  <div class="cards">
+    <div class="card searchable" data-search="bio3 drop fragmento escarlate vontade do guerreiro frio dos mortos arca escarlate 20% 7,5% rolagem">
+      <h4>O que cai <span class="src wiki">Wiki</span></h4>
+      <p class="big">20% + 20% por jogador</p>
+      <ul>
+        <li><b>Fragmento Escarlate:</b> 20% por jogador (direto no inventário) + 7,5% no chão.</li>
+        <li><b>Vontade do Guerreiro:</b> 20% por jogador, direto no inventário.</li>
+        <li>Os dois rolam <b>no mesmo abate</b>: você farma Colar e Espólio juntos.</li>
+        <li>MVPs do Bio: <b>Frio dos Mortos</b> 50% e <b>Arca Escarlate</b> 2,5%.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="rolagem por jogador 20 celulas 6 jogadores mesmo dispositivo solo goma nao afeta">
+      <h4>Regras da rolagem <span class="src wiki">Wiki</span></h4>
+      <ul>
+        <li>Vale para quem está <b>no grupo, no mesmo mapa e a até 20 células</b> do monstro. Quem só dá suporte também rola.</li>
+        <li>Máximo de <b>6 jogadores</b> por abate. Solo também funciona.</li>
+        <li>Contas no <b>mesmo dispositivo</b> contam como uma só (bloqueio por Gepard + IP).</li>
+        <li>A rolagem por jogador <b>não recebe bônus de drop</b>. Goma, Pedras de Rate e PK só aumentam o drop do chão.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="quantos abates colar rubi 3000 espolio 1000 vontades frios conta">
+      <h4>Quanto tempo leva <span class="src int">Interpretação</span></h4>
+      <ul>
+        <li>Cada abate dá, em média, <b>0,2 Fragmento + 0,2 Vontade</b> para você, mais a sua parte do chão.</li>
+        <li><b>Colar Rubi</b> (3.000): cerca de <b>15.000 abates</b> perto de você.</li>
+        <li><b>Espólio</b> (1.000 Vontades): cerca de <b>5.000 abates</b>. Quando o Colar ficar pronto, as Vontades do Espólio também estarão.</li>
+        <li>Os <b>5 Frios dos Mortos</b> só vêm dos MVPs. Se demorar, procure com <code>@ws</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h">Os 6 guardiões</h3>
+  <div class="table-wrap searchable" data-search="guardioes seyren windsor eremes guile harword howard alteisen margaretha sorin cecil damon kathryne keyron elemento raca flecha"><table><thead><tr><th>Guardião</th><th>Nv</th><th>Elemento · Raça</th><th>Flecha (Atirador)</th><th>Cuidado</th></tr></thead><tbody>
+    <tr><td><b>Seyren Windsor</b> <span class="muted">(Cavaleiro)</span></td><td class="lv">91</td><td>Fogo 3 · Demônio</td><td><span class="tag water">Flecha de Cristal</span> (Água)</td><td>Corpo a corpo e bate forte. Mantenha distância.</td></tr>
+    <tr><td><b>Eremes Guile</b> <span class="muted">(Mercenário)</span></td><td class="lv">87</td><td>Veneno 4 · Demônio</td><td>Neutra / Flecha Afiada</td><td>Pode sumir e reaparecer ao seu lado. Não use Flecha Envenenada nem Sombria.</td></tr>
+    <tr><td><b>Harword Alteisen</b> <span class="muted">(Ferreiro)</span></td><td class="lv">83</td><td>Água 4 · Humanoide</td><td><span class="tag wind">Flecha de Vento</span></td><td>Pode atordoar em área quando chega perto.</td></tr>
+    <tr><td><b>Margaretha Sorin</b> <span class="muted">(Sacerdotisa)</span></td><td class="lv">90</td><td>Sagrado 3 · Humanoide</td><td><span class="tag shadow">Flecha Sombria</span></td><td>Cura os outros guardiões e pode silenciar. <b>Mate primeiro.</b></td></tr>
+    <tr><td><b>Cecil Damon</b> <span class="muted">(Caçadora)</span></td><td class="lv">82</td><td>Vento 3 · Humanoide</td><td><span class="tag earth">Flecha de Pedra</span> (Terra)</td><td>Ataca de longe: o alcance não protege você dela.</td></tr>
+    <tr><td><b>Kathryne Keyron</b> <span class="muted">(Bruxa)</span></td><td class="lv">92</td><td>Fantasma 3 · Humanoide</td><td><span class="tag ghost">Flecha Imaterial</span></td><td>Magias em área de longe. <b>Flecha neutra não causa dano em Fantasma 3</b>: troque a flecha antes.</td></tr>
+  </tbody></table></div>
+  <p class="smallprint">Nível, elemento e raça: Armas Prismáticas <span class="src wiki">Wiki</span>. A Wiki também diz que o mapa passou de 6 para 12 guardiões. Flechas pela tabela de elementos clássica do RO e comportamento pelos monstros originais: confira com <code>@mi NOME</code> <span class="src int">Interpretação</span>. Os guardiões são as versões de 2ª classe. Os MVPs (Lorde Seyren, Algoz Eremes etc.) são os transcendentes e alguns trocam de elemento: o <b>Mestre-ferreiro Harword MVP é Terra 4</b> (use Fogo), e os outros sobem para nível 4 do mesmo elemento.</p>
+
+  <div class="cols">
+    <details open class="searchable" data-search="equipamento bio3 arco rubi colar capa neutro raydric ferlock anel orcs arma humanoide demonio encantamento hidra flechas aljava nivel minimo"><summary>Equipamento: o que levar</summary><div class="inside"><ul>
+      <li><b>Nível:</b> a Wiki libera o farm a partir do Trans 60+. Para farmar com conforto, chegue com o <b>Arco Rubi refinado</b> e perto do 70+. Solo, espere ter o set Ferlock (90+). <span class="src int">Interpretação</span></li>
+      <li><b>Arma:</b> Arco Rubi (+20% no Tiro Preciso). Antes dele, o Arco Aprimorável refinado e encantado.</li>
+      <li><b>Raça:</b> 4 dos 6 guardiões são <b>Humanoides</b> e 2 são <b>Demônios</b>. Ao encantar a arma (Linha 1 sorteia a raça), Humanoide é a mais útil aqui. Carta contra Humanoide no arco também serve. <span class="src int">Interpretação</span></li>
+      <li><b>Sem escudo:</b> o arco ocupa as duas mãos, então a redução por raça do escudo não está disponível. A defesa vem de armadura, capa e acessórios.</li>
+      <li><b>Capa contra Neutro</b> (encantamento de resistência ou Carta Raydric): no RO os ataques normais dos monstros são Neutros. <span class="src int">Interpretação</span></li>
+      <li><b>Set Ferlock</b> (90+): HP e SP +15%, velocidade +20% e, com o Chapéu, recupera parte do dano em HP e SP. Ajuda muito a sobreviver.</li>
+      <li><b>Acessórios:</b> Anel dos Orcs (DES, selo de Distância). O Colar Rubi é a meta. Quando chegar, forma conjunto com o arco.</li>
+      <li><b>Flechas:</b> leve as 5 elementais da tabela e uma neutra. Use <code>@eqsetup</code> se tiver mais de um arco.</li>
+    </ul></div></details>
+
+    <details open class="searchable" data-search="consumiveis bio3 folha de yggdrasil poções asa de borboleta ponto de retorno lighthalzen autoloot vip"><summary>Mochila e conta</summary><div class="inside"><ul>
+      <li><b>Poções de HP e SP</b> em quantidade e algumas <b>Folhas de Yggdrasil</b> (4.000z na Loja Utilidades VIP).</li>
+      <li><b>Asas de Borboleta</b> e o <b>ponto de retorno salvo em Lighthalzen</b>: se o mapa virar PvP ou você deslogar, é para lá que você volta. <span class="src int">Interpretação</span></li>
+      <li><b>VIP</b>: <code>@autoloot</code> e <code>@alootid</code> pegam o Fragmento do chão sozinhos. A Loja Utilidades VIP vende flechas.</li>
+      <li><b>Encantador Elemental</b> da Sala VIP: dá Fogo, Água, Terra ou Vento à arma por 15 min (5.000z com a pedra, 10.000z sem). No RO, o elemento da arma substitui o da flecha. <span class="src int">Interpretação</span></li>
+      <li>Ajuste o peso: o fragmento chega no inventário. Com mais de 90% de peso você para de atacar.</li>
+    </ul></div></details>
+  </div>
+
+  <h3 class="sub-h">Buffs que ajudam</h3>
+  <div class="table-wrap searchable" data-search="buffs curandeira bencao agilidade colar do elo espiritual espirito do cacador ataque da fera pergaminho precisao apurada esquiva comida des memorias de sarah logue e ganhe bencao de tyr biscoito gloria impositio magnificat poção infinita mega resistencia caixa do ressentimento goma de mascar manual de combate pedra de rate raca do dia pk"><table><thead><tr><th>Buff</th><th>Efeito</th><th>Onde conseguir</th><th>Vale a pena?</th></tr></thead><tbody>
+    <tr><td><b>Curandeira</b></td><td>HP/SP cheios, conserto, <b>Bênção 10 + Aumentar Agilidade 10</b> por 10 min</td><td>Todas as cidades (Lighthalzen <span class="loc">156,100</span>) · 1.500z</td><td><span class="prio a">SEMPRE</span> antes de entrar</td></tr>
+    <tr><td><b>Colar do Elo Espiritual</b></td><td>A Curandeira também aplica o <b>Espírito da classe</b> por 10 min. No Atirador, é o <b>Espírito do Caçador</b>, que libera o <a href="#build">Ataque da Fera</a></td><td>Loja de ROPs (30.000) · Pacote de Boas-Vindas. Funciona equipado ou na Coleção de Artefatos</td><td><span class="prio a">ALTA</span> se usa Ataque da Fera</td></tr>
+    <tr><td><b>Curandeira de Bolso</b></td><td>A Curandeira onde você estiver, por 15 s. Recarga de 10 min. Funciona em instâncias</td><td>Máquina de Prêmios (tier Lendário)</td><td><span class="prio m">ÓTIMA</span> se tiver: não precisa sair do mapa</td></tr>
+    <tr><td><b>Pergaminhos</b></td><td>Bênção, Aumentar Agilidade, Precisão Apurada, Esquiva</td><td>Sequência de Votos · Caixa de Pergaminhos de Bênção e Agilidade (3.000 ROPs)</td><td><span class="prio m">MÉDIA</span> para renovar sem voltar à cidade</td></tr>
+    <tr><td><b>Comida de DES</b> +8/+9/+10</td><td>DES = dano e precisão do Atirador</td><td>Memórias de Sarah (instância 90+)</td><td><span class="prio m">MÉDIA</span></td></tr>
+    <tr><td><b>Logue e Ganhe</b></td><td>Bênção de Tyr, Biscoitos da Sorte (Glória, Impositio Manus, Magnificat), Poção Infinita, Poção de Mega Resistência, Poções Médias de Defesa</td><td>Calendário diário (5 de cada por dia)</td><td><span class="prio m">GUARDE</span> para sessões longas de Bio3</td></tr>
+    <tr><td><b>Caixas de buff</b></td><td>Caixa do Ressentimento, do Trovão, da Escuridão, comidas regionais e Acarajé</td><td>Sequência de Votos (7 dias seguidos)</td><td><span class="prio m">MÉDIA</span> <span class="src chk">Conferir</span> efeito com <code>@ii</code></td></tr>
+    <tr><td><b>Goma de Mascar</b></td><td>+50% de drop por 30 min</td><td>Loja de Votos (3 pontos) · Loja de ROPs · Sequência de Votos</td><td><span class="prio b">BAIXA</span> aqui: só aumenta os 7,5% do chão. Solo pesa mais que em grupo cheio</td></tr>
+    <tr><td><b>Pedras de Rate</b></td><td>+5% a +15% de EXP e drop</td><td>Loja de ROPs · Passe de Batalha · Máquina de Prêmios</td><td><span class="prio b">BAIXA</span> pelo mesmo motivo. Use se já tiver</td></tr>
+    <tr><td><b>Manual de Combate</b> · <b>Raça do Dia</b></td><td>+50% de EXP (30 min) · +20% de EXP contra a raça sorteada</td><td>Loja de Votos · sorteio diário às 00h (<span class="loc">prontera 142,197</span>)</td><td><span class="prio m">BÔNUS</span> nos dias de <b>Humanoide</b> ou <b>Demônio</b></td></tr>
+    <tr><td><b>Modo PK</b> (<code>@pk</code>)</td><td>+15% de EXP e drop, mas outros jogadores com PK podem atacar você</td><td>Liga e desliga só na cidade · exige VIP</td><td><span class="prio b">NÃO</span> o bônus só vale no chão e o risco não compensa</td></tr>
+  </tbody></table></div>
+  <p class="smallprint">Efeitos, custos e fontes: Curandeira, Pontos de Voto, Logue e Ganhe, Loja de ROPs, Pedras de Rate, Raça do Dia, Sistema PK e Benefícios VIP <span class="src wiki">Wiki</span>. As notas da última coluna são <span class="src int">Interpretação</span>.</p>
+
+  <div class="cols">
+    <details open class="searchable" data-search="grupo bio3 tatica composicao party foco ordem matar margaretha kathryne 20 celulas"><summary>Grupo e tática</summary><div class="inside"><ul>
+      <li><b>Grupo de 6</b> é o ideal: cada um rola 20% sozinho, então mais gente não divide o drop. Até 6 rolagens por abate. Bônus de grupo: +15% de EXP no mesmo mapa.</li>
+      <li>Ande junto: quem ficar a <b>mais de 20 células</b> do abate perde a rolagem.</li>
+      <li>Grupo sugerido: alguém que segure os monstros (Paladino ou Lorde), um Sumo Sacerdote para curar e o resto de dano. <span class="src int">Interpretação</span></li>
+      <li>Ordem de abate: <b>Margaretha</b> (cura os outros) → <b>Kathryne</b> (magia em área) → <b>Cecil</b> (alcance) → os corpo a corpo. <span class="src int">Interpretação</span></li>
+      <li>Para o Atirador: <b>Ataque da Fera</b> no alvo único e <b>Tiro Preciso</b> quando vierem vários em linha. Veja a <a href="#build">Build</a>.</li>
+      <li>Com poucos guardiões no mapa, o farm é girar pelo mapa. Use <code>@noks</code> se houver outros grupos.</li>
+    </ul></div></details>
+
+    <details open class="searchable" data-search="mvp bio3 pvp lorde seyren algoz eremes mestre-ferreiro harword sumo margaretha atiradora cecil arquimaga kathryne mvplive teleporte bloqueado 30 minutos 1h30"><summary>Quando nasce o MVP: o mapa vira PvP</summary><div class="inside"><ul>
+      <li>O Bio3 tem <b>uma vaga</b> na rotação de MVPs (lotes a cada 1h30). Quando sai, nasce 1 de 6: Lorde Seyren, Algoz Eremes, Mestre-ferreiro Harword, Sumo Margaretha, Atiradora Cecil ou Arquimaga Kathryne (2,1 a 3,3 milhões de HP, com Aura Verde: −45% de dano recebido).</li>
+      <li><b>O mapa inteiro vira PvP</b> e o <b>teleporte é bloqueado</b> (Asa de Mosca e Teleporte). Quem entra cai em ponto aleatório. Em vários mapas da lista, quem já estava lá é mandado ao ponto de retorno.</li>
+      <li><b>Logar ou deslogar</b> com o PvP ativo leva você ao ponto de retorno. Não dá para esperar deslogado.</li>
+      <li>O PvP acaba quando o MVP morre ou <b>30 minutos</b> depois de nascer.</li>
+      <li>Vale a pena só se o grupo for forte: rende <b>3 Pontos de MVP</b>, Frio dos Mortos (50%) e Arca Escarlate (2,5%). Se não for, saia e volte depois. Use <code>@mvplive</code> para ver o que está vivo.</li>
+    </ul>
+    <p class="smallprint">Sistema MVP e Espólios Rekenber <span class="src wiki">Wiki</span></p></div></details>
+  </div>
+
+  <details class="searchable" data-search="checklist antes de entrar bio3"><summary>Checklist antes de entrar</summary><div class="inside"><ul>
+    <li>☐ Grupo formado e todos com o ponto de retorno em Lighthalzen.</li>
+    <li>☐ Curandeira (Bênção + Agilidade + Espírito com o Colar do Elo Espiritual).</li>
+    <li>☐ Flechas: Cristal, Vento, Sombria, Pedra, Imaterial e uma neutra.</li>
+    <li>☐ Poções, Folhas de Yggdrasil, Asas de Borboleta.</li>
+    <li>☐ Comida de DES e consumíveis do Logue e Ganhe, se for uma sessão longa.</li>
+    <li>☐ <code>@autoloot</code> ligado (VIP) e peso abaixo de 50%.</li>
+    <li>☐ <code>@mvplive</code>: se o MVP do Bio3 estiver vivo, o mapa está em PvP.</li>
+  </ul>
+  <p class="smallprint">Como entrar no <span class="loc">lhz_dun03</span> (Teleportador ou caminho pelo Biolab) não está na Wiki. <span class="src chk">Conferir</span></p></div></details>
 </section>
 
 <!-- ===================== EQUIPAMENTOS ===================== -->
@@ -862,6 +1078,8 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <li><b>Progressão de conta:</b> incluídos o Mestre-Ferreiro e o bônus do próprio Atirador de Elite.</li>
     <li><b>Runas Incursor:</b> incluídos os bônus e os livros.</li>
     <li>“Mestre das Classes” passou a “Mestra das Classes”, com a coordenada.</li>
+    <li><b>Nova seção <a href="#bio2">Biolab 2</a>:</b> farm solo do Arco Rubi sem equipamento, buffs que valem no drop de chão, Mineração e quando ir ao Bio3 em grupo antes de ter a Rubi.</li>
+    <li><b>Nova seção <a href="#bio3">Biolab 3</a>:</b> equipamento, buffs, guardiões, regras da rolagem e o PvP do MVP. Corrigido também o aviso da etapa 06: os guardiões do Bio3 são as versões de 2ª classe; os transcendentes são os MVPs.</li>
   </ul></div></details>
   <details><summary>Páginas consultadas</summary><div class="inside"><ul>
     <li>PDF <b>PROGRESSAO EDDA</b> (roteiro de jogador, 9 páginas).</li>
@@ -869,6 +1087,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <li><a href="https://wiki.eddaworld.com.br/index.php/Armas_Prism%C3%A1ticas" target="_blank" rel="noopener">Armas Prismáticas</a> (Rubi, Safira, fragmentos)</li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Esp%C3%B3lios_Rekenber" target="_blank" rel="noopener">Espólios Rekenber</a></li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Batalha_dos_Orcs" target="_blank" rel="noopener">Batalha dos Orcs</a> · <a href="https://wiki.eddaworld.com.br/index.php/Invas%C3%A3o_ao_Aeroplano" target="_blank" rel="noopener">Invasão ao Aeroplano</a> · <a href="https://wiki.eddaworld.com.br/index.php/Thanatos_Corrompido" target="_blank" rel="noopener">Thanatos Corrompido</a> · <a href="https://wiki.eddaworld.com.br/index.php/Maldi%C3%A7%C3%A3o_de_Glastheim" target="_blank" rel="noopener">Maldição de Glastheim</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Sistema_MVP" target="_blank" rel="noopener">Sistema MVP</a> · <a href="https://wiki.eddaworld.com.br/index.php/Mapas_Modificados" target="_blank" rel="noopener">Mapas Modificados</a> · <a href="https://wiki.eddaworld.com.br/index.php/Curandeira" target="_blank" rel="noopener">Curandeira</a> · <a href="https://wiki.eddaworld.com.br/index.php/Pontos_de_Voto" target="_blank" rel="noopener">Pontos de Voto</a> · <a href="https://wiki.eddaworld.com.br/index.php/Logue_e_Ganhe" target="_blank" rel="noopener">Logue e Ganhe</a> · <a href="https://wiki.eddaworld.com.br/index.php/Pedras_de_Rate" target="_blank" rel="noopener">Pedras de Rate</a> · <a href="https://wiki.eddaworld.com.br/index.php/Ra%C3%A7a_do_Dia" target="_blank" rel="noopener">Raça do Dia</a> · <a href="https://wiki.eddaworld.com.br/index.php/Benef%C3%ADcios_VIP" target="_blank" rel="noopener">Benefícios VIP</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_PK" target="_blank" rel="noopener">Sistema PK</a> · <a href="https://wiki.eddaworld.com.br/index.php/Encantamentos" target="_blank" rel="noopener">Encantamentos</a> · <a href="https://wiki.eddaworld.com.br/index.php/Patch_2" target="_blank" rel="noopener">Patch 2</a> · <a href="https://wiki.eddaworld.com.br/index.php/Grupo_%C3%89den" target="_blank" rel="noopener">Grupo Éden</a> · <a href="https://wiki.eddaworld.com.br/index.php/Minera%C3%A7%C3%A3o" target="_blank" rel="noopener">Mineração</a> (Biolab 2 e 3)</li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Balanceamento_de_Classes" target="_blank" rel="noopener">Balanceamento de Classes</a></li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Progress%C3%A3o" target="_blank" rel="noopener">Sistema de Progressão</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Runas" target="_blank" rel="noopener">Sistema de Runas</a> · <a href="https://wiki.eddaworld.com.br/index.php/Renascimento_Dimensional" target="_blank" rel="noopener">Renascimento Dimensional</a></li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Informa%C3%A7%C3%B5es_do_Servidor" target="_blank" rel="noopener">Informações do Servidor</a> · <a href="https://wiki.eddaworld.com.br/index.php/P%C3%A1gina_Principal" target="_blank" rel="noopener">Página Principal</a></li>

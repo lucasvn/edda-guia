@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Guia de Progressão: Atirador de Elite | Edda World</title>
+<style>
+:root{
+  --bg:#0a101c;--panel:#111a2b;--panel2:#162236;--ink:#ecf2fa;--muted:#9fb0c6;--line:#26354d;
+  --accent:#7cc8ff;--green:#8fe3b5;--gold:#f2c46d;--red:#ff9b9b;--violet:#c3a6ff;
+  --t1:#7cc8ff;--t2:#8fe3b5;--t3:#f2c46d;--t4:#ff9b9b;--t5:#c3a6ff;
+  --radius:14px;--max:1240px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:radial-gradient(900px 420px at 8% -8%,#1b2f4c 0%,transparent 65%),var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit}button{cursor:pointer}
+code,.loc{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em}
+.loc{display:inline-block;background:#0c1a2d;border:1px solid #284466;color:#bfe4ff;padding:0 6px;border-radius:6px;white-space:nowrap}
+.wrap{width:min(calc(100% - 28px),var(--max));margin:auto}
+h1,h2,h3,h4{letter-spacing:-.02em}
+
+/* ---------- HERO ---------- */
+.hero{padding:30px 0 18px;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;color:var(--accent)}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;margin:8px 0 10px}
+.lead{color:#c3d1e2;margin:0 0 14px;max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fact{background:rgba(10,20,36,.6);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.fact b{display:block;font-size:1.15rem;color:var(--green);line-height:1.2}
+.fact span{font-size:.75rem;color:var(--muted)}
+.here{background:linear-gradient(150deg,#132744,#0f1b2e);border:1px solid #2f4f78;border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:10px}
+.here .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.here h2{margin:0;font-size:1.35rem;line-height:1.2}
+.here .where{color:var(--muted);font-size:.9rem;margin:0}
+.here ul{margin:0;padding-left:18px}.here li{margin:3px 0}
+.bar{height:8px;background:#22324a;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--t1),var(--t2));transition:width .25s}
+.here-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+
+/* ---------- TOPBAR ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(8,14,26,.93);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.bar-inner{display:flex;gap:10px;align-items:center;padding:8px 0;flex-wrap:wrap}
+.brand{font-weight:850;white-space:nowrap}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav a{white-space:nowrap;padding:6px 9px;border-radius:8px;color:#c1cfe0;font-size:.85rem}
+.nav a:hover,.nav a.on{background:#1a2a42;color:#fff;text-decoration:none}
+.tools{display:flex;gap:6px;align-items:center}
+.search{width:min(240px,45vw);background:#0f1a2c;border:1px solid var(--line);color:var(--ink);padding:7px 10px;border-radius:9px;outline:none}
+.search:focus{border-color:var(--accent)}
+.btn{border:1px solid var(--line);background:#182841;color:var(--ink);padding:7px 10px;border-radius:9px;font-size:.82rem;white-space:nowrap}
+.btn:hover{background:#22385a}.btn.small{padding:4px 8px;font-size:.76rem}
+
+/* ---------- LEVEL PICKER ---------- */
+.picker{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 22px}
+.picker .lbl{font-size:.78rem;color:var(--muted);align-self:center;margin-right:4px}
+.chip{border:1px solid var(--line);background:#101b2d;color:#d3dfee;border-radius:99px;padding:5px 11px;font-size:.8rem;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--accent);text-decoration:none}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c,#567)}
+.chip.done{opacity:.55}.chip.done .dot{background:var(--green)}
+.chip.cur{border-color:var(--gold);color:#fff;background:#2a2312}
+
+/* ---------- SECTIONS ---------- */
+main{padding-bottom:60px}
+.section{margin:0 0 34px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-head h2{margin:0;font-size:1.45rem}
+.sec-head p{margin:3px 0 0;color:var(--muted);font-size:.9rem}
+.kicker{color:var(--accent);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;font-weight:850}
+
+/* ---------- STAGES ---------- */
+.stages{display:grid;gap:12px}
+.stage{--c:var(--t1);background:linear-gradient(150deg,rgba(22,34,54,.97),rgba(14,22,37,.97));border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:14px 16px;scroll-margin-top:90px;transition:box-shadow .2s,border-color .2s}
+.stage[data-tier="2"]{--c:var(--t2)}.stage[data-tier="3"]{--c:var(--t3)}.stage[data-tier="4"]{--c:var(--t4)}.stage[data-tier="5"]{--c:var(--t5)}
+.stage.current{box-shadow:0 0 0 2px var(--gold),0 14px 34px rgba(0,0,0,.35)}
+.stage.complete{opacity:.72}
+.stage.flash{box-shadow:0 0 0 3px var(--accent)}
+.s-head{display:flex;gap:12px;align-items:center}
+.s-num{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:900;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.s-title{flex:1;min-width:0}
+.s-lv{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.s-title h3{margin:1px 0 0;font-size:1.14rem;line-height:1.25}
+.s-count{flex:0 0 auto;font-size:.78rem;font-weight:800;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted)}
+.s-count.ok{color:var(--green);border-color:#2e5a46;background:#0f251b}
+.here-tag{display:none;font-size:.7rem;font-weight:850;color:#1a1405;background:var(--gold);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.stage.current .here-tag{display:inline-block}
+
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 0}
+.glance>div{background:rgba(6,13,24,.45);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.glance dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin-bottom:2px}
+.glance dd{margin:0;font-size:.88rem;line-height:1.4}
+.glance dd b{color:#fff}
+
+.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:10px}
+.checkline{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border:1px dashed #2f4260;border-radius:9px;background:rgba(4,10,20,.25);font-size:.88rem;cursor:pointer}
+.checkline:hover{border-color:var(--accent)}
+.checkline input{margin-top:3px;accent-color:#7fd8ad;width:16px;height:16px;flex:0 0 auto}
+.checkline.done{border-style:solid;border-color:#2b5341}
+.checkline.done span{text-decoration:line-through;color:#7d8da0}
+
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0 0;background:rgba(5,12,23,.3)}
+summary{cursor:pointer;padding:8px 12px;font-weight:700;font-size:.88rem;color:#cfe0f3;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--accent);transition:transform .15s}
+details[open]>summary:before{transform:rotate(90deg)}
+details .inside{padding:2px 14px 12px;color:#c9d6e5;font-size:.9rem}
+.inside ul,.inside ol{padding-left:20px;margin:6px 0}.inside li{margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols h4{margin:8px 0 4px;font-size:.88rem;color:#fff}
+
+.note{border-left:3px solid var(--gold);background:#241f15;padding:8px 11px;border-radius:0 9px 9px 0;color:#f0dcb6;font-size:.86rem;margin:10px 0}
+.note.blue{border-color:var(--accent);background:#11233a;color:#cfe6fa}
+.note.red{border-color:var(--red);background:#2e1a22;color:#ffd7dd}
+.note b{color:#fff}
+
+/* source badges */
+.src{display:inline-block;font-size:.64rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.src.wiki{background:#123049;color:#9fd6ff}.src.pdf{background:#2e2a17;color:#f2d68d}.src.int{background:#2a1f3d;color:#d1b9ff}.src.chk{background:#3a1d22;color:#ffb3b3}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);margin:0 0 14px}
+
+.tag{display:inline-block;background:#203450;color:#d6e7fa;border-radius:6px;padding:1px 6px;font-size:.74rem;margin:1px 2px 1px 0;white-space:nowrap}
+.tag.fire{background:#3d2014;color:#ffc19c}.tag.holy{background:#2f2d16;color:#fff0a6}.tag.earth{background:#2b2615;color:#e6cf98}
+.tag.solo{background:#173528;color:#a7eac3}.tag.party{background:#2a1f3d;color:#d1b9ff}
+
+/* tables */
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;min-width:640px;background:rgba(5,12,23,.25)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.87rem}
+th{color:#b5dcff;background:#15263d;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(124,200,255,.05)}
+td.lv{white-space:nowrap;font-weight:800;color:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{padding:13px;border:1px solid var(--line);background:var(--panel2);border-radius:12px}
+.card h4{margin:0 0 6px;font-size:.98rem}
+.card p,.card li{color:#c3d1e1;font-size:.87rem}
+.card p{margin:4px 0}.card ul{padding-left:18px;margin:4px 0}
+.card .big{font-size:1.25rem;font-weight:850;color:var(--green)}
+
+.cmds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.cmd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#0b1525}
+.cmd code{color:#b6e3ff}.cmd span{color:var(--muted);font-size:.8rem;display:block}
+
+.footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.82rem}
+.hidden{display:none!important}
+.no-results{padding:12px;color:var(--gold);display:none}
+.smallprint{font-size:.78rem;color:var(--muted)}
+
+/* ---------- NORTE / TIMELINE ---------- */
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.rule{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.84rem;color:#c9d6e5}
+.rule b{display:block;color:#fff;font-size:.92rem;margin-bottom:2px}
+.rule i{font-style:normal;color:var(--gold);font-weight:900;margin-right:4px}
+.tl{position:relative;padding-left:30px;margin:6px 0 18px}
+.tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--t1) 0%,var(--t1) 38%,var(--t2) 45%,var(--t3) 60%,var(--t4) 78%,var(--t5) 100%)}
+.tl-item{--c:var(--t1);position:relative;margin-bottom:9px;background:linear-gradient(150deg,rgba(22,34,54,.95),rgba(14,22,37,.95));border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:150px 1.15fr 1fr 1fr;gap:14px;align-items:start}
+.tl-item[data-tier="2"]{--c:var(--t2)}.tl-item[data-tier="3"]{--c:var(--t3)}.tl-item[data-tier="4"]{--c:var(--t4)}.tl-item[data-tier="5"]{--c:var(--t5)}
+.tl-item:before{content:"";position:absolute;left:-25px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.tl-item.milestone{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 9%,#111a2b)}
+.tl-item.milestone:before{background:var(--c)}
+.tl-lv{font-weight:900;color:var(--c);font-size:1.02rem;line-height:1.2}
+.tl-lv small{display:block;color:#fff;font-weight:750;font-size:.86rem;margin-top:3px}
+.tl-lv a{font-size:.74rem;font-weight:700}
+.tl-cell{font-size:.86rem;color:#c9d6e5;min-width:0}
+.tl-cell .k{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin-bottom:2px}
+.tl-cell b{color:#fff}
+.tl-cell .tag{margin-bottom:3px}
+.tag.none{background:transparent;border:1px dashed #3a4d6a;color:var(--muted)}
+.prio{font-size:.68rem;font-weight:900;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.prio.a{background:#173528;color:#a7eac3}.prio.m{background:#2e2a17;color:#f2d68d}.prio.b{background:#2a2f3a;color:#aab6c8}
+.routine{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:1000px){.tl-item{grid-template-columns:1fr 1fr}.tl-lv{grid-column:1/-1}.rules{grid-template-columns:repeat(2,1fr)}.routine{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tl-item{grid-template-columns:1fr}.rules,.routine{grid-template-columns:1fr}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.glance{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}.nav{order:3;flex-basis:100%}.tools{width:100%}.search{flex:1;width:auto}.glance,.cols,.cards,.cmds{grid-template-columns:1fr}.stage{padding:12px}}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}
+  .topbar,.tools,.btn,.picker,.here-foot button{display:none!important}
+  .stage,.card,.here,.fact,.glance>div,details,.cmd{background:#fff!important;color:#111;border-color:#bbb;box-shadow:none!important;break-inside:avoid}
+  .stage.complete{opacity:1}
+  details>.inside{display:block}
+  .lead,.muted,.glance dt,.sec-head p,.card p,.card li,details .inside,.smallprint{color:#333}
+  .glance dd b,.cols h4,.note b{color:#000}
+  .note{background:#f4f4f4!important;color:#222!important}
+  .loc,code{background:#f1f1f1;color:#000;border-color:#ccc}
+  th{background:#eee;color:#000}td{color:#111}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">Edda World · guia de consulta</div>
+    <h1>Progressão do Atirador de Elite</h1>
+    <p class="lead">Do Arco Aprimorável ao Arco Safira e ao Espólio Rekenber. Cada etapa diz <b>onde ir</b>, <b>o que buscar</b>, <b>quanto custa</b> e <b>quando avançar</b>. O checklist fica salvo neste navegador.</p>
+    <div class="facts">
+      <div class="fact"><b>10× / 10×</b><span>EXP base / classe · drop 2×</span></div>
+      <div class="fact"><b>99 / 70</b><span>nível máximo base / classe</span></div>
+      <div class="fact"><b>500.000 z</b><span>para renascer (99/50)</span></div>
+      <div class="fact"><b>1.000</b><span>Frag. Escarlates → Arco Rubi</span></div>
+    </div>
+  </div>
+  <aside class="here" id="here" aria-live="polite">
+    <div class="lbl">📌 Você está aqui</div>
+    <h2 id="hereTitle">Carregando…</h2>
+    <p class="where" id="hereWhere"></p>
+    <ul id="hereTasks"></ul>
+    <div class="bar"><i id="progressFill"></i></div>
+    <div class="here-foot"><span id="progressCaption">0 de 0 tarefas</span><span><a href="#" id="hereJump">Ir para a etapa ↓</a> · <button class="btn small" id="resetChecks">Zerar</button></span></div>
+  </aside>
+</header>
+
+<nav class="topbar"><div class="wrap bar-inner">
+  <div class="brand">GUIA EDDA</div>
+  <div class="nav" id="nav">
+    <a href="#norte">Norte</a><a href="#rota">Rota</a><a href="#up">Onde upar</a><a href="#instancias">Instâncias</a><a href="#equip">Equipamentos</a><a href="#build">Build</a><a href="#npcs">NPCs</a><a href="#conta">Conta</a><a href="#comandos">Comandos</a><a href="#fontes">Fontes</a>
+  </div>
+  <div class="tools">
+    <input id="search" class="search" type="search" placeholder="Buscar: mapa, NPC, item…" aria-label="Buscar no guia">
+    <button class="btn" id="toggleAll">Expandir tudo</button>
+    <button class="btn" id="printBtn">Imprimir</button>
+  </div>
+</div></nav>
+
+<main class="wrap" id="content">
+<div class="no-results" id="noResults">Nada encontrado. Tente outro termo (ex.: <code>lhz_dun02</code>, <code>Ferlock</code>, <code>Cerúleo</code>).</div>
+
+<div class="picker" id="picker"><span class="lbl">Pular para:</span></div>
+
+<div class="legend">
+  <span><span class="src wiki">Wiki</span> conferido na Wiki do servidor</span>
+  <span><span class="src pdf">PDF</span> vem do roteiro original</span>
+  <span><span class="src int">Interpretação</span> dedução deste guia</span>
+  <span><span class="src chk">Conferir</span> divergência, dado incerto ou valor atualizado no jogo</span>
+</div>
+
+<!-- ===================== ROTA ===================== -->
+<!-- ===================== NORTE ===================== -->
+<section class="section" id="norte">
+  <div class="sec-head"><div><div class="kicker">Para iniciantes</div><h2>🧭 Norte: do 0 ao endgame</h2><p>Em que focar em cada fase, quando começar as instâncias, quais fazer e por quê. Os detalhes de cada passo ficam nas <a href="#rota">etapas</a> logo abaixo.</p></div></div>
+
+  <div class="rules searchable" data-search="regras de ouro moedda contratos arma primeiro rubi renascer instancias elo lendario guardar fragmentos">
+    <div class="rule"><b><i>1</i>MoEdda é tudo</b>Contratos do Éden em todas as fases. Os Elos multiplicam o ganho de MoEdda (até +150%).</div>
+    <div class="rule"><b><i>2</i>Arma primeiro</b>Em cada degrau, o arco vem antes da defesa: Aprimorável +10 → Rubi → Safira.</div>
+    <div class="rule"><b><i>3</i>Renasça rápido</b>Na 1ª vida, foque em 99/50 + 500k. A Rubi e o grosso das instâncias ficam para o trans.</div>
+    <div class="rule"><b><i>4</i>Instância = Elo + item</b>Com o Elo Incursor, cada instância conta para o Elo Lendário (25/mês, máx. 5/dia).</div>
+    <div class="rule"><b><i>5</i>Nunca venda</b>Fragmentos Escarlates, Cerúleos, Vontades, Cinzas e o kit Aprimorável: tudo isso será usado depois.</div>
+  </div>
+
+  <div class="tl searchable" data-search="linha do tempo timeline norte fase foco instancias quando comecar">
+    <div class="tl-item" data-tier="1">
+      <div class="tl-lv">1–10<small>Tutorial</small><a href="#s01">etapa 01 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Chegar a 10/10, abrir a Caixa do Iniciante e guardar Manual e Goma.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag none">nenhuma</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>É só preparação. Não gaste tempo aqui.</div>
+    </div>
+    <div class="tl-item" data-tier="1">
+      <div class="tl-lv">10–40<small>Grupo Éden</small><a href="#s02">etapa 02 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Entrar no Grupo Éden, fazer contratos das Placas 1–2, comprar o <b>Arco Aprimorável</b> (5 MoEdda) e virar Caçador no job 40.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag none">nenhuma</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>Os Elos Aventureiro (50 contratos da Placa 1) e Explorador (100 da Placa 2) aumentam a MoEdda de toda a progressão. A Teleportadora é grátis até o nível 50.</div>
+    </div>
+    <div class="tl-item" data-tier="1">
+      <div class="tl-lv">40–70<small>Kit +10</small><a href="#s03">etapa 03 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Arco <b>+10</b>, depois o kit inteiro +10 (1 MoEdda por tentativa). Placa 3: Elo Desbravador.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag solo">60+ Batalha dos Orcs</span> <span class="src int">opcional</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>O kit +10 é mantido ao renascer. O Anel dos Orcs é permanente, e a Wiki não indica requisito de trans para ele.</div>
+    </div>
+    <div class="tl-item milestone" data-tier="1">
+      <div class="tl-lv">70–99<small>Elo Incursor</small><a href="#s04">etapa 04 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Placa 4 (Expedicionário) e <b>100 contratos da Placa 5</b>: Elo Incursor (+100% MoEdda) e Ordens Diárias. Juntar 500.000 z.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag solo">Orcs (diária)</span><br><span class="smallprint">Nidhogg (70+) e Thanatos (80+) já abrem, mas compensam mais no trans.</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div><b>É aqui que as instâncias passam a valer a pena</b>: o Elo Lendário exige o Incursor e 25 instâncias no mês.</div>
+    </div>
+    <div class="tl-item milestone" data-tier="2">
+      <div class="tl-lv">99/50<small>Renascer</small><a href="#s05">etapa 05 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>500.000 z na Mestra das Classes. Você volta a 1/1 e mantém o kit +10.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag none">pausa</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>O trans chega ao job 70, tem mais pontos e é exigido pelos itens de endgame (Espólio, Manto do Nidhogg).</div>
+    </div>
+    <div class="tl-item" data-tier="2">
+      <div class="tl-lv">T 1–60<small>Subir de novo</small><a href="#s05">etapa 05 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Refazer as placas (a subida é mais rápida), virar Caçador T. no job 40 e comprar fragmentos com <code>@ws</code> se sobrar Zeny.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag none">nenhuma</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>O objetivo é chegar ao 60 para o Biolab 2.</div>
+    </div>
+    <div class="tl-item" data-tier="3">
+      <div class="tl-lv">T 60+<small>Arco Rubi</small><a href="#s06">etapa 06 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div><b>Biolab 2</b>: 1.000 Fragmentos Escarlates para o <b>Arco Rubi</b>. Depois Biolab 3 em grupo, para o Colar Rubi e as Vontades do Guerreiro.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag solo">Orcs (diária)</span> <span class="tag party">Nidhogg 70+</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>O Arco Rubi é o maior salto de dano da trilha. Os Orcs garantem o anel e contam para o Elo Lendário.</div>
+    </div>
+    <div class="tl-item" data-tier="3">
+      <div class="tl-lv">T 80+<small>Thanatos</small><a href="#thanatos">detalhes →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Continuar o Bio3 (Colar Rubi) e refinar o Arco Rubi até +7.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag party">Thanatos (48 h)</span> <span class="tag party">Altar do Selo 75+ (12 h)</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>As Cinzas de Herói compram o <b>Arco de Cinzas</b> (segundo arco) e equipamentos. Quanto maior o grupo, mais Cinzas.</div>
+    </div>
+    <div class="tl-item milestone" data-tier="4">
+      <div class="tl-lv">T 90+<small>Rotina completa</small><a href="#instancias">instâncias →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div>Set <b>Ferlock</b>, Colar Rubi, Espólio do Cecil (Vontades) e equipamento Dimensional.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div><span class="tag solo">Aeroplano</span> <span class="tag solo">Palácio das Mágoas</span> <span class="tag party">Fenda Dimensional</span> <span class="tag party">OGH</span> <span class="tag party">Memórias de Sarah</span> <span class="tag party">Torre sem Fim (3 dias)</span></div>
+      <div class="tl-cell"><div class="k">Por quê</div>Quase tudo abre no 90. Faça primeiro as de prioridade <span class="prio a">ALTA</span> da <a href="#instancias">tabela de instâncias</a>. Com 5 por dia, o Elo Lendário sai na 1ª semana do mês.</div>
+    </div>
+    <div class="tl-item milestone" data-tier="5">
+      <div class="tl-lv">99/70<small>Endgame</small><a href="#s09">etapa 09 →</a></div>
+      <div class="tl-cell"><div class="k">Foco</div><b>Arco Safira</b> (Scaraba <span class="loc">dic_dun02</span> → <span class="loc">dic_dun03</span>), Colar Safira, Runas Incursor e <b>Renascimento Dimensional</b>.</div>
+      <div class="tl-cell"><div class="k">Instâncias</div>Rotina do 90+ e Hard do OGH (99). Depois, a <b>Expedição do Éden</b> (monstros nível 110–212).</div>
+      <div class="tl-cell"><div class="k">Por quê</div>A partir daqui o ganho vem de bônus que se acumulam: Ullr/Freyja, Progressão de conta com outras classes e sets da Expedição.</div>
+    </div>
+  </div>
+
+  <div class="routine searchable" data-search="rotina diaria semanal mensal ordens diarias ordem lendaria logue e ganhe raca do dia speedrun">
+    <div class="card"><h4>☀️ Todo dia</h4><ul>
+      <li>Contratos do Éden</li>
+      <li>Ordens Diárias (a partir do Incursor)</li>
+      <li>Ordem Lendária (a partir do Lendário)</li>
+      <li>Logue e Ganhe</li>
+      <li>Até 5 instâncias, que contam para o Elo Lendário</li>
+      <li>Conferir a Raça do Dia</li>
+    </ul></div>
+    <div class="card"><h4>⏳ Com recarga própria</h4><ul>
+      <li>Thanatos: a cada 48 h</li>
+      <li>Torre sem Fim: a cada 3 dias</li>
+      <li>Altar do Selo: a cada 12 h</li>
+      <li>Renascimento Dimensional: a cada 7 dias</li>
+    </ul></div>
+    <div class="card"><h4>📅 Toda semana</h4><ul>
+      <li>O ranking de speedrun reinicia na segunda às 00h. O top 3 ganha bônus de drop na semana seguinte e entrada mais barata em algumas instâncias.</li>
+    </ul></div>
+    <div class="card"><h4>🗓️ Todo mês</h4><ul>
+      <li>25 instâncias para manter o <b>Elo Lendário</b> (a contagem reinicia no dia 1)</li>
+      <li>As Ordens Lendárias dão as relíquias do Orbe Dimensional</li>
+    </ul></div>
+  </div>
+  <p class="smallprint">A linha do tempo junta dados da Wiki e do PDF com a ordem sugerida por este guia. <span class="src int">Interpretação</span> A ordem e as prioridades são recomendação; os níveis e as recargas são da Wiki. <span class="src wiki">Wiki</span></p>
+</section>
+
+<section class="section" id="rota">
+  <div class="sec-head"><div><div class="kicker">Da criação ao endgame</div><h2>Etapas de progressão</h2><p>A etapa atual (a primeira com tarefas abertas) fica destacada em dourado. Cada card tem o resumo à vista e os detalhes recolhidos.</p></div></div>
+  <div class="stages">
+
+  <!-- 01 -->
+  <article class="stage searchable" id="s01" data-tier="1" data-chip="1–10" data-search="campo treinamento aprendiz caixa iniciante kalango new_1-3 manual goma">
+    <div class="s-head"><div class="s-num">01</div><div class="s-title"><div class="s-lv">Base 1–10 <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Começo e preparação</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Campo de Treinamento</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd>Chegar a <b>10/10</b> e abrir a Caixa do Iniciante</dd></div>
+      <div><dt>💰 Custo</dt><dd>Nenhum</dd></div>
+      <div><dt>➡️ Avance quando</dt><dd><b>10/10</b>: Kalango <span class="loc">new_1-3 96,174</span> leva a Prontera</dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="01a"><span>Cheguei a nível 10/10.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="01b"><span>Abri a Caixa do Iniciante e guardei Manual/Goma.</span></label>
+    </div>
+    <details><summary>Detalhes e dicas</summary><div class="inside"><ul>
+      <li>A Caixa do Iniciante é entregue no primeiro login. <span class="src wiki">Wiki</span></li>
+      <li>Guarde o <b>Manual de Combate</b> (EXP) e a <b>Goma de Mascar</b> (drop). A Goma aumenta a chance do Fragmento Escarlate no Biolab 2, mais adiante. <span class="src pdf">PDF</span></li>
+    </ul></div></details>
+  </article>
+
+  <!-- 02 -->
+  <article class="stage searchable" id="s02" data-tier="1" data-chip="10–40" data-search="grupo eden placa 1 2 emblema beatriz armeiro ulf moc_para01 arco aprimoravel arqueiro cacador mestra das classes funcionario edda teleportadora">
+    <div class="s-head"><div class="s-num">02</div><div class="s-title"><div class="s-lv">Base 10–40 <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Grupo Éden e primeiro equipamento</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Prontera → <span class="loc">moc_para01</span> · Placas 1 e 2</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>Arco Aprimorável</b> primeiro, depois as peças de defesa</dd></div>
+      <div><dt>💰 Custo</dt><dd><b>5 MoEdda</b>/peça · kit ≈25–30 · Caçador 10</dd></div>
+      <div><dt>➡️ Avance quando</dt><dd>Virar <b>Caçador</b> no job 40</dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="02a"><span>Entrei no Grupo Éden, peguei o Emblema e comecei as placas.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="02b"><span>Comprei o Arco Aprimorável e as peças de defesa.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="02c"><span>Virei Caçador no job 40.</span></label>
+    </div>
+    <details><summary>Passo a passo</summary><div class="inside"><ol>
+      <li><b>Mestra das Classes</b> <span class="loc">prontera 158,193</span>: 1ª classe (Arqueiro) grátis. <span class="src wiki">Wiki</span></li>
+      <li><b>Funcionário Edda</b> <span class="loc">prontera 164,187</span>: entre no Grupo Éden. Pegue o Emblema com <b>Beatriz</b> e siga as Placas 1 e 2.</li>
+      <li><b>Armeiro Ulf</b> <span class="loc">moc_para01 21,35</span>: Arco Aprimorável (<b>5 MoEdda</b>, <b>+20 ATQ no Caçador</b>), depois as peças de defesa (5 MoEdda cada). <span class="src chk">Preço atual</span></li>
+      <li>Job 40: Caçador por <b>10 MoEdda</b> na Mestra das Classes.</li>
+    </ol>
+    <div class="note blue">A Teleportadora leva às masmorras <b>de graça até o nível 50</b>. Os <b>50 contratos da Placa 1</b> liberam o primeiro Elo (+20% MoEdda). <span class="src wiki">Wiki</span></div>
+    <div class="note">O kit Aprimorável <b>mantém refino e encantamentos</b> depois do renascimento. Não venda nem descarte. <span class="src wiki">Wiki</span></div>
+    </div></details>
+  </article>
+
+  <!-- 03 -->
+  <article class="stage searchable" id="s03" data-tier="1" data-chip="40–70" data-search="refino refinador aprimoravel encantamento les mosk_dun02 fabrica brinquedos xmas_dun02 placa 3">
+    <div class="s-head"><div class="s-num">03</div><div class="s-title"><div class="s-lv">Base 40–70 <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Kit Aprimorável +10 e encantamentos</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Les <span class="loc">mosk_dun02</span> ou Fábrica 2 <span class="loc">xmas_dun02</span></dd></div>
+      <div><dt>🎯 Objetivo</dt><dd>Kit inteiro <b>+10</b> (no mínimo o <b>arco +10</b>) e encantamentos</dd></div>
+      <div><dt>💰 Custo</dt><dd><b>1 MoEdda</b> por tentativa de refino</dd></div>
+      <div><dt>➡️ Avance quando</dt><dd>Base <b>70</b> com o arco <b>+10</b></dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="03c"><span>Arco Aprimorável +10.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="03d"><span>Kit Aprimorável inteiro +10.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="03a"><span>Escolhi encantamentos úteis.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="03b"><span>Alcancei nível 70 e continuei as placas.</span></label>
+    </div>
+    <details><summary>Refino e encantamentos</summary><div class="inside"><div class="cols">
+      <div><h4>Refino <span class="src wiki">Wiki</span></h4><ul>
+        <li>Refinador Aprimorável <span class="loc">moc_para01 19,35</span>.</li>
+        <li><b>1 MoEdda</b> por tentativa e <b>a falha não destrói a peça</b>. <span class="src chk">Preço atual</span></li>
+        <li>Chance da arma: 95% até +5. <span class="src wiki">Wiki</span> Acima de +5 a chance cai, mas o custo continua 1 MoEdda.</li>
+      </ul><div class="note blue"><b>Meta: kit inteiro +10.</b> Comece pelo <b>arco</b>, que dá mais dano por refino, e depois refine as peças de defesa. O kit mantém o refino ao renascer, então esse investimento vale para o personagem trans também.</div></div>
+      <div><h4>Encantamentos <span class="src wiki">Wiki</span></h4><ul>
+        <li><b>Arma:</b> dano contra a raça que você mais caça.</li>
+        <li><b>Capa:</b> resistência ao elemento que mais bate em você.</li>
+        <li><b>Escudo:</b> resistência à raça do mapa (o arco é de duas mãos, então só vale para quem usa escudo).</li>
+      </ul></div>
+    </div></div></details>
+  </article>
+
+  <!-- 04 -->
+  <article class="stage searchable" id="s04" data-tier="1" data-chip="70–99" data-search="placa 4 placa 5 100 contratos elo incursor ordens diarias zeny renascer 99 50">
+    <div class="s-head"><div class="s-num">04</div><div class="s-title"><div class="s-lv">Base 70–99 <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Fechar a 1ª volta e juntar Zeny</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Placas 4 e 5 (veja <a href="#up">Onde upar</a>)</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>100 contratos da Placa 5</b>: Elo Incursor + Ordens Diárias</dd></div>
+      <div><dt>💰 Custo</dt><dd>Reservar <b>500.000 Zeny</b></dd></div>
+      <div><dt>➡️ Avance quando</dt><dd><b>99/50</b> com 500.000 Zeny</dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="04a"><span>Completei 100 contratos da Placa 5 / liberei o Elo Incursor.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="04b"><span>Cheguei a 99/50 e reservei 500.000 Zeny.</span></label>
+    </div>
+    <details><summary>Por que isso importa</summary><div class="inside"><ul>
+      <li><b>Elo Incursor</b>: <b>+100% MoEdda</b> nos contratos. <span class="src wiki">Wiki</span></li>
+      <li><b>Ordens Diárias</b>: 3 alvos por dia, 100 MoEdda e uma Caixa dos Melhores Itens garantida a cada 5 ordens.</li>
+      <li>Não compre a arma Rubi agora. O farm de fragmentos fica para o personagem transcendente.</li>
+    </ul></div></details>
+  </article>
+
+  <!-- 05 -->
+  <article class="stage searchable" id="s05" data-tier="2" data-chip="T 1–60" data-search="renascer transcendente aprendiz t cacador t arco aprimoravel fragmento escarlate ws">
+    <div class="s-head"><div class="s-num">05</div><div class="s-title"><div class="s-lv">Transcendente 1–60 <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Renascer e subir de novo</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Mestra das Classes <span class="loc">prontera 158,193</span> · refaça as placas</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd>Caçador T. com o kit Aprimorável</dd></div>
+      <div><dt>💰 Custo</dt><dd>500.000 z · Caçador T. 10 MoEdda</dd></div>
+      <div><dt>➡️ Avance quando</dt><dd>Trans <b>60</b>: hora do Biolab 2</dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="05a"><span>Renasci e mantive o kit Aprimorável.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="05b"><span>Virei Caçador T. e retomei as placas.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="05c"><span>Estou guardando Fragmentos Escarlates.</span></label>
+    </div>
+    <details><summary>Detalhes</summary><div class="inside"><ol>
+      <li>Renasça: você volta como Aprendiz T. 1/1. <span class="src wiki">Wiki</span></li>
+      <li>Arqueiro T. grátis no job 10; Caçador T. por 10 MoEdda no job 40.</li>
+      <li>A 2ª classe trans vai até o <b>job 70</b>, e o job 70 é exigido para o Renascimento Dimensional.</li>
+      <li>Se sobrar Zeny, compre fragmentos de outros jogadores com <code>@ws</code>.</li>
+    </ol></div></details>
+  </article>
+
+  <!-- 06 -->
+  <article class="stage searchable" id="s06" data-tier="3" data-chip="T 60+" data-search="biolab 2 lhz_dun02 biolab 3 lhz_dun03 fragmento escarlate madame carmine arco rubi colar rubi arca escarlate rubi raro egnigem cenia tiro preciso">
+    <div class="s-head"><div class="s-num">06</div><div class="s-title"><div class="s-lv">Transcendente 60+ <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Arco Rubi e Colar Rubi</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Biolab 2 <span class="loc">lhz_dun02</span> (solo) → Biolab 3 <span class="loc">lhz_dun03</span> (grupo)</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>Fragmento Escarlate</b></dd></div>
+      <div><dt>💰 Custo</dt><dd>Arco <b>1.000</b> frags · Colar <b>3.000</b> frags</dd></div>
+      <div><dt>🛒 Troca</dt><dd>Madame Carmine <span class="loc">prontera 196,219</span> <span class="src chk">Conferir</span></dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="06a"><span>Juntei 1.000 Fragmentos Escarlates e troquei pelo Arco Rubi.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="06b"><span>Comecei a buscar o Colar Rubi e a refinar a arma.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="06c"><span>Equipei o Colar Rubi (3.000 fragmentos).</span></label>
+    </div>
+    <details><summary>Taxas de drop, bônus e armadilhas</summary><div class="inside"><div class="cols">
+      <div><h4>Biolab 2: Arco Rubi <span class="src wiki">Wiki</span></h4><ul>
+        <li>Os 6 Aprendizes têm <b>2,5%</b> de Fragmento Escarlate, que cai no chão. A Goma de Mascar aumenta a chance.</li>
+        <li>A Egnigem Cenia também conta para a Placa 4.</li>
+        <li>O Arco Rubi é <b>nível 45</b>. Bônus da arma: <b>Tiro Preciso +20%</b>.</li>
+        <li>A <b>Arca Escarlate</b> (500 frags) dá uma arma <i>aleatória</i>. Melhor trocar 1.000 pela arma certa.</li>
+        <li>O <b>Rubi Raro</b> (Mineração) troca 1:1 por fragmento.</li>
+      </ul></div>
+      <div><h4>Biolab 3: Colar Rubi <span class="src wiki">Wiki</span></h4><ul>
+        <li>Cada abate rola <b>20% por jogador</b> do grupo, mais <b>7,5% no chão</b>, para Fragmento Escarlate. Quanto maior o grupo, mais fragmentos.</li>
+        <li>No mesmo mapa cai a <b>Vontade do Guerreiro</b> (20% por jogador, direto no inventário), que é a moeda do <a href="#s09">Espólio</a>. Guarde desde já.</li>
+        <li>Colar Rubi: <b>3.000 fragmentos</b>, nível 70. Com o arco forma conjunto: <b>+20% de dano nas habilidades</b>, ou <b>+40% com o arco +7</b>.</li>
+      </ul></div>
+    </div>
+    <div class="note red">O Biolab 3 é perigoso. Os monstros são as versões transcendentes de Seyren, Eremes, Harword, Margaretha, Cecil e Kathryne. Entre com grupo preparado.</div>
+    <div class="note"><b>Coordenada da Madame Carmine:</b> a Trilha do Iniciante diz <span class="loc">prontera 196,219</span>, mas a página Armas Prismáticas diz <span class="loc">prontera 191,228</span>. O Rekenber também aparece em 196,219. Confira no jogo. <span class="src chk">Conferir</span></div>
+    </div></details>
+  </article>
+
+  <!-- 07 -->
+  <article class="stage searchable" id="s07" data-tier="3" data-chip="Orcs" data-search="batalha orcs anel dos orcs instancia 60 insignias orc falso senhora orc gef_fild10 fragmento da fenda loja orc">
+    <div class="s-head"><div class="s-num">07</div><div class="s-title"><div class="s-lv">Trans 60+ · diário, em paralelo <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Batalha dos Orcs: Anel dos Orcs</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Fragmento da Fenda <span class="loc">gef_fild10 242,202</span></dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>Anel dos Orcs</b> (DES +1, HP +200, 2 selos)</dd></div>
+      <div><dt>💰 Custo</dt><dd>50 MoEdda/run · anel = <b>150 Insígnias</b></dd></div>
+      <div><dt>⏱️ Frequência</dt><dd><span class="tag solo">solo ok</span> 1×/dia, reset 00h · 4 a 11 runs</dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="07a"><span>Fiz a Batalha dos Orcs e consegui o Anel dos Orcs.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="07b"><span>Encantei o anel quando pude assumir o risco.</span></label>
+    </div>
+    <details><summary>Como fazer e cuidados para arqueiro</summary><div class="inside"><ul>
+      <li>Rende de <b>14 a 38 Insígnias</b> por run (o máximo exige limpar as patrulhas). O Orc Falso dropa o anel direto com <b>10%</b>. <span class="src wiki">Wiki</span></li>
+      <li>Na Loja Orc <span class="loc">gef_fild10 233,197</span> você compra o anel e faz os encantamentos (Físico, Mágico ou Distância). Cada tentativa custa 1 Insígnia.</li>
+      <li>A run conta para o <b>Elo Lendário</b>.</li>
+    </ul>
+    <div class="note red"><b>Mate o Orc Falso antes da Senhora Orc</b>: a morte dela encerra a instância.<br>
+    <b>Para arqueiro:</b> o Orc Falso <b>teleporta quando é atacado de fora do alcance dele</b>, cura abaixo de 50% de HP e fica mais forte abaixo de 30%. Ele e a Senhora Orc são <span class="tag earth">Terra</span>, então use <span class="tag fire">Flecha de Fogo</span>.</div>
+    <div class="note">Cada tentativa de encantamento tem <b>30% de chance de destruir o anel</b>, e a chance de conseguir os 2 selos sem perder o anel é de 49%. Encante só com Insígnias sobrando para outro anel.</div>
+    </div></details>
+  </article>
+
+  <!-- 08 -->
+  <article class="stage searchable" id="s08" data-tier="4" data-chip="T 90+" data-search="ferlock aeroplano invasao uniforme sobretudo botas chapeu nivel 90 250 bilhetes dali02 comissario">
+    <div class="s-head"><div class="s-num">08</div><div class="s-title"><div class="s-lv">Trans 90+ · diário <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Invasão ao Aeroplano: set Ferlock</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Teleportador (aba Instâncias) → <span class="loc">dali02</span></dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>Uniforme + Sobretudo + Botas</b> (+ Chapéu)</dd></div>
+      <div><dt>💰 Custo</dt><dd>50 MoEdda/run · <b>250 Bilhetes</b>/peça (~13 runs)</dd></div>
+      <div><dt>⏱️ Frequência</dt><dd><span class="tag solo">solo</span> 1×/dia, <b>sem reentrada</b></dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="08a"><span>Consegui Uniforme, Sobretudo e Botas do Ferlock.</span></label>
+    </div>
+    <details><summary>Bônus do set e dicas da instância</summary><div class="inside"><div class="cols">
+      <div><h4>Set (Comissário Ferlock <span class="loc">dali02 136,85</span>) <span class="src wiki">Wiki</span></h4><ul>
+        <li><b>3 peças</b>: HP/SP máx. +15% e velocidade de movimento +20%. Com 30 de refino somado, HP/SP +5% a mais.</li>
+        <li><b>4 peças</b> (+ Chapéu): 5% de chance de recuperar 5% do dano físico em HP/SP.</li>
+        <li>Uniforme: +1 em todos os atributos, HP +500. Botas: ASPD +5%. Sobretudo: Esquiva +10 e resistência Neutro +5%.</li>
+      </ul></div>
+      <div><h4>Na instância</h4><ul>
+        <li>Cerca de 20 Bilhetes por run (18 dos invasores, 2 dos chefes).</li>
+        <li>Os chefes (Wyvern Gigante, Capitão Ferlock) são <b>Sombrio</b>: <span class="tag holy">Flecha de Prata</span> (Sagrado).</li>
+        <li>O Gremlin quebra armadura (leve Proteção Química). O Beholder petrifica e usa Dispel.</li>
+        <li>O Capitão tem 1,5M de HP: leve consumíveis. No fim, fale com o Chaos para receber a EXP e sair.</li>
+      </ul></div>
+    </div>
+    <div class="note red">Se morrer e sair, só entra de novo depois das 00h.</div>
+    <div class="note blue">O PDF também recomenda o Palácio das Mágoas (90+) como fonte de sustain. <span class="src pdf">PDF</span></div>
+    </div></details>
+  </article>
+
+  <!-- 09 -->
+  <article class="stage searchable" id="s09" data-tier="5" data-chip="Endgame" data-search="rubi safira fragmento ceruleo 1000 dic_dun01 dic_dun02 dic_dun03 scaraba lady safron vontade guerreiro espolio rekenber cecil colar safira">
+    <div class="s-head"><div class="s-num">09</div><div class="s-title"><div class="s-lv">Endgame <span class="here-tag">VOCÊ ESTÁ AQUI</span></div><h3>Arco Safira e Espólio Rekenber (Cecil)</h3></div><span class="s-count"></span></div>
+    <dl class="glance">
+      <div><dt>📍 Onde</dt><dd>Scaraba <span class="loc">dic_dun02</span> → <span class="loc">dic_dun03</span> · Bio3</dd></div>
+      <div><dt>🎯 Objetivo</dt><dd><b>Fragmento Cerúleo</b> + <b>Vontade do Guerreiro</b></dd></div>
+      <div><dt>💰 Custo</dt><dd>Arco Rubi <b>+7</b> + 1.000 Cerúleos</dd></div>
+      <div><dt>🛒 Troca</dt><dd>Lady Safron <span class="loc">prontera 191,219</span></dd></div>
+    </dl>
+    <div class="checklist">
+      <label class="checkline"><input type="checkbox" data-task="09a"><span>Tenho Arma Rubi +7 e 1.000 Fragmentos Cerúleos.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="09b"><span>Troquei pela Arma Safira e revisei meu equipamento.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="09c"><span>Consigo farmar dic_dun02 / estou me preparando para dic_dun03.</span></label>
+      <label class="checkline"><input type="checkbox" data-task="09d"><span>Peguei o Espólio do Cecil (Vontade do Guerreiro).</span></label>
+    </div>
+    <details><summary>Onde cai o Fragmento Cerúleo e como funciona o Espólio</summary><div class="inside"><div class="cols">
+      <div><h4>Fragmento Cerúleo <span class="src wiki">Wiki</span></h4>
+        <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Mapa</th><th>Chance</th></tr></thead><tbody>
+          <tr><td><span class="loc">dic_dun01</span> Túnel Kamidal</td><td>1% no chão</td></tr>
+          <tr><td><span class="loc">dic_dun02</span> Caverna Scaraba</td><td>5% por jogador + 1,87% no chão</td></tr>
+          <tr><td><span class="loc">dic_dun03</span> Scaraba Pesadelo</td><td><b>20% por jogador + 10% no chão</b></td></tr>
+        </tbody></table></div>
+        <p class="smallprint">Os ovos dourados do dic_dun03 não dropam fragmento. O caminho “dic_dun02 → dic_dun03” do PDF é exatamente o farm do Cerúleo.</p>
+        <ul>
+          <li>A Safira tem <b>25% mais ATQ</b> que a Rubi.</li>
+          <li>A Safira Rara troca 1:1 por Cerúleo.</li>
+          <li>Colar Rubi + 3.000 Cerúleos = <b>Colar Safira</b> (nível 90).</li>
+        </ul>
+      </div>
+      <div><h4>Espólio Rekenber <span class="src wiki">Wiki</span></h4><ul>
+        <li>NPC <b>Rekenber</b> <span class="loc">prontera 196,219</span>. Elmo do topo, nível 90 trans, +3 em todos os atributos.</li>
+        <li><b>1.000 Vontades + 5 Frios</b> compra o Espólio da sua classe; 500 Vontades + 3 Frios compra uma caixa aleatória (1 de 16).</li>
+        <li>Espólio do <b>Cecil</b> (Atirador de Elite): aumenta o dano de <b>Tiro Preciso, Ataque Aéreo e Assalto do Falcão</b>. Com arma prismática equipada: <b>+5% com a Rubi, +10% com a Safira</b>.</li>
+        <li>A Vontade do Guerreiro cai no Bio3: 20% por jogador, não recebe bônus de drop.</li>
+      </ul>
+      <p class="smallprint">“Frios” é o nome que aparece na Wiki; confirme o item no NPC. <span class="src chk">Conferir</span></p></div>
+    </div>
+    <div class="note red">Antes de converter, pergunte à NPC se cartas e encantamentos da Rubi passam para a Safira. Nem a Wiki nem o PDF dizem isso.</div>
+    </div></details>
+  </article>
+  </div>
+</section>
+
+<!-- ===================== ONDE UPAR ===================== -->
+<section class="section searchable" id="up" data-search="onde upar mapa mandragora flora muka planta carnivora les fabrica pessegueira bathory nepenthes tengu isis placa">
+  <div class="sec-head"><div><div class="kicker">Consulta rápida</div><h2>Onde upar (Arqueiro / Caçador)</h2><p>Rota “Distância” da Trilha do Iniciante, alinhada às Placas do Éden. Os mesmos mapas valem para o personagem trans.</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Nível</th><th>Placa</th><th>Mapa principal</th><th>Flecha</th><th>Alternativas / cuidado</th></tr></thead><tbody>
+    <tr><td class="lv">10–25</td><td><span class="tag">Placa 1</span></td><td>Mandrágora <span class="loc">prt_fild02</span> · Flora <span class="loc">mjolnir_11</span></td><td><span class="tag fire">Fogo</span></td><td>Muka <span class="loc">moc_fild18</span>. Os alvos são imóveis; use a Aljava de Flechas de Fogo que vem com a 1ª classe.</td></tr>
+    <tr><td class="lv">26–40</td><td><span class="tag">Placa 2</span></td><td>Flora <span class="loc">mjolnir_11</span> → Planta Carnívora <span class="loc">ein_fild04</span></td><td><span class="tag fire">Fogo</span></td><td>Nenhum dos dois alcança quem ataca de longe. Alternativa: Esqueleto Soldado e Arqueiro em <span class="loc">pay_dun01</span> (o Arqueiro atira de longe, então chegue perto dele primeiro).</td></tr>
+    <tr><td class="lv">41–60</td><td><span class="tag">Placa 3</span></td><td>Les <span class="loc">mosk_dun02</span> → Fábrica 2 <span class="loc">xmas_dun02</span></td><td>—</td><td>Na Fábrica 2, mate primeiro o Soldadinho de Chumbo, que ataca de longe. A Planta Carnívora continua uma opção.</td></tr>
+    <tr><td class="lv">61–80</td><td><span class="tag">Placa 4</span></td><td>Pessegueira Encantada <span class="loc">gon_dun01</span> → Bathory <span class="loc">alde_dun04</span></td><td><span class="tag fire">Fogo</span> na Pessegueira</td><td>Seu alcance é maior que o da Pessegueira. Use arma contra Humanoide na Bathory. Alternativa: Grand Orc <span class="loc">gef_fild14</span>.</td></tr>
+    <tr><td class="lv">81–99</td><td><span class="tag">Placa 5</span></td><td>Nepenthes <span class="loc">man_fild01</span> → Tengu <span class="loc">ama_dun03</span></td><td><span class="tag fire">Fogo</span> no Tengu</td><td>A Nepenthes é imóvel, tem alcance 7 e há cerca de 105 no mapa. O Tengu é Terra. Alternativa: Isis <span class="loc">moc_pryd04</span>. Use Asa de Mosca se aparecer Larva de Centopeia.</td></tr>
+  </tbody></table></div>
+  <p class="smallprint">Ajuste conforme a <b>Raça do Dia</b>. No Bestiário, 8.000 abates do mesmo monstro garantem a carta (<code>@bestiario</code>). <span class="src wiki">Wiki</span></p>
+</section>
+
+<!-- ===================== INSTÂNCIAS ===================== -->
+<section class="section" id="instancias">
+  <div class="sec-head"><div><div class="kicker">Rotina diária</div><h2>Instâncias</h2><p>Visão geral para decidir o que fazer hoje. <b>Todas as instâncias abaixo contam para o Elo Lendário</b> (25 por mês).</p></div></div>
+  <div class="table-wrap searchable" data-search="instancias tabela torre sem fim nidhogg altar selo thanatos aeroplano orcs maldicao glastheim ogh palacio magoas fenda dimensional memorias sarah prioridade"><table><thead><tr><th>Instância</th><th>Nível</th><th>Grupo</th><th>Recarga</th><th>Entrada</th><th>O que rende</th><th>Prioridade (Atirador)</th></tr></thead><tbody>
+    <tr><td><a href="#s07">Batalha dos Orcs</a></td><td class="lv">60+</td><td><span class="tag solo">solo ok</span></td><td>1×/dia</td><td>50 MoEdda</td><td>Anel dos Orcs (DES, selo de Distância com CRI/Fatal)</td><td><span class="prio a">ALTA</span> até ter o anel</td></tr>
+    <tr><td>Ninho de Nidhogg</td><td class="lv">70+</td><td><span class="tag party">grupo (1 ok)</span></td><td>24 h</td><td>50 MoEdda</td><td>Pele do Guardião → manto nível 90 (<b>só trans</b>)</td><td><span class="prio m">MÉDIA</span> chefe Sombrio: Flecha de Prata</td></tr>
+    <tr><td>Altar do Selo</td><td class="lv">75+</td><td><span class="tag party">2+</span></td><td>12 h</td><td>grátis</td><td>Chifres de Bafomé (1M z + materiais)</td><td><span class="prio b">BAIXA</span> <span class="src chk">Conferir</span></td></tr>
+    <tr><td><a href="#thanatos">Thanatos Corrompido</a></td><td class="lv">80–99</td><td><span class="tag party">1–12</span></td><td><b>48 h</b></td><td>100 MoEdda</td><td>Cinzas de Herói → <b>Arco de Cinzas</b> e equipamentos</td><td><span class="prio a">ALTA</span> em grupo</td></tr>
+    <tr><td><a href="#s08">Invasão ao Aeroplano</a></td><td class="lv">90+</td><td><span class="tag solo">solo</span></td><td>1×/dia</td><td>50 MoEdda</td><td>Set Ferlock (HP/SP, velocidade, ASPD)</td><td><span class="prio a">ALTA</span></td></tr>
+    <tr><td>Palácio das Mágoas</td><td class="lv">90+</td><td><span class="tag solo">solo</span></td><td>1×/dia</td><td>50 MoEdda</td><td>Fragmentos de Cinzas (~8/run) → <b>Abrasivo da Mira</b> (25) para o Arco de Cinzas · 300k EXP</td><td><span class="prio a">ALTA</span> se usar o Arco de Cinzas</td></tr>
+    <tr><td>Fenda Dimensional</td><td class="lv">90+</td><td><span class="tag party">1+</span></td><td>1×/dia</td><td>100 MoEdda</td><td>Joias → Pena: evolui equipamento +7 para Dimensional (Traje de Atirador, Travessa de Orleans, Sapatos Convergentes). <b>O refino volta a +0.</b></td><td><span class="prio a">ALTA</span></td></tr>
+    <tr><td><a href="#ogh">Maldição de Glastheim (OGH)</a></td><td class="lv">90+ <span class="muted">/ Hard 99</span></td><td><span class="tag party">1+</span></td><td>1×/dia por modo</td><td>100 MoEdda</td><td>Cristais Temporais → <b>Botas Temporais</b></td><td><span class="prio m">MÉDIA</span></td></tr>
+    <tr><td>Memórias de Sarah</td><td class="lv">90+</td><td><span class="tag party">1+</span></td><td>1×/dia</td><td>50 (só o líder)</td><td>Comidas de atributo +8/+9/+10</td><td><span class="prio m">MÉDIA</span> comida de DES</td></tr>
+    <tr><td>Torre sem Fim</td><td class="lv">90+</td><td><span class="tag party">2+</span></td><td>3 dias</td><td>100 MoEdda + 10k z</td><td><b>Afinidades</b> aleatórias (~2,3 por run)</td><td><span class="prio m">MÉDIA</span> 101 monstros por andar, dano em área ajuda</td></tr>
+    <tr><td colspan="7" class="smallprint">Também contam para o Elo Lendário: Torneio de Magia, Caverna do Polvo, Esgotos de Malangdo e Fábrica do Terror (sazonal). Cada instância conta 1×/dia, até 5 por dia por conta. Níveis, recargas e custos: <span class="src wiki">Wiki</span>. Prioridades: <span class="src int">Interpretação</span></td></tr>
+  </tbody></table></div>
+
+  <div class="cards">
+    <div class="card searchable" id="thanatos" data-search="thanatos corrompido tha_t01 memorial cinzas de heroi mercador cinzento arco de cinzas abrasivo empatia mimico espada magica">
+      <h4>Thanatos Corrompido <span class="src wiki">Wiki</span></h4>
+      <p><b>Entrada:</b> Teleportador <span class="loc">prontera 145,191</span> → Memorial <span class="loc">tha_t01 150,73</span>.</p>
+      <ul>
+        <li>São 8 andares e cada portal só abre com o andar limpo. Teleporte e Asa de Mosca não funcionam.</li>
+        <li>Os monstros dos andares são Fantasma e Morto-Vivo: <span class="tag holy">Flecha de Prata</span>.</li>
+        <li><b>Cinzas de Herói</b> (~123 por run) vão para o <b>Mercador Cinzento</b> <span class="loc">tha_t01 154,73</span>: 1.000 compra uma peça aleatória, <b>1.500 compra a escolhida</b> (inclui <b>Arco</b>).</li>
+        <li>As Cinzas rolam 20% por membro do grupo. Grupo cheio rende muito mais.</li>
+      </ul>
+      <p class="smallprint">O “Arco de Cinzas” do PDF é provavelmente este arco do Mercador Cinzento, que recebe 2 linhas de Abrasivo sem falha. <span class="src int">Interpretação</span> As cartas do combo Empatia vêm dos Anjos do andar (0,01%). <span class="src pdf">PDF</span></p>
+    </div>
+    <div class="card searchable" id="ogh" data-search="ogh old glast heim maldicao glastheim hugin glast_01 cristal temporal botas temporais amdarais oghcd">
+      <h4>Maldição de Glastheim (OGH) <span class="src wiki">Wiki</span></h4>
+      <p><b>Entrada:</b> Hugin em <span class="loc">glast_01</span> (Teleportador <span class="loc">glast_01 204,273</span>). O líder gera a Fenda Temporal.</p>
+      <ul>
+        <li><b>Normal</b> (90+): chefe Amdarais, ~25 Cristais Temporais.</li>
+        <li><b>Hard</b> (99, exige ter vencido o Normal): 35 a 38 Cristais.</li>
+        <li>A Governanta de Hugin troca Cristais por <b>Botas Temporais</b>. A Moeda Antiga de GH vira bota de atributo com slot.</li>
+        <li><code>@oghcd</code> mostra a recarga.</li>
+      </ul>
+      <p class="smallprint">O PDF pede um “segundo arco” para começar aqui e cita “Cavaleiros Brancos”. A Wiki não detalha isso. <span class="src chk">Conferir</span></p>
+    </div>
+    <div class="card searchable" data-search="elo lendario ordens lendarias moeda lendaria 25 instancias">
+      <h4>Elo Lendário <span class="src wiki">Wiki</span></h4>
+      <p class="big">+150% MoEdda</p>
+      <ul>
+        <li>Exige o Elo Incursor e 25 instâncias no mês (até 5 por dia; reinicia no dia 1).</li>
+        <li>Libera as <b>Ordens Lendárias</b>, que dão Moeda Lendária e as <b>relíquias do Orbe Dimensional</b> (10% de cada por entrega).</li>
+        <li>Fazer as instâncias diárias adianta o Renascimento Dimensional.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EQUIPAMENTOS ===================== -->
+<section class="section searchable" id="equip" data-search="materiais equipamentos kit aprimoravel arco rubi colar rubi safira colar safira ferlock anel orcs espolio cecil arco de cinzas botas temporais">
+  <div class="sec-head"><div><div class="kicker">Lista de compras</div><h2>Equipamentos e materiais</h2><p>Na ordem em que você vai precisar.</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Nível</th><th>Custo</th><th>Material vem de</th><th>Troca / NPC</th></tr></thead><tbody>
+    <tr><td><b>Kit Aprimorável</b><br><span class="smallprint">meta: tudo +10</span></td><td>—</td><td>5 MoEdda/peça (≈25–30 no total)</td><td>Contratos do Éden</td><td>Armeiro Ulf <span class="loc">moc_para01 21,35</span></td></tr>
+    <tr><td><b>Arco Rubi</b></td><td>45</td><td>1.000 Frag. Escarlates</td><td>Bio2 <span class="loc">lhz_dun02</span> · Bio3 <span class="loc">lhz_dun03</span></td><td>Madame Carmine <span class="src chk">Conferir</span></td></tr>
+    <tr><td><b>Anel dos Orcs</b></td><td>60</td><td>150 Insígnias dos Orcs</td><td>Batalha dos Orcs</td><td>Loja Orc <span class="loc">gef_fild10 233,197</span></td></tr>
+    <tr><td><b>Colar Rubi</b></td><td>70</td><td>3.000 Frag. Escarlates</td><td>Bio3 em grupo</td><td>Madame Carmine</td></tr>
+    <tr><td>Arco de Cinzas <span class="src int">Interpretação</span></td><td>80</td><td>1.500 Cinzas (escolhido)</td><td>Thanatos Corrompido</td><td>Mercador Cinzento <span class="loc">tha_t01 154,73</span></td></tr>
+    <tr><td><b>Set Ferlock</b></td><td>90</td><td>250 Bilhetes/peça</td><td>Invasão ao Aeroplano</td><td>Comissário Ferlock <span class="loc">dali02 136,85</span></td></tr>
+    <tr><td>Botas Temporais</td><td>90</td><td>Cristais Temporais</td><td>Maldição de Glastheim</td><td>Governanta de Hugin</td></tr>
+    <tr><td><b>Espólio do Cecil</b></td><td>90 T</td><td>1.000 Vontades + 5 Frios</td><td>Bio3 <span class="loc">lhz_dun03</span></td><td>Rekenber <span class="loc">prontera 196,219</span></td></tr>
+    <tr><td><b>Arco Safira</b></td><td>—</td><td>Arco Rubi +7 + 1.000 Cerúleos</td><td>Scaraba <span class="loc">dic_dun02</span>/<span class="loc">dic_dun03</span></td><td>Lady Safron <span class="loc">prontera 191,219</span></td></tr>
+    <tr><td><b>Colar Safira</b></td><td>90</td><td>Colar Rubi + 3.000 Cerúleos</td><td>Scaraba</td><td>Lady Safron</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ===================== BUILD ===================== -->
+<section class="section" id="build">
+  <div class="sec-head"><div><div class="kicker">Plano de habilidades</div><h2>Ataque da Fera → Tiro Preciso</h2><p>O PDF começa com Ataque da Fera linkado (alvo único) e migra aos poucos para Tiro Preciso (Sharp Shooting).</p></div></div>
+  <div class="cards">
+    <div class="card searchable" data-search="ataque da fera espirito do cacador link rajada de flechas des sor critico">
+      <h4>1 · Ataque da Fera <span class="src wiki">Wiki</span></h4>
+      <ul>
+        <li>Exige o <b>Espírito do Caçador</b> (link do Espiritualista).</li>
+        <li>Uma <b>Rajada de Flechas</b> libera o uso.</li>
+        <li>Dano: <b>(70 + 8×DES + 0,3×SOR)% do ATQ</b>. <b>Pode causar crítico</b>.</li>
+      </ul>
+      <p class="smallprint">O PDF indica a habilidade contra alvo único no Bio3 e no dic_dun02. <span class="src pdf">PDF</span></p>
+    </div>
+    <div class="card searchable" data-search="tiro preciso sharp shooting tiro certeiro alcance arco rubi espolio">
+      <h4>2 · Tiro Preciso (Sharp Shooting)</h4>
+      <ul>
+        <li>No Edda: alcance 9 → 11, SP 18–30 → 16–24, +20 de crítico. <span class="src chk">Conferir</span></li>
+        <li>É a habilidade que o <b>Arco Rubi/Safira (+20%)</b> e o <b>Espólio do Cecil</b> aumentam. Por isso a migração faz sentido depois da Rubi. <span class="src int">Interpretação</span></li>
+      </ul>
+      <p class="smallprint">O PDF escreve “Sharp Shoting”. A Wiki usa “Tiro Preciso” em Armas Prismáticas e Espólios; a página de Balanceamento pode usar outro nome.</p>
+    </div>
+    <div class="card searchable" data-search="visao real true sight ataque aereo assalto do falcao concentrar">
+      <h4>Outras mudanças úteis <span class="src wiki">Wiki</span></h4>
+      <ul>
+        <li><b>Visão Real</b>: dura 60s e dá +2% de ATQ por nível.</li>
+        <li><b>Concentrar</b>: dura 300s.</li>
+        <li><b>Rajada de Flechas</b>: pode causar crítico.</li>
+        <li><b>Ataque Aéreo</b> agora escala com AGI e não divide o dano entre os alvos. O Espírito do Caçador dá +50% a ele e ao Assalto do Falcão.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="searchable" data-search="flecha afiada 1764 abrasivo endow critico"><summary>Flecha Afiada (1764) vs. Abrasivo</summary><div class="inside">
+    <p>O PDF usa Flecha Afiada para economizar com Abrasivos, com endow se precisar de elemento. A Flecha Afiada dá crítico, mas é Neutra. <span class="src pdf">PDF</span></p>
+    <ul>
+      <li>Descubra quem dropa com <code>@whodrops 1764</code> e quem vende com <code>@ws 1764</code>.</li>
+      <li>Compare o custo por hora: Flecha Afiada + endow contra Abrasivo + flecha elemental do mapa.</li>
+    </ul>
+  </div></details>
+
+  <details class="searchable" data-search="critico formula resistencia sor def soft cap 70"><summary>Mecânicas do servidor que afetam a build</summary><div class="inside"><ul>
+    <li><b>Crítico:</b> chance = CRIT do atacante − (SOR do alvo × 0,2). O crítico causa <b>+40% de dano</b> no fim do cálculo e usa o ATQ máximo. Contra alvo dormindo, a chance dobra. <span class="src wiki">Wiki</span></li>
+    <li><b>DEF/DEFM:</b> conta integral até 70; acima disso, só 30% conta.</li>
+    <li>A redução de dano por raça/elemento tem limite de 80%.</li>
+    <li>ASPD máxima: 193. Atributo máximo: 99.</li>
+  </ul></div></details>
+
+  <details class="searchable" data-search="flechas elemento fogo prata sagrada terra morto vivo sombrio"><summary>Cola de flechas por conteúdo</summary><div class="inside">
+    <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Alvo</th><th>Flecha</th></tr></thead><tbody>
+      <tr><td>Plantas do início, Pessegueira, Tengu, Orc Falso, Senhora Orc (Terra)</td><td><span class="tag fire">Flecha de Fogo</span></td></tr>
+      <tr><td>Andares do Thanatos (Fantasma/Morto-Vivo), chefes do Aeroplano (Sombrio)</td><td><span class="tag holy">Flecha de Prata</span></td></tr>
+      <tr><td>Alvo neutro, build crítica</td><td>Flecha Afiada</td></tr>
+    </tbody></table></div>
+    <p class="smallprint">Elementos conforme a Wiki; a escolha de flecha segue as regras gerais do RO. <span class="src int">Interpretação</span></p>
+  </div></details>
+</section>
+
+<!-- ===================== NPCs ===================== -->
+<section class="section searchable" id="npcs" data-search="npc coordenadas prontera mestra classes funcionario edda madame carmine lady safron rekenber pedra runica teleportador armeiro ulf refinador kalango">
+  <div class="sec-head"><div><div class="kicker">Mapa rápido</div><h2>NPCs e coordenadas</h2><p>Tudo o que o guia cita, em um só lugar.</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>NPC</th><th>Local</th><th>Para quê</th></tr></thead><tbody>
+    <tr><td>Kalango</td><td><span class="loc">new_1-3 96,174</span></td><td>Sair do Campo de Treinamento</td></tr>
+    <tr><td>Mestra das Classes</td><td><span class="loc">prontera 158,193</span></td><td>Mudança de classe, renascer, Valquíria Dimensional</td></tr>
+    <tr><td>Funcionário Edda</td><td><span class="loc">prontera 164,187</span></td><td>Grupo Éden</td></tr>
+    <tr><td>Teleportador (instâncias)</td><td><span class="loc">prontera 145,191</span></td><td>Aba Instâncias: Orcs, Thanatos, Aeroplano</td></tr>
+    <tr><td>Pedra Rúnica</td><td><span class="loc">prontera 116,185</span></td><td>Sistema de Runas</td></tr>
+    <tr><td>Encantador Dimensional</td><td><span class="loc">prontera 176,240</span></td><td>Linhas em armaduras de Cinzas</td></tr>
+    <tr><td>Madame Carmine</td><td><span class="loc">prontera 196,219</span> ou <span class="loc">191,228</span> <span class="src chk">Conferir</span></td><td>Fragmento Escarlate → Arco/Colar Rubi</td></tr>
+    <tr><td>Lady Safron (Loja Safira)</td><td><span class="loc">prontera 191,219</span></td><td>Rubi +7 → Safira; Colar Safira</td></tr>
+    <tr><td>Rekenber</td><td><span class="loc">prontera 196,219</span></td><td>Espólios (Vontade do Guerreiro)</td></tr>
+    <tr><td>Armeiro Ulf</td><td><span class="loc">moc_para01 21,35</span></td><td>Kit Aprimorável</td></tr>
+    <tr><td>Refinador Aprimorável</td><td><span class="loc">moc_para01 19,35</span></td><td>Refino do kit (1 MoEdda, a falha não destrói)</td></tr>
+    <tr><td>Fragmento da Fenda / Loja Orc</td><td><span class="loc">gef_fild10 242,202</span> / <span class="loc">233,197</span></td><td>Batalha dos Orcs</td></tr>
+    <tr><td>Memorial / Mercador Cinzento</td><td><span class="loc">tha_t01 150,73</span> / <span class="loc">154,73</span></td><td>Thanatos / troca de Cinzas</td></tr>
+    <tr><td>Comissário Ferlock</td><td><span class="loc">dali02 136,85</span></td><td>Set Ferlock</td></tr>
+    <tr><td>Viajante das Dimensões</td><td><span class="loc">dali02 51,130</span></td><td>Abrasivos (Fragmentos de Cinzas)</td></tr>
+    <tr><td>Hugin / Teleportador</td><td><span class="loc">glast_01 204,273</span></td><td>Maldição de Glastheim</td></tr>
+  </tbody></table></div>
+  <p class="smallprint"><code>@ir</code> mostra o caminho até um destino (não teleporta).</p>
+</section>
+
+<!-- ===================== CONTA ===================== -->
+<section class="section" id="conta">
+  <div class="sec-head"><div><div class="kicker">Progressão compartilhada</div><h2>Sistemas da conta</h2><p>Fortalecem todos os personagens. Faça em paralelo, sem atrasar a Rubi.</p></div></div>
+
+  <div class="cards">
+    <div class="card searchable" data-search="elos grupo eden incursor ordens diarias moedda">
+      <h4>Elos do Éden <span class="src wiki">Wiki</span></h4>
+      <ul>
+        <li><b>Aventureiro</b>: 50 contratos da Placa 1 (+20% MoEdda)</li>
+        <li><b>Explorador</b>: 100 contratos da Placa 2</li>
+        <li><b>Desbravador</b>: 100 contratos da Placa 3</li>
+        <li><b>Expedicionário</b>: 100 contratos da Placa 4</li>
+        <li><b>Incursor</b>: 100 contratos da Placa 5 (+100% MoEdda e Ordens Diárias)</li>
+        <li><b>Lendário</b>: Incursor + 25 instâncias no mês (+150% MoEdda e Ordens Lendárias)</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="runas incursor conjunto pedra runica imperfeitas perfeitas zumbi prisioneiro petite alarme tamruan farao">
+      <h4>Runas: conjunto Incursor <span class="src wiki">Wiki</span></h4>
+      <ul>
+        <li><b>2 runas:</b> +1 ATQ e +1 Crítico por grau (até +20/+20).</li>
+        <li><b>3 runas:</b> +3% ASPD e +3% dano crítico.</li>
+        <li><b>5 runas:</b> +5% ASPD e +5% dano crítico.</li>
+        <li>Livros: Zumbi Prisioneiro, Petite Voador, Alarme, Tamruan e Faraó (MVP).</li>
+        <li>Ativar custa 30 Runas Imperfeitas. Subir os 20 graus custa cerca de 124 Perfeitas (20 Imperfeitas = 1 Perfeita).</li>
+      </ul>
+      <p class="smallprint">“Chegar ao conjunto 5” no PDF quer dizer, provavelmente, montar as 5 runas para ter o bônus completo. <span class="src int">Interpretação</span></p>
+    </div>
+    <div class="card searchable" data-search="afinidades celeridade fervor batalha perfurar armadura determinacao chefes">
+      <h4>Afinidades <span class="src pdf">PDF</span></h4>
+      <ul>
+        <li>Celeridade (T2)</li>
+        <li>Fervor de Batalha (T2)</li>
+        <li>Perfurar Armadura (T2)</li>
+        <li>Determinação (T2)</li>
+        <li>Afinidade contra chefes pode ficar para depois.</li>
+      </ul>
+    </div>
+  </div>
+
+  <details open class="searchable" data-search="progressao de conta bonus classes arquimago menestrel criador ninja professor desordeiro mestre-ferreiro espiritualista atirador de elite 99"><summary>Sistema de Progressão: quais classes upar até 99</summary><div class="inside">
+    <p>Os marcos são 50, 70, 80, 90 e 99. Para cada classe vale só o maior marco; classes diferentes somam. Os bônus valem para toda a conta, sem NPC e sem custo. <span class="src wiki">Wiki</span></p>
+    <div class="table-wrap"><table><thead><tr><th>Classe</th><th>Bônus no 99</th><th>Prioridade para Atirador</th></tr></thead><tbody>
+      <tr><td>Arquimago</td><td>+5% dano físico</td><td><span class="tag solo">Alta</span></td></tr>
+      <tr><td>Menestrel</td><td>+10% ASPD</td><td><span class="tag solo">Alta</span></td></tr>
+      <tr><td>Criador</td><td>Ignora 10% da DEF</td><td><span class="tag solo">Alta</span></td></tr>
+      <tr><td>Ninja</td><td>+5 Crítico</td><td><span class="tag solo">Alta (build crítica)</span></td></tr>
+      <tr><td>Professor / Desordeiro / Mestre-Ferreiro</td><td>+5% dano contra tamanho Grande / Médio / Pequeno</td><td>Situacional</td></tr>
+      <tr><td>Espiritualista</td><td>+5% dano contra Chefes</td><td>MVPs</td></tr>
+      <tr><td>Atirador de Elite (o seu)</td><td>+5 DEF fixa</td><td>Vem de graça</td></tr>
+    </tbody></table></div>
+  </div></details>
+
+  <details class="searchable" data-search="renascimento dimensional ullr freyja loki orbe valquiria penalidade exp roda reset 7 dias"><summary>Renascimento Dimensional</summary><div class="inside"><div class="cols">
+    <div><h4>Regras <span class="src wiki">Wiki</span></h4><ul>
+      <li>Requisito: <b>99/70 trans</b>. Valquíria Dimensional, pela Mestra das Classes.</li>
+      <li>Cada ritual custa <b>1 Orbe Dimensional</b>: 5 relíquias das Ordens Lendárias + 1.000.000 z.</li>
+      <li>Você volta para Aprendiz 1/1 com 48 pontos de atributo.</li>
+      <li>Intervalo de <b>7 dias</b> entre rituais. A Chave do Renascimento zera o intervalo (25 pontos na Loja de Votos).</li>
+      <li>Penalidade de EXP permanente: <b>−5% por anel</b> (trans).</li>
+    </ul>
+    <div class="note red">O ritual <b>apaga contratos do Éden e Ordens em andamento</b>. Entregue tudo antes.</div></div>
+    <div><h4>Caminhos para arqueiro</h4>
+      <div class="table-wrap"><table style="min-width:0"><thead><tr><th>Caminho</th><th>Anel 3 (acumulado)</th></tr></thead><tbody>
+        <tr><td><b>Ullr</b> (DES)</td><td>DES +6, dano à distância +15%, Precisão +30</td></tr>
+        <tr><td><b>Freyja</b> (SOR)</td><td>SOR +6, dano crítico +15%, Crítico +30</td></tr>
+        <tr><td>Loki (AGI)</td><td>AGI +6, ASPD +15%, Esquiva +30</td></tr>
+      </tbody></table></div>
+      <p class="smallprint">O PDF fala em 6 resets em dois caminhos (3 anéis em cada) e depois SOR. Leitura provável: Ullr e mais um caminho (Loki ou Freyja) primeiro; Freyja depois. <span class="src int">Interpretação</span></p>
+    </div>
+  </div></div></details>
+</section>
+
+<!-- ===================== COMANDOS ===================== -->
+<section class="section searchable" id="comandos" data-search="comandos ii whodrops whereis mi ws roda bestiario oghcd alootid eqsetup battlestats ir">
+  <div class="sec-head"><div><div class="kicker">Dentro do jogo</div><h2>Comandos úteis</h2><p>Clique em Copiar e troque o texto de exemplo.</p></div></div>
+  <div class="cmds">
+    <div class="cmd"><div><code>@whodrops 1764</code><span>Quais monstros dropam o item</span></div><button class="btn small copy" data-copy="@whodrops ">Copiar</button></div>
+    <div class="cmd"><div><code>@whereis NOME</code><span>Em quais mapas o monstro aparece</span></div><button class="btn small copy" data-copy="@whereis ">Copiar</button></div>
+    <div class="cmd"><div><code>@mi NOME</code><span>Atributos, elemento, EXP e drops do monstro</span></div><button class="btn small copy" data-copy="@mi ">Copiar</button></div>
+    <div class="cmd"><div><code>@ii 1764</code><span>Informações do item</span></div><button class="btn small copy" data-copy="@ii ">Copiar</button></div>
+    <div class="cmd"><div><code>@ws ITEM</code><span>Quem vende o item nas lojas (ex.: fragmentos)</span></div><button class="btn small copy" data-copy="@ws ">Copiar</button></div>
+    <div class="cmd"><div><code>@bestiario</code><span>Progresso das cartas do Bestiário</span></div><button class="btn small copy" data-copy="@bestiario">Copiar</button></div>
+    <div class="cmd"><div><code>@roda</code><span>Roda do Renascimento Dimensional</span></div><button class="btn small copy" data-copy="@roda">Copiar</button></div>
+    <div class="cmd"><div><code>@oghcd</code><span>Recarga da Maldição de Glastheim</span></div><button class="btn small copy" data-copy="@oghcd">Copiar</button></div>
+    <div class="cmd"><div><code>@eqsetup</code><span>4 conjuntos de equipamento (trocar de arco rápido)</span></div><button class="btn small copy" data-copy="@eqsetup">Copiar</button></div>
+    <div class="cmd"><div><code>@battlestats</code><span>Ver seus atributos de combate</span></div><button class="btn small copy" data-copy="@battlestats">Copiar</button></div>
+    <div class="cmd"><div><code>@alootid ID</code><span>Autoloot de itens específicos (VIP)</span></div><button class="btn small copy" data-copy="@alootid ">Copiar</button></div>
+    <div class="cmd"><div><code>@noks</code><span>Proteção contra roubo de monstro</span></div><button class="btn small copy" data-copy="@noks">Copiar</button></div>
+  </div>
+  <p class="smallprint">Lista conferida em “Informações do Servidor” na Wiki. <span class="src wiki">Wiki</span></p>
+</section>
+
+<!-- ===================== FONTES ===================== -->
+<section class="section" id="fontes">
+  <div class="sec-head"><div><div class="kicker">Transparência</div><h2>Fontes e correções</h2><p>Revisão de 30/11/2026. Os dados do jogo mudam com patches; confira no cliente antes de gastar recursos raros.</p></div></div>
+  <details open><summary>O que foi corrigido em relação à versão anterior</summary><div class="inside"><ul>
+    <li><b>Kit e refino Aprimorável (conferido no jogo):</b> cada peça custa <b>5 MoEdda</b>, o refino custa <b>1 MoEdda</b> por tentativa e a falha <b>não destrói</b> a peça. A Wiki (Trilha do Iniciante) ainda mostra os valores antigos: 50 por peça, 100 por tentativa e falha que destrói.</li>
+    <li><b>Arco de Cinzas:</b> saiu da etapa 40–70. Ele vem do Thanatos (nível 80+), pelas Cinzas de Herói.</li>
+    <li><b>Fragmento Cerúleo:</b> agora com as fontes (dic_dun01/02/03) e a localização da Lady Safron. O “dic_dun02 → dic_dun03” do PDF é o farm de Cerúleo.</li>
+    <li><b>Vontade do Guerreiro / Espólio Rekenber:</b> agora com o que é (elmo do Cecil para Atirador), quanto custa e onde trocar.</li>
+    <li><b>Biolab 3:</b> os 20%/7,5% são do Fragmento Escarlate; os 3.000 do Colar Rubi são em Fragmentos Escarlates.</li>
+    <li><b>Sharp Shooting</b> agora se chama Tiro Preciso, como na Wiki, e o guia explica por que a migração acontece (bônus da Rubi/Safira e do Espólio).</li>
+    <li><b>Thanatos:</b> 1 a 12 jogadores (não exige grupo), recarga de 48 h, 100 MoEdda. Cinzas e Mercador Cinzento incluídos.</li>
+    <li><b>OGH</b> é a instância “Maldição de Glastheim”: entrada, modos e Botas Temporais.</li>
+    <li><b>Batalha dos Orcs:</b> o Orc Falso teleporta quando é atacado de fora do alcance dele, o que importa para arqueiro.</li>
+    <li><b>Set Ferlock:</b> incluído o bônus de 4 peças (Chapéu) e a regra de não reentrar.</li>
+    <li><b>Renascimento Dimensional:</b> requisito 99/70, receita do Orbe, aviso de que contratos são apagados, e Loki como caminho possível.</li>
+    <li><b>Progressão de conta:</b> incluídos o Mestre-Ferreiro e o bônus do próprio Atirador de Elite.</li>
+    <li><b>Runas Incursor:</b> incluídos os bônus e os livros.</li>
+    <li>“Mestre das Classes” passou a “Mestra das Classes”, com a coordenada.</li>
+  </ul></div></details>
+  <details><summary>Páginas consultadas</summary><div class="inside"><ul>
+    <li>PDF <b>PROGRESSAO EDDA</b> (roteiro de jogador, 9 páginas).</li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Trilha_do_Iniciante" target="_blank" rel="noopener">Trilha do Iniciante</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Armas_Prism%C3%A1ticas" target="_blank" rel="noopener">Armas Prismáticas</a> (Rubi, Safira, fragmentos)</li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Esp%C3%B3lios_Rekenber" target="_blank" rel="noopener">Espólios Rekenber</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Batalha_dos_Orcs" target="_blank" rel="noopener">Batalha dos Orcs</a> · <a href="https://wiki.eddaworld.com.br/index.php/Invas%C3%A3o_ao_Aeroplano" target="_blank" rel="noopener">Invasão ao Aeroplano</a> · <a href="https://wiki.eddaworld.com.br/index.php/Thanatos_Corrompido" target="_blank" rel="noopener">Thanatos Corrompido</a> · <a href="https://wiki.eddaworld.com.br/index.php/Maldi%C3%A7%C3%A3o_de_Glastheim" target="_blank" rel="noopener">Maldição de Glastheim</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Balanceamento_de_Classes" target="_blank" rel="noopener">Balanceamento de Classes</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Progress%C3%A3o" target="_blank" rel="noopener">Sistema de Progressão</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Runas" target="_blank" rel="noopener">Sistema de Runas</a> · <a href="https://wiki.eddaworld.com.br/index.php/Renascimento_Dimensional" target="_blank" rel="noopener">Renascimento Dimensional</a></li>
+    <li><a href="https://wiki.eddaworld.com.br/index.php/Informa%C3%A7%C3%B5es_do_Servidor" target="_blank" rel="noopener">Informações do Servidor</a> · <a href="https://wiki.eddaworld.com.br/index.php/P%C3%A1gina_Principal" target="_blank" rel="noopener">Página Principal</a></li>
+  </ul></div></details>
+  <div class="note">Ainda não confirmado: a coordenada exata da Madame Carmine; se cartas e encantamentos passam da Rubi para a Safira; o item “Frios” do Espólio; o arco secundário e os “Cavaleiros Brancos” que o PDF cita para o OGH; a distribuição de atributos e pontos de habilidade (o PDF não traz).</div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap">Guia comunitário, não oficial, do Edda World. Se houver divergência, valem o jogo e a Wiki oficial. Arquivo único, funciona offline; o checklist fica salvo no localStorage deste navegador.</div></footer>
+
+<script>
+(()=>{
+ const KEY='edda-progressao-sniper-checks-v1';
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const stages=$$('.stage');
+ const boxes=$$('input[data-task]');
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
+
+ // level picker
+ const picker=$('#picker');
+ stages.forEach(s=>{
+   const a=document.createElement('a');a.href='#'+s.id;a.className='chip';
+   a.style.setProperty('--c',getComputedStyle(s).getPropertyValue('--c'));
+   a.innerHTML='<span class="dot"></span>'+s.querySelector('.s-num').textContent+' · '+(s.dataset.chip||'');
+   a.addEventListener('click',()=>{s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),900)});
+   s._chip=a;picker.appendChild(a);
+ });
+
+ function refresh(){
+   let current=null;
+   stages.forEach(s=>{
+     const bs=[...s.querySelectorAll('input[data-task]')];
+     const d=bs.filter(b=>b.checked).length;
+     const c=s.querySelector('.s-count');
+     const ok=bs.length&&d===bs.length;
+     c.textContent=ok?'✓ concluída':d+'/'+bs.length;c.classList.toggle('ok',ok);
+     s.classList.toggle('complete',ok);s._chip.classList.toggle('done',ok);
+     if(!ok&&!current)current=s;
+   });
+   stages.forEach(s=>{s.classList.toggle('current',s===current);s._chip.classList.toggle('cur',s===current)});
+   const done=boxes.filter(b=>b.checked).length,pct=boxes.length?Math.round(done/boxes.length*100):0;
+   $('#progressFill').style.width=pct+'%';
+   $('#progressCaption').textContent=done+' de '+boxes.length+' tarefas · '+pct+'%';
+   const t=$('#hereTitle'),w=$('#hereWhere'),ul=$('#hereTasks'),j=$('#hereJump');
+   ul.innerHTML='';
+   if(!current){t.textContent='Trilha concluída 🎉';w.textContent='Agora é otimizar: refino, Runas, Progressão de conta e Renascimento Dimensional.';j.href='#conta';return}
+   t.textContent=current.querySelector('.s-num').textContent+' · '+current.querySelector('h3').textContent;
+   const lv=current.querySelector('.s-lv').firstChild.textContent.trim();
+   const where=current.querySelector('.glance dd')?.textContent.trim()||'';
+   w.textContent=lv+' · '+where;
+   current.querySelectorAll('input[data-task]:not(:checked)').forEach(b=>{const li=document.createElement('li');li.textContent=b.nextElementSibling.textContent;ul.appendChild(li)});
+   j.href='#'+current.id;
+ }
+
+ boxes.forEach(b=>{
+   b.checked=!!saved[b.dataset.task];
+   b.closest('.checkline').classList.toggle('done',b.checked);
+   b.addEventListener('change',()=>{
+     saved[b.dataset.task]=b.checked;
+     try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+     b.closest('.checkline').classList.toggle('done',b.checked);refresh();
+   });
+ });
+ refresh();
+
+ $('#resetChecks').addEventListener('click',()=>{
+   if(!confirm('Apagar todas as marcações deste navegador?'))return;
+   boxes.forEach(b=>{b.checked=false;b.closest('.checkline').classList.remove('done')});
+   saved={};try{localStorage.removeItem(KEY)}catch(e){};refresh();
+ });
+ $('#printBtn').addEventListener('click',()=>{$$('details').forEach(d=>d.open=true);window.print()});
+
+ const tg=$('#toggleAll');let allOpen=false;
+ tg.addEventListener('click',()=>{allOpen=!allOpen;$$('details').forEach(d=>d.open=allOpen);tg.textContent=allOpen?'Recolher tudo':'Expandir tudo'});
+
+ $$('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copiado!'}catch(e){btn.textContent='Erro'}
+   setTimeout(()=>btn.textContent='Copiar',1200);
+ }));
+
+ // search
+ const norm=s=>(s||'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const items=$$('.searchable'), sections=$$('main > .section');
+ $('#search').addEventListener('input',e=>{
+   const q=norm(e.target.value.trim());
+   items.forEach(el=>{
+     const hit=!q||norm(el.textContent).includes(q)||norm(el.dataset.search).includes(q);
+     el.classList.toggle('hidden',!hit);
+     if(q&&hit)el.querySelectorAll('details').forEach(d=>{if(norm(d.textContent).includes(q))d.open=true});
+     if(q&&hit&&el.tagName==='DETAILS')el.open=true;
+   });
+   let any=false;
+   sections.forEach(sec=>{
+     const own=sec.classList.contains('searchable');
+     const vis=!q||(own?!sec.classList.contains('hidden'):[...sec.querySelectorAll('.searchable')].some(x=>!x.classList.contains('hidden')));
+     if(!own)sec.classList.toggle('hidden',!vis);
+     if(vis)any=true;
+   });
+   $('#picker').classList.toggle('hidden',!!q);
+   $('#noResults').style.display=q&&!any?'block':'none';
+ });
+
+ // nav highlight
+ const navLinks=$$('#nav a');
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+ sections.forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>

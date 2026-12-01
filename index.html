@@ -118,6 +118,7 @@ details .inside{padding:2px 14px 12px;color:#c9d6e5;font-size:.9rem}
 /* source badges */
 .src{display:inline-block;font-size:.64rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:1px 5px;margin-left:4px;vertical-align:1px}
 .src.wiki{background:#123049;color:#9fd6ff}.src.pdf{background:#2e2a17;color:#f2d68d}.src.int{background:#2a1f3d;color:#d1b9ff}.src.chk{background:#3a1d22;color:#ffb3b3}
+.src.jogo{background:#173528;color:#a7eac3}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);margin:0 0 14px}
 
 .tag{display:inline-block;background:#203450;color:#d6e7fa;border-radius:6px;padding:1px 6px;font-size:.74rem;margin:1px 2px 1px 0;white-space:nowrap}
@@ -241,6 +242,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
   <span><span class="src wiki">Wiki</span> conferido na Wiki do servidor</span>
   <span><span class="src pdf">PDF</span> vem do roteiro original</span>
   <span><span class="src int">Interpretação</span> dedução deste guia</span>
+  <span><span class="src jogo">Jogo</span> conferido no jogo por jogador</span>
   <span><span class="src chk">Conferir</span> divergência, dado incerto ou valor atualizado no jogo</span>
 </div>
 
@@ -304,7 +306,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       <div class="tl-lv">T 80+<small>Thanatos</small><a href="#thanatos">detalhes →</a></div>
       <div class="tl-cell"><div class="k">Foco</div>Continuar o Bio3 (Colar Rubi) e refinar o Arco Rubi até +7.</div>
       <div class="tl-cell"><div class="k">Instâncias</div><span class="tag party">Thanatos (48 h)</span> <span class="tag party">Altar do Selo 75+ (12 h)</span></div>
-      <div class="tl-cell"><div class="k">Por quê</div>As Cinzas de Herói compram o <b>Arco de Cinzas</b> (segundo arco) e equipamentos. Quanto maior o grupo, mais Cinzas.</div>
+      <div class="tl-cell"><div class="k">Por quê</div>As Cinzas de Herói compram o <b>Arco de Cinzas</b> e equipamentos. Quanto maior o grupo, mais Cinzas.</div>
     </div>
     <div class="tl-item milestone" data-tier="4">
       <div class="tl-lv">T 90+<small>Rotina completa</small><a href="#instancias">instâncias →</a></div>
@@ -472,7 +474,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       <div><dt>📍 Onde</dt><dd>Biolab 2 <span class="loc">lhz_dun02</span> (solo) → Biolab 3 <span class="loc">lhz_dun03</span> (grupo)</dd></div>
       <div><dt>🎯 Objetivo</dt><dd><b>Fragmento Escarlate</b></dd></div>
       <div><dt>💰 Custo</dt><dd>Arco <b>1.000</b> frags · Colar <b>3.000</b> frags</dd></div>
-      <div><dt>🛒 Troca</dt><dd>Madame Carmine <span class="loc">prontera 196,219</span> <span class="src chk">Conferir</span></dd></div>
+      <div><dt>🛒 Troca</dt><dd>Madame Carmine <span class="loc">prontera 196,219</span> <span class="src jogo">Jogo</span></dd></div>
     </dl>
     <div class="checklist">
       <label class="checkline"><input type="checkbox" data-task="06a"><span>Juntei 1.000 Fragmentos Escarlates e troquei pelo Arco Rubi.</span></label>
@@ -495,7 +497,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       </ul></div>
     </div>
     <div class="note red">O Biolab 3 é perigoso. Os guardiões são Seyren, Eremes, Harword, Margaretha, Cecil e Kathryne, e quando nasce o MVP o mapa vira PvP. Entre com grupo preparado: veja <a href="#bio3">Biolab 3: como se preparar</a>.</div>
-    <div class="note"><b>Coordenada da Madame Carmine:</b> a Trilha do Iniciante diz <span class="loc">prontera 196,219</span>, mas a página Armas Prismáticas diz <span class="loc">prontera 191,228</span>. O Rekenber também aparece em 196,219. Confira no jogo. <span class="src chk">Conferir</span></div>
+    <div class="note"><b>Madame Carmine:</b> fica em <span class="loc">prontera 196,219</span>, como dizem a Trilha do Iniciante e a página de Mineração. A coordenada 191,228 da página Armas Prismáticas está desatualizada. <span class="src jogo">Jogo</span></div>
     </div></details>
   </article>
 
@@ -584,13 +586,13 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       </div>
       <div><h4>Espólio Rekenber <span class="src wiki">Wiki</span></h4><ul>
         <li>NPC <b>Rekenber</b> <span class="loc">prontera 196,219</span>. Elmo do topo, nível 90 trans, +3 em todos os atributos.</li>
-        <li><b>1.000 Vontades + 5 Frios</b> compra o Espólio da sua classe; 500 Vontades + 3 Frios compra uma caixa aleatória (1 de 16).</li>
+        <li><b>1.000 Vontades + 5 Frios dos Mortos</b> compra o Espólio da sua classe; 500 Vontades + 3 Frios dos Mortos compra uma caixa aleatória (1 de 16).</li>
         <li>Espólio do <b>Cecil</b> (Atirador de Elite): aumenta o dano de <b>Tiro Preciso, Ataque Aéreo e Assalto do Falcão</b>. Com arma prismática equipada: <b>+5% com a Rubi, +10% com a Safira</b>.</li>
         <li>A Vontade do Guerreiro cai no Bio3: 20% por jogador, não recebe bônus de drop. Preparação do farm em <a href="#bio3">Biolab 3</a>.</li>
       </ul>
-      <p class="smallprint">“Frios” é o nome que aparece na Wiki; confirme o item no NPC. <span class="src chk">Conferir</span></p></div>
+      <p class="smallprint">O <b>Frio dos Mortos</b> cai dos MVPs do Bio3 (50% por MVP), não dos guardiões. <span class="src jogo">Jogo</span></p></div>
     </div>
-    <div class="note red">Antes de converter, pergunte à NPC se cartas e encantamentos da Rubi passam para a Safira. Nem a Wiki nem o PDF dizem isso.</div>
+    <div class="note red"><b>Cartas e encantamentos não passam para a Safira.</b> A Arma Rubi +7 é consumida na troca com tudo o que estiver nela, e a Safira sai nova, +0. Tire as cartas antes, se valer a pena. <span class="src wiki">Wiki</span></div>
     </div></details>
   </article>
   </div>
@@ -638,7 +640,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
       </ul>
       <p class="smallprint">O “Arco de Cinzas” do PDF é provavelmente este arco do Mercador Cinzento, que recebe 2 linhas de Abrasivo sem falha. <span class="src int">Interpretação</span> As cartas do combo Empatia vêm dos Anjos do andar (0,01%). <span class="src pdf">PDF</span></p>
     </div>
-    <div class="card searchable" id="ogh" data-search="ogh old glast heim maldicao glastheim hugin glast_01 cristal temporal botas temporais amdarais oghcd">
+    <div class="card searchable" id="ogh" data-search="ogh old glast heim maldicao glastheim hugin glast_01 cristal temporal botas temporais amdarais oghcd manuscritos cavaleiro branco colecionador de cartas segundo arco">
       <h4>Maldição de Glastheim (OGH) <span class="src wiki">Wiki</span></h4>
       <p><b>Entrada:</b> Hugin em <span class="loc">glast_01</span> (Teleportador <span class="loc">glast_01 204,273</span>). O líder gera a Fenda Temporal.</p>
       <ul>
@@ -647,7 +649,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
         <li>A Governanta de Hugin troca Cristais por <b>Botas Temporais</b>. A Moeda Antiga de GH vira bota de atributo com slot.</li>
         <li><code>@oghcd</code> mostra a recarga.</li>
       </ul>
-      <p class="smallprint">O PDF pede um “segundo arco” para começar aqui e cita “Cavaleiros Brancos”. A Wiki não detalha isso. <span class="src chk">Conferir</span></p>
+      <p class="smallprint"><b>Cavaleiros Brancos:</b> os <b>Manuscritos de Glast Heim</b> compram as <b>Cartas Cavaleiro Branco</b> no Colecionador de Cartas. <span class="src jogo">Jogo</span> <b>Segundo arco:</b> é um arco com outras cartas, para trocar conforme o conteúdo (use <code>@eqsetup</code>). Ajuda, mas exige muito investimento: deixe para depois do principal. <span class="src jogo">Jogo</span></p>
     </div>
     <div class="card searchable" data-search="elo lendario ordens lendarias moeda lendaria 25 instancias">
       <h4>Elo Lendário <span class="src wiki">Wiki</span></h4>
@@ -785,7 +787,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
         <li>Cada abate dá, em média, <b>0,2 Fragmento + 0,2 Vontade</b> para você, mais a sua parte do chão.</li>
         <li><b>Colar Rubi</b> (3.000): cerca de <b>15.000 abates</b> perto de você.</li>
         <li><b>Espólio</b> (1.000 Vontades): cerca de <b>5.000 abates</b>. Quando o Colar ficar pronto, as Vontades do Espólio também estarão.</li>
-        <li>Os <b>5 Frios dos Mortos</b> só vêm dos MVPs. Se demorar, procure com <code>@ws</code>.</li>
+        <li>Os <b>5 Frios dos Mortos</b> só vêm dos <b>MVPs do Bio3</b>, não dos guardiões. Se demorar, procure com <code>@ws</code>.</li>
       </ul>
     </div>
   </div>
@@ -858,7 +860,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <p class="smallprint">Sistema MVP e Espólios Rekenber <span class="src wiki">Wiki</span></p></div></details>
   </div>
 
-  <details class="searchable" data-search="checklist antes de entrar bio3"><summary>Checklist antes de entrar</summary><div class="inside"><ul>
+  <details class="searchable" data-search="checklist antes de entrar bio3 entrada como entrar teleportador biolaboratorio portal do meio"><summary>Checklist antes de entrar</summary><div class="inside"><ul>
     <li>☐ Grupo formado e todos com o ponto de retorno em Lighthalzen.</li>
     <li>☐ Curandeira (Bênção + Agilidade + Espírito com o Colar do Elo Espiritual).</li>
     <li>☐ Flechas: Cristal, Vento, Sombria, Pedra, Imaterial e uma neutra.</li>
@@ -867,7 +869,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <li>☐ <code>@autoloot</code> ligado (VIP) e peso abaixo de 50%.</li>
     <li>☐ <code>@mvplive</code>: se o MVP do Bio3 estiver vivo, o mapa está em PvP.</li>
   </ul>
-  <p class="smallprint">Como entrar no <span class="loc">lhz_dun03</span> (Teleportador ou caminho pelo Biolab) não está na Wiki. <span class="src chk">Conferir</span></p></div></details>
+  <p class="smallprint"><b>Como entrar no <span class="loc">lhz_dun03</span>:</b> Teleportador → <b>Biolaboratório</b> → desça por qualquer um dos portais (direita ou esquerda) → entre no <b>portal do meio</b>. <span class="src jogo">Jogo</span></p></div></details>
 </section>
 
 <!-- ===================== EQUIPAMENTOS ===================== -->
@@ -875,13 +877,13 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
   <div class="sec-head"><div><div class="kicker">Lista de compras</div><h2>Equipamentos e materiais</h2><p>Na ordem em que você vai precisar.</p></div></div>
   <div class="table-wrap"><table><thead><tr><th>Item</th><th>Nível</th><th>Custo</th><th>Material vem de</th><th>Troca / NPC</th></tr></thead><tbody>
     <tr><td><b>Kit Aprimorável</b><br><span class="smallprint">meta: tudo +10</span></td><td>—</td><td>5 MoEdda/peça (≈25–30 no total)</td><td>Contratos do Éden</td><td>Armeiro Ulf <span class="loc">moc_para01 21,35</span></td></tr>
-    <tr><td><b>Arco Rubi</b></td><td>45</td><td>1.000 Frag. Escarlates</td><td>Bio2 <span class="loc">lhz_dun02</span> · Bio3 <span class="loc">lhz_dun03</span></td><td>Madame Carmine <span class="src chk">Conferir</span></td></tr>
+    <tr><td><b>Arco Rubi</b></td><td>45</td><td>1.000 Frag. Escarlates</td><td>Bio2 <span class="loc">lhz_dun02</span> · Bio3 <span class="loc">lhz_dun03</span></td><td>Madame Carmine <span class="loc">prontera 196,219</span></td></tr>
     <tr><td><b>Anel dos Orcs</b></td><td>60</td><td>150 Insígnias dos Orcs</td><td>Batalha dos Orcs</td><td>Loja Orc <span class="loc">gef_fild10 233,197</span></td></tr>
     <tr><td><b>Colar Rubi</b></td><td>70</td><td>3.000 Frag. Escarlates</td><td>Bio3 em grupo</td><td>Madame Carmine</td></tr>
     <tr><td>Arco de Cinzas <span class="src int">Interpretação</span></td><td>80</td><td>1.500 Cinzas (escolhido)</td><td>Thanatos Corrompido</td><td>Mercador Cinzento <span class="loc">tha_t01 154,73</span></td></tr>
     <tr><td><b>Set Ferlock</b></td><td>90</td><td>250 Bilhetes/peça</td><td>Invasão ao Aeroplano</td><td>Comissário Ferlock <span class="loc">dali02 136,85</span></td></tr>
     <tr><td>Botas Temporais</td><td>90</td><td>Cristais Temporais</td><td>Maldição de Glastheim</td><td>Governanta de Hugin</td></tr>
-    <tr><td><b>Espólio do Cecil</b></td><td>90 T</td><td>1.000 Vontades + 5 Frios</td><td>Bio3 <span class="loc">lhz_dun03</span></td><td>Rekenber <span class="loc">prontera 196,219</span></td></tr>
+    <tr><td><b>Espólio do Cecil</b></td><td>90 T</td><td>1.000 Vontades + 5 Frios dos Mortos (MVPs do Bio3)</td><td>Bio3 <span class="loc">lhz_dun03</span></td><td>Rekenber <span class="loc">prontera 196,219</span></td></tr>
     <tr><td><b>Arco Safira</b></td><td>—</td><td>Arco Rubi +7 + 1.000 Cerúleos</td><td>Scaraba <span class="loc">dic_dun02</span>/<span class="loc">dic_dun03</span></td><td>Lady Safron <span class="loc">prontera 191,219</span></td></tr>
     <tr><td><b>Colar Safira</b></td><td>90</td><td>Colar Rubi + 3.000 Cerúleos</td><td>Scaraba</td><td>Lady Safron</td></tr>
   </tbody></table></div>
@@ -954,7 +956,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <tr><td>Teleportador (instâncias)</td><td><span class="loc">prontera 145,191</span></td><td>Aba Instâncias: Orcs, Thanatos, Aeroplano</td></tr>
     <tr><td>Pedra Rúnica</td><td><span class="loc">prontera 116,185</span></td><td>Sistema de Runas</td></tr>
     <tr><td>Encantador Dimensional</td><td><span class="loc">prontera 176,240</span></td><td>Linhas em armaduras de Cinzas</td></tr>
-    <tr><td>Madame Carmine</td><td><span class="loc">prontera 196,219</span> ou <span class="loc">191,228</span> <span class="src chk">Conferir</span></td><td>Fragmento Escarlate → Arco/Colar Rubi</td></tr>
+    <tr><td>Madame Carmine</td><td><span class="loc">prontera 196,219</span> <span class="src jogo">Jogo</span></td><td>Fragmento Escarlate → Arco/Colar Rubi</td></tr>
     <tr><td>Lady Safron (Loja Safira)</td><td><span class="loc">prontera 191,219</span></td><td>Rubi +7 → Safira; Colar Safira</td></tr>
     <tr><td>Rekenber</td><td><span class="loc">prontera 196,219</span></td><td>Espólios (Vontade do Guerreiro)</td></tr>
     <tr><td>Armeiro Ulf</td><td><span class="loc">moc_para01 21,35</span></td><td>Kit Aprimorável</td></tr>
@@ -1078,6 +1080,8 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <li><b>Progressão de conta:</b> incluídos o Mestre-Ferreiro e o bônus do próprio Atirador de Elite.</li>
     <li><b>Runas Incursor:</b> incluídos os bônus e os livros.</li>
     <li>“Mestre das Classes” passou a “Mestra das Classes”, com a coordenada.</li>
+    <li><b>Conferido no jogo:</b> a Madame Carmine fica em prontera 196,219; o Frio dos Mortos cai dos MVPs do Bio3; os Cavaleiros Brancos do OGH são as cartas compradas com Manuscritos de Glast Heim; o “segundo arco” é um arco com outras cartas; e o caminho de entrada do lhz_dun03.</li>
+    <li><b>Rubi → Safira:</b> a Wiki confirma que cartas e encantamentos da Rubi são perdidos na troca.</li>
     <li><b>Nova seção <a href="#bio2">Biolab 2</a>:</b> farm solo do Arco Rubi sem equipamento, buffs que valem no drop de chão, Mineração e quando ir ao Bio3 em grupo antes de ter a Rubi.</li>
     <li><b>Nova seção <a href="#bio3">Biolab 3</a>:</b> equipamento, buffs, guardiões, regras da rolagem e o PvP do MVP. Corrigido também o aviso da etapa 06: os guardiões do Bio3 são as versões de 2ª classe; os transcendentes são os MVPs.</li>
   </ul></div></details>
@@ -1092,7 +1096,7 @@ td.lv{white-space:nowrap;font-weight:800;color:#fff}
     <li><a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Progress%C3%A3o" target="_blank" rel="noopener">Sistema de Progressão</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Runas" target="_blank" rel="noopener">Sistema de Runas</a> · <a href="https://wiki.eddaworld.com.br/index.php/Renascimento_Dimensional" target="_blank" rel="noopener">Renascimento Dimensional</a></li>
     <li><a href="https://wiki.eddaworld.com.br/index.php/Informa%C3%A7%C3%B5es_do_Servidor" target="_blank" rel="noopener">Informações do Servidor</a> · <a href="https://wiki.eddaworld.com.br/index.php/P%C3%A1gina_Principal" target="_blank" rel="noopener">Página Principal</a></li>
   </ul></div></details>
-  <div class="note">Ainda não confirmado: a coordenada exata da Madame Carmine; se cartas e encantamentos passam da Rubi para a Safira; o item “Frios” do Espólio; o arco secundário e os “Cavaleiros Brancos” que o PDF cita para o OGH; a distribuição de atributos e pontos de habilidade (o PDF não traz).</div>
+  <div class="note">Ainda não confirmado: a distribuição de atributos e pontos de habilidade (o PDF não traz).</div>
 </section>
 </main>
 

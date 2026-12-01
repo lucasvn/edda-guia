@@ -148,6 +148,17 @@ body.searching .intro,body.searching .subnav,body.searching .here,body.searching
 body.searching .tabs a.on{border-bottom-color:transparent}
 body.searching p.small:not(.searchable){display:none}
 
+/* itens */
+.it{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;white-space:normal}
+.it>span{min-width:0}
+.it .idc{margin-left:2px;vertical-align:1px}
+.it img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated;flex:0 0 auto;background:#0f1726;border-radius:6px;padding:1px}
+.idc{border:0;background:#1b2840;color:var(--muted);font:600 .72rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 6px;border-radius:6px}
+.idc:hover{background:#26395a;color:#fff}
+.eqt td:first-child{color:var(--muted);font-size:.84rem;font-weight:700}
+.eqt td:nth-child(2){min-width:210px}
+tr.keep td{opacity:.55}
+
 .footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--muted);font-size:.84rem}
 
 @media(max-width:800px){.grid,.grid.three,.cmds{grid-template-columns:1fr}.search{width:100%;margin-left:0;order:3}.panel>h2{font-size:1.35rem}}
@@ -345,15 +356,28 @@ body.searching p.small:not(.searchable){display:none}
     </dl>
     <div class="checks">
       <label class="check"><input type="checkbox" data-task="07a"><span>Consegui o Anel dos Orcs.</span></label>
-      <label class="check"><input type="checkbox" data-task="07b"><span>Encantei o anel.</span></label>
+      <label class="check"><input type="checkbox" data-task="07b"><span>Encantei o anel no grupo Distância (DES + Fatal ou CRI).</span></label>
     </div></div>
     <div class="note warn"><b>Mate o Orc Falso antes da Senhora Orc</b>: a morte dela encerra a instância. Ele teleporta se for atacado de fora do alcance dele, então chegue mais perto. Os dois são Terra: <span class="tag fire">Flecha de Fogo</span>.</div>
     <p class="small">Preparação completa: <a href="#i-orcs">Instâncias → Orcs</a>.</p>
-    <details><summary>Insígnias e encantamento</summary><div class="in"><ul>
-      <li>Cada run rende de 14 a 38 Insígnias. O Orc Falso também dropa o anel (10%).</li>
-      <li>A Loja Orc <span class="loc">gef_fild10 233,197</span> vende o anel e faz os encantamentos.</li>
-      <li>Cada tentativa custa 1 Insígnia e tem <b>30% de chance de destruir o anel</b>. Encante só quando tiver Insígnias para outro.</li>
-    </ul></div></details>
+    <details id="s07-encanto"><summary>Insígnias e encantamento</summary><div class="in">
+      <ul>
+        <li>Cada run rende de 14 a 38 Insígnias. O Orc Falso também dropa o anel (10%).</li>
+        <li>Na Loja Orc <span class="loc">gef_fild10 233,197</span>, equipe o anel, deixe só ele no inventário, escolha <b>Encantar anel</b> e depois o grupo <b>Distância</b>.</li>
+        <li>Cada tentativa custa 1 Insígnia e sorteia um bônus da lista do selo. Repetir troca o bônus.</li>
+        <li><b>30% de chance de destruir o anel</b> a cada tentativa, inclusive no Resetar. Comece só com 150 Insígnias guardadas para outro anel.</li>
+      </ul>
+      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Grupo</th><th>1º selo</th><th>2º selo</th><th>Para o Atirador</th></tr></thead><tbody>
+        <tr><td>Físico</td><td>FOR, AGI ou VIT</td><td>Espírito do Lutador, Pedra de Crítico, ATQ +1%, Vel. de Ataque</td><td class="muted">Não. Sem DES</td></tr>
+        <tr><td>Mágico</td><td>INT, DES ou VIT</td><td>Pedra de Encantamento, SP, Fator de Cura, ATQM</td><td class="muted">Não. Tem DES, mas o 2º selo é todo mágico</td></tr>
+        <tr><td><b>Distância</b></td><td>DES, SOR ou VIT</td><td>Fatal 1 a 4, CRI +5, CRI +7</td><td><span class="prio a">USE ESTE</span></td></tr>
+      </tbody></table></div>
+      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Selo</th><th>Opções no grupo Distância</th><th>Escolha</th></tr></thead><tbody>
+        <tr><td>1º · Atributo</td><td>DES, SOR ou VIT, de +1 a +5 (15 opções)</td><td><b>DES +3 ou mais</b>. Sem Insígnias sobrando, aceite qualquer DES</td></tr>
+        <tr><td>2º · Bônus</td><td>Fatal 1 a 4, CRI +5, CRI +7 (6 opções)</td><td><b>Fatal 3 ou 4</b> se for dano crítico em %. Se não, <b>CRI +7</b> <span class="chk" title="A wiki não diz o que cada Fatal dá. Leia a descrição no jogo">⚠</span></td></tr>
+      </tbody></table></div>
+      <p class="small">Chance de conseguir antes de o anel quebrar: DES com qualquer valor ~44%, DES +3 ou mais ~32%, DES +4 ou mais ~24%, DES +5 ~13%. Aceite o primeiro resultado bom e pare.</p>
+    </div></details>
   </article>
 
   <article class="sub stage searchable" data-group="rota" id="s08" data-search="ferlock aeroplano invasao uniforme sobretudo botas chapeu 250 bilhetes dali02 comissario">
@@ -750,7 +774,7 @@ body.searching p.small:not(.searchable){display:none}
         <li>Morreu? O portal de Prontera leva de volta de graça.</li>
       </ul></div>
     </div>
-    <p class="small">A Sibylla <span class="loc">prontera 189,212</span> troca um item +7 e 1 Pena pela versão Dimensional +0. Para o Atirador: <b>Traje de Atirador</b>, Travessa de Orleans e Sapatos Convergentes.</p>
+    <p class="small">A Sibylla <span class="loc">prontera 189,212</span> troca um item +7 e 1 Pena pela versão Dimensional +0. Para o Atirador: <b>Traje de Atirador</b> e Sapatos Convergentes (veja <a href="#e-f4">Equipamento → Fase 4</a>). A Travessa de Orleans é escudo e não serve com arco.</p>
   </article>
 
   <article class="sub searchable" data-group="inst" id="ogh" data-search="ogh maldicao de glastheim glast_01 hugin amdarais cristais temporais botas temporais manuscritos cavaleiro branco colecionador de cartas segundo arco varmundt">
@@ -827,21 +851,199 @@ body.searching p.small:not(.searchable){display:none}
 <!-- ============ EQUIPAMENTO ============ -->
 <section class="panel" id="equip">
   <h2>Equipamento e build</h2>
-  <p class="intro">O que comprar, em que ordem, e como o Atirador causa dano.</p>
+  <p class="intro">Um conjunto para cada fase da rota. Troque só o que a fase muda e salve cada conjunto com <code>@eqsetup</code>.</p>
+  <nav class="subnav" data-group="equip">
+    <a href="#e-resumo">Resumo</a><a href="#e-f1">Fase 1 <small>Aprimorável</small></a><a href="#e-f2">Fase 2 <small>Rubi</small></a><a href="#e-f3">Fase 3 <small>Ferlock</small></a><a href="#e-f4">Fase 4 <small>Safira e Dimensional</small></a><a href="#e-var">Variações</a><a href="#e-build">Build e flechas</a>
+  </nav>
 
-  <div class="tw searchable" data-search="equipamentos kit aprimoravel arco rubi colar rubi safira ferlock anel orcs espolio arco de cinzas botas temporais"><table><thead><tr><th>Item</th><th>Nível</th><th>Custo</th><th>Onde trocar</th></tr></thead><tbody>
-    <tr><td><b>Kit Aprimorável</b></td><td>—</td><td>5 MoEdda por peça</td><td>Armeiro Ulf <span class="loc">moc_para01 21,35</span></td></tr>
-    <tr><td><b>Arco Rubi</b></td><td>45</td><td>1.000 Fragmentos Escarlates</td><td>Madame Carmine <span class="loc">prontera 196,219</span></td></tr>
-    <tr><td>Anel dos Orcs</td><td>60</td><td>150 Insígnias dos Orcs</td><td>Loja Orc <span class="loc">gef_fild10 233,197</span></td></tr>
-    <tr><td><b>Colar Rubi</b></td><td>70</td><td>3.000 Fragmentos Escarlates</td><td>Madame Carmine</td></tr>
-    <tr><td>Arco de Cinzas</td><td>80</td><td>1.500 Cinzas de Herói</td><td>Mercador Cinzento <span class="loc">tha_t01 154,73</span></td></tr>
-    <tr><td><b>Set Ferlock</b></td><td>90</td><td>250 Bilhetes por peça</td><td>Comissário Ferlock <span class="loc">dali02 136,85</span></td></tr>
-    <tr><td>Botas Temporais</td><td>90</td><td>Cristais Temporais</td><td>Governanta de Hugin</td></tr>
-    <tr><td><b>Espólio do Cecil</b></td><td>90 T</td><td>1.000 Vontades + 5 Frios dos Mortos</td><td>Rekenber <span class="loc">prontera 196,219</span></td></tr>
-    <tr><td><b>Arco Safira</b></td><td>—</td><td>Arco Rubi +7 + 1.000 Cerúleos</td><td>Lady Safron <span class="loc">prontera 191,219</span></td></tr>
-    <tr><td>Colar Safira</td><td>90</td><td>Colar Rubi + 3.000 Cerúleos</td><td>Lady Safron</td></tr>
-  </tbody></table></div>
+  <!-- RESUMO -->
+  <div class="sub" data-group="equip" id="e-resumo">
+    <div class="tw searchable eqt" data-search="resumo conjuntos slots fases equipamento"><table><thead><tr><th>Slot</th><th><a href="#e-f1">Fase 1</a> · base 10–99</th><th><a href="#e-f2">Fase 2</a> · trans 1–89</th><th><a href="#e-f3">Fase 3</a> · trans 90+</th><th><a href="#e-f4">Fase 4</a> · endgame</th></tr></thead><tbody>
+      <tr><td><b>Topo</b></td><td><span class="muted">visual</span></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/19144.png" alt="" onerror="this.style.visibility='hidden'"><span>Chapéu de Ferlock <button class="idc copy" data-copy="19144" title="Copiar o ID 19144">#19144</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400198.png" alt="" onerror="this.style.visibility='hidden'"><span>Espólio Rekenber (Cecil) <button class="idc copy" data-copy="400198" title="Copiar o ID 400198">#400198</button></span></span></td></tr>
+      <tr><td><b>Meio</b></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2296.png" alt="" onerror="this.style.visibility='hidden'"><span>Binóculos da Mira Perfeita <button class="idc copy" data-copy="2296" title="Copiar o ID 2296">#2296</button></span></span></td></tr>
+      <tr><td><b>Baixo</b></td><td><span class="muted">visual</span></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420030.png" alt="" onerror="this.style.visibility='hidden'"><span>Pena de Águia <button class="idc copy" data-copy="420030" title="Copiar o ID 420030">#420030</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420030.png" alt="" onerror="this.style.visibility='hidden'"><span>Pena de Águia Dimensional <button class="idc copy" data-copy="420030" title="Copiar o ID 420030">#420030</button></span></span></td></tr>
+      <tr><td><b>Arma</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18112.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco Aprimorado <button class="idc copy" data-copy="18112" title="Copiar o ID 18112">#18112</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18130.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco Rubi <button class="idc copy" data-copy="18130" title="Copiar o ID 18130">#18130</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18130.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco Rubi <button class="idc copy" data-copy="18130" title="Copiar o ID 18130">#18130</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18126.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco Safira <button class="idc copy" data-copy="18126" title="Copiar o ID 18126">#18126</button></span></span></td></tr>
+      <tr><td><b>Armadura</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15018.png" alt="" onerror="this.style.visibility='hidden'"><span>Malha Aprimorável <button class="idc copy" data-copy="15018" title="Copiar o ID 15018">#15018</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15018.png" alt="" onerror="this.style.visibility='hidden'"><span>Malha Aprimorável <button class="idc copy" data-copy="15018" title="Copiar o ID 15018">#15018</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span>Uniforme do Ferlock <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2367.png" alt="" onerror="this.style.visibility='hidden'"><span>Traje de Atirador Dimensional <button class="idc copy" data-copy="2367" title="Copiar o ID 2367">#2367</button></span></span></td></tr>
+      <tr><td><b>Capa</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2562.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobrepeliz Aprimorável <button class="idc copy" data-copy="2562" title="Copiar o ID 2562">#2562</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2562.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobrepeliz Aprimorável <button class="idc copy" data-copy="2562" title="Copiar o ID 2562">#2562</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobretudo do Ferlock <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2554.png" alt="" onerror="this.style.visibility='hidden'"><span>Pedaço de Pele do Guardião <button class="idc copy" data-copy="2554" title="Copiar o ID 2554">#2554</button></span></span></td></tr>
+      <tr><td><b>Calçado</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span>Botas do Ferlock <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22014.png" alt="" onerror="this.style.visibility='hidden'"><span>Sapatos Convergentes Dimensionais <button class="idc copy" data-copy="22014" title="Copiar o ID 22014">#22014</button></span></span></td></tr>
+      <tr><td><b>Acessório 1</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490063.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Safira <button class="idc copy" data-copy="490063" title="Copiar o ID 490063">#490063</button></span></span></td></tr>
+      <tr><td><b>Acessório 2</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/7314.png" alt="" onerror="this.style.visibility='hidden'"><span>O Sinal Dimensional <button class="idc copy" data-copy="7314" title="Copiar o ID 7314">#7314</button></span></span></td></tr>
+      <tr><td><b>Coleção</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td></tr>
+    </tbody></table></div>
+    <div class="note">O arco usa as duas mãos: <b>não há escudo</b>. Por isso a Travessa de Orleans e as Luvas de Orleans não servem para o Atirador.</div>
+    <p class="small searchable">Clique no <b>#ID</b> para copiar o número. Use com <code>@ii</code>, <code>@ws</code> ou <code>@whodrops</code> para conferir o item no jogo. Os IDs e as imagens são os que a wiki do Edda usa. Nos itens Dimensionais, a wiki mostra a imagem do item base, então o ID no jogo pode ser outro. O símbolo <span class="chk">⚠</span> marca itens cujo bônus a wiki não traz.</p>
+  </div>
 
+  <!-- FASE 1 -->
+  <article class="sub searchable" data-group="equip" id="e-f1" data-search="fase 1 kit aprimoravel arco aprimorado malha bota sobrepeliz presilha armeiro ulf refino encantamento">
+    <div class="s-head"><div class="s-num">F1</div><div><div class="s-lv">Base 10–99 · etapas <a href="#s02">02</a> a <a href="#s04">04</a></div><h3>Kit Aprimorável</h3></div></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Armeiro Ulf <span class="loc">moc_para01 21,35</span></dd></div>
+      <div><dt>Custo</dt><dd>5 MoEdda por peça · refino e encantamento 1 MoEdda</dd></div>
+      <div><dt>Vantagem</dt><dd>Sobe sozinho com o nível e passa pelo renascer</dd></div>
+    </dl></div>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="muted">Visual (sem bônus que valha o custo)</span></td><td>O kit não tem elmo. O primeiro topo que vale o custo é o Espólio, na F4</td><td>—</td></tr>
+      <tr><td>Meio</td><td><span class="muted">Visual (sem bônus que valha o custo)</span></td><td>Nada barato e confirmado nesta fase</td><td>—</td></tr>
+      <tr><td>Baixo</td><td><span class="muted">Visual (sem bônus que valha o custo)</span></td><td>Nada barato e confirmado nesta fase</td><td>—</td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18112.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Arco Aprimorado [1]</b> <button class="idc copy" data-copy="18112" title="Copiar o ID 18112">#18112</button></span></span></td><td>195 de ATQ, mais 5 a cada 10 níveis (+45 no 99). <b>Encante:</b> Linha 1 com a raça que você mais caça (Humanoide na Bathory e no Bio), Linha 2 com tamanho Médio</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15018.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Malha Aprimorável [1]</b> <button class="idc copy" data-copy="15018" title="Copiar o ID 15018">#15018</button></span></span></td><td>DEF 6, DES +1, HP máx. +3%. Só para a linha do Arqueiro. <b>Encante:</b> DES +1 a 3</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2562.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobrepeliz Aprimorável [1] <button class="idc copy" data-copy="2562" title="Copiar o ID 2562">#2562</button></span></span></td><td>DEF 2, HP máx. +3%. <b>Encante:</b> resistência a Neutro</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td>DEF 4, HP máx. +3%. <b>Encante:</b> HP máx. +100 a 500</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td>SP máx. +50, HP máx. +3%. Não refina nem encanta</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td>Uma segunda Presilha, para o outro lado <span class="chk" title="A wiki não traz os bônus desse item. Confira com @ii antes de comprar">⚠</span></td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Coleção</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td>A Curandeira passa a aplicar o <b>Espírito do Caçador</b>, que libera o Ataque da Fera. Funciona equipado ou guardado na Coleção de Artefatos, então não ocupa acessório</td><td>Loja de ROPs · 30.000 ROPs ou Pacote de Boas-Vindas</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Ordem de refino</h4><ol>
+        <li><b>Arco até +10.</b> 95% até +5, depois 60%, 50%, 20%, 20% e 19%.</li>
+        <li>Malha e Bota. Nelas a chance cai antes: 60% no +5 e 9% no +10.</li>
+        <li>Sobrepeliz por último.</li>
+      </ol><p class="small">A falha não quebra nem volta o refino. Só custa outro MoEdda.</p></div>
+      <div class="card"><h4>Por que esse kit</h4><ul>
+        <li>Cada peça que não é arma dá HP máx. +3%.</li>
+        <li>O encantamento acerta 80% das vezes e a falha não destrói o item.</li>
+        <li>Refino e encantamentos <b>ficam</b> quando você renasce.</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <!-- FASE 2 -->
+  <article class="sub searchable" data-group="equip" id="e-f2" data-search="fase 2 arco rubi colar rubi anel dos orcs olhos bionicos desentupidor madame carmine fragmento escarlate insignias">
+    <div class="s-head"><div class="s-num">F2</div><div><div class="s-lv">Trans 1–89 · etapas <a href="#s05">05</a> a <a href="#s07">07</a></div><h3>Rubi + Anel dos Orcs</h3></div></div>
+    <p class="small">As linhas em cinza vêm da fase anterior. Mudam a arma, os acessórios e o Meio.</p>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr class="keep"><td>Topo</td><td><span class="muted">Visual (sem bônus que valha o custo)</span></td><td>O Espólio só chega na F4</td><td>—</td></tr>
+      <tr><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Olhos Biônicos</b> <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td>DES +1, dano físico +3%, dano mágico +3%. Também é a base dos Olhos Biônicos Dimensionais. Com o <b>Desentupidor</b> (25%, sem zeny) vira <span class="it"><img src="https://static.divine-pride.net/images/items/item/19086.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="19086" title="Copiar o ID 19086">#19086</button></span></span>, com 1 slot para carta</td><td><code>@ws</code> · Sloteador Edda <span class="loc">prontera 190,172</span></td></tr>
+      <tr class="keep"><td>Baixo</td><td><span class="muted">Visual (sem bônus que valha o custo)</span></td><td>A Pena de Águia entra na F3</td><td>—</td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18130.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Arco Rubi</b> <button class="idc copy" data-copy="18130" title="Copiar o ID 18130">#18130</button></span></span></td><td>ATQ 125, nível 45. Sozinho: Tiro Preciso +20%. Com o Colar: <b>+20%</b> em Rajada de Flechas, Tiro Preciso, Ataque Aéreo e Assalto do Falcão, ou <b>+40% com o arco +7</b>. Leve a +7: a Safira também exige</td><td>Madame Carmine · 1.000 Escarlates</td></tr>
+      <tr class="keep"><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15018.png" alt="" onerror="this.style.visibility='hidden'"><span>Malha Aprimorável [1] <button class="idc copy" data-copy="15018" title="Copiar o ID 15018">#15018</button></span></span></td><td>Mantenha +10 e encantada</td><td>F1</td></tr>
+      <tr class="keep"><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2562.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobrepeliz Aprimorável [1] <button class="idc copy" data-copy="2562" title="Copiar o ID 2562">#2562</button></span></span></td><td>Mantenha</td><td>F1</td></tr>
+      <tr class="keep"><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td>Mantenha</td><td>F1</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Colar Rubi [1]</b> <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td>Nível 70. Ativa o conjunto com o Arco Rubi</td><td>Madame Carmine · 3.000 Escarlates</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Anel dos Orcs</b> <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td>Nível 60. DES +1, HP +200 e 2 selos. <b>Grupo de encantamento: Distância</b> (não use Físico nem Mágico). 1º selo DES (+3 ou mais), 2º selo Fatal 3 ou 4, ou CRI +7. Cada tentativa tem <b>30% de chance de destruir o anel</b>. <a href="#s07-encanto">Como encantar →</a></td><td>Loja Orc · 150 Insígnias</td></tr>
+      <tr><td>Coleção</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td>A Curandeira passa a aplicar o <b>Espírito do Caçador</b>, que libera o Ataque da Fera. Funciona equipado ou guardado na Coleção de Artefatos, então não ocupa acessório</td><td>Loja de ROPs · 30.000 ROPs ou Pacote de Boas-Vindas</td></tr>
+    </tbody></table></div>
+    <div class="note">Enquanto o Colar Rubi não chega, use o Anel dos Orcs e uma Presilha nos dois acessórios.</div>
+  </article>
+
+  <!-- FASE 3 -->
+  <article class="sub searchable" data-group="equip" id="e-f3" data-search="fase 3 set ferlock uniforme sobretudo botas chapeu botas temporais destreza pele do guardiao manto nidhogg pena de aguia arco de cinzas abrasivo da mira eqsetup">
+    <div class="s-head"><div class="s-num">F3</div><div><div class="s-lv">Trans 90+ · etapa <a href="#s08">08</a></div><h3>Set Ferlock</h3></div></div>
+    <p class="small">O set Ferlock troca as três peças de defesa do kit. Arco, Colar, Anel e Olhos Biônicos continuam.</p>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/19144.png" alt="" onerror="this.style.visibility='hidden'"><span>Chapéu de Ferlock <button class="idc copy" data-copy="19144" title="Copiar o ID 19144">#19144</button></span></span></td><td>Sem bônus próprio. Só fecha o set de 4: troque pelo Espólio assim que puder</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr class="keep"><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td>Mantenha</td><td>F2</td></tr>
+      <tr><td>Baixo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420030.png" alt="" onerror="this.style.visibility='hidden'"><span>Pena de Águia <button class="idc copy" data-copy="420030" title="Copiar o ID 420030">#420030</button></span></span> <span class="chk" title="A wiki não traz os bônus desse item. Confira com @ii antes de comprar">⚠</span></td><td>É a base da Pena de Águia Dimensional (dano à distância +10%) da F4. Use desde já</td><td><code>@ws</code></td></tr>
+      <tr class="keep"><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18130.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco Rubi <button class="idc copy" data-copy="18130" title="Copiar o ID 18130">#18130</button></span></span></td><td>Leve a <b>+7</b> antes de trocar pela Safira</td><td>F2</td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Uniforme do Ferlock [1]</b> <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span></td><td>HP +500, SP +50, DEFM +10, todos os atributos +1. Mais HP e SP no +7, +9 e +12</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Sobretudo do Ferlock [1]</b> <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span></td><td>Resistência a Neutro +5%, Esquiva +10</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Botas do Ferlock</b> <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td><td>AGI +1 e velocidade de ataque +5%. Mais +5% no +7 e outros +5% no +9</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr class="keep"><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi [1] <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td>Mantenha</td><td>F2</td></tr>
+      <tr class="keep"><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td>Mantenha. Se ainda não encantou, use o grupo <b>Distância</b> (<a href="#s07-encanto">etapa 07</a>)</td><td>F2</td></tr>
+      <tr><td>Coleção</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td>A Curandeira passa a aplicar o <b>Espírito do Caçador</b>, que libera o Ataque da Fera. Funciona equipado ou guardado na Coleção de Artefatos, então não ocupa acessório</td><td>Loja de ROPs · 30.000 ROPs ou Pacote de Boas-Vindas</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Bônus do set</h4><ul>
+        <li><b>3 peças:</b> HP e SP máx. +15%, velocidade de movimento +20%.</li>
+        <li>Refino somado de 30 ou mais nas 3 peças: mais 5% de HP e SP.</li>
+        <li><b>4 peças:</b> 5% de chance de recuperar 5% do dano físico em HP e SP.</li>
+      </ul></div>
+      <div class="card"><h4>Salve dois conjuntos com <code>@eqsetup</code></h4><ul>
+        <li><b>Farm</b>: a tabela acima.</li>
+        <li><b>Chefe</b>: troque as Botas do Ferlock por <span class="it"><img src="https://static.divine-pride.net/images/items/item/22004.png" alt="" onerror="this.style.visibility='hidden'"><span>Botas Temporais de Destreza <button class="idc copy" data-copy="22004" title="Copiar o ID 22004">#22004</button></span></span> (dano à distância +5%, <a href="#ogh">OGH</a>). Você perde o bônus de 3 peças.</li>
+        <li>Morrendo para magia ou elemento? Use <span class="it"><img src="https://static.divine-pride.net/images/items/item/2554.png" alt="" onerror="this.style.visibility='hidden'"><span>Pedaço de Pele do Guardião [1] <button class="idc copy" data-copy="2554" title="Copiar o ID 2554">#2554</button></span></span> (resistência a todas as propriedades +7%, <a href="#i-nidhogg">Nidhogg</a>) no lugar do Sobretudo.</li>
+      </ul></div>
+    </div>
+    <div class="card"><h4>Prepare a Fase 4 em paralelo</h4><ul>
+      <li>Refine um <b>Traje de Atirador</b> e um par de <b>Sapatos Convergentes</b> até +7. A Sibylla pede os dois em +7. <span class="chk" title="A wiki não diz onde conseguir esses itens base. Confira com @ii antes de comprar">⚠</span></li>
+      <li>Junte Joias da Fenda: 1.000 Joias valem 1 Pena Dimensional.</li>
+      <li>Faça as Ordens Lendárias para juntar Moedas Lendárias: 3 compram um Mapa Lendário, que pode dar uma receita.</li>
+    </ul></div>
+    <details><summary>Segundo arco: <span class="it"><img src="https://static.divine-pride.net/images/items/item/18119.png" alt="" onerror="this.style.visibility='hidden'"><span>Arco de Cinzas [1] <button class="idc copy" data-copy="18119" title="Copiar o ID 18119">#18119</button></span></span></summary><div class="in"><ul>
+      <li>1.500 Cinzas de Herói no Mercador Cinzento (<a href="#thanatos">Thanatos</a>).</li>
+      <li>O Abrasivo da Mira (<a href="#i-palacio">Palácio</a>) dá 2 linhas sem falha. Linha 1: dano contra um elemento +1–20% ou dano à distância +5–10%. Linha 2: dano contra uma raça +1–20% ou contra chefes +5–10%.</li>
+      <li>Ele não tem o bônus de conjunto da Rubi nem o do Espólio. Vale como arco reserva para um alvo específico. Não substitui a Rubi no farm.</li>
+    </ul></div></details>
+  </article>
+
+  <!-- FASE 4 -->
+  <article class="sub searchable" data-group="equip" id="e-f4" data-search="fase 4 endgame arco safira colar safira espolio do cecil binoculos da mira perfeita olhos bionicos pena de aguia traje de atirador dimensional sapatos convergentes o sinal dimensional sibylla pena dimensional mapa lendario receita esmeralda">
+    <div class="s-head"><div class="s-num">F4</div><div><div class="s-lv">Endgame · etapa <a href="#s09">09</a> · <a href="#i-fenda">Fenda</a></div><h3>Safira, Espólio e Dimensionais</h3></div></div>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400198.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Espólio Rekenber (Cecil) [1]</b> <button class="idc copy" data-copy="400198" title="Copiar o ID 400198">#400198</button></span></span></td><td>Nível 90, só trans. Todos os atributos +3. Com a Safira: <b>+10%</b> no Tiro Preciso, Ataque Aéreo e Assalto do Falcão. No +5: ASPD +5%. No +7: dano à distância +7%. No +9: +5% contra todos os tamanhos</td><td>Rekenber · 1.000 Vontades + 5 Frios</td></tr>
+      <tr><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2296.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Binóculos da Mira Perfeita</b> <button class="idc copy" data-copy="2296" title="Copiar o ID 2296">#2296</button></span></span></td><td>DES +3, Precisão +15, dano à distância +6%. Vale mais que os Olhos Biônicos Dimensionais (DES +2, dano físico +6%, feitos a partir dos <span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span>) e não pede receita</td><td>2% do Tao Gunka Dimensional, ou <code>@ws</code></td></tr>
+      <tr><td>Baixo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420030.png" alt="" onerror="this.style.visibility='hidden'"><span>Pena de Águia Dimensional <button class="idc copy" data-copy="420030" title="Copiar o ID 420030">#420030</button></span></span></td><td>Dano à distância +10%. Com falcão, 30% de chance de Ataque Aéreo</td><td>Pena de Águia + receita de Asgard + 10.000.000 z</td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/18126.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Arco Safira</b> <button class="idc copy" data-copy="18126" title="Copiar o ID 18126">#18126</button></span></span></td><td>ATQ 156. Com o Colar: <b>+33%</b> em Rajada de Flechas, Tiro Preciso, Ataque Aéreo e Assalto do Falcão, ou <b>+65% com o arco +7</b>. Sai +0 e sem cartas</td><td>Lady Safron · Rubi +7 + 1.000 Cerúleos</td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2367.png" alt="" onerror="this.style.visibility='hidden'"><span>Traje de Atirador Dimensional [1] <button class="idc copy" data-copy="2367" title="Copiar o ID 2367">#2367</button></span></span></td><td>CRIT +12, mais CRIT +2 a cada 10 de SOR. O Ataque da Fera também acerta crítico</td><td>Sibylla · Traje de Atirador +7 + 1 Pena</td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2554.png" alt="" onerror="this.style.visibility='hidden'"><span>Pedaço de Pele do Guardião [1] <button class="idc copy" data-copy="2554" title="Copiar o ID 2554">#2554</button></span></span></td><td>Resistência a todas as propriedades +7%, SP extra. Sem o Uniforme, o set Ferlock já não vale</td><td>Nidhogg · 10%</td></tr>
+      <tr><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22014.png" alt="" onerror="this.style.visibility='hidden'"><span>Sapatos Convergentes Dimensionais [1] <button class="idc copy" data-copy="22014" title="Copiar o ID 22014">#22014</button></span></span></td><td>HP e SP máx. +24%. Repõe o HP que você perde ao desmontar o Ferlock</td><td>Sibylla · Sapatos Convergentes +7 + 1 Pena</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490063.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Colar Safira [1]</b> <button class="idc copy" data-copy="490063" title="Copiar o ID 490063">#490063</button></span></span></td><td>Nível 90. Ativa o conjunto com o Arco Safira</td><td>Lady Safron · Colar Rubi + 3.000 Cerúleos</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/7314.png" alt="" onerror="this.style.visibility='hidden'"><span>O Sinal Dimensional <button class="idc copy" data-copy="7314" title="Copiar o ID 7314">#7314</button></span></span></td><td>Dano físico +10%. Até lá, mantenha o Anel dos Orcs</td><td>O Sinal + receita de Jotunheim + 10.000.000 z</td></tr>
+      <tr><td>Coleção</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/32295.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar do Elo Espiritual <button class="idc copy" data-copy="32295" title="Copiar o ID 32295">#32295</button></span></span></td><td>A Curandeira passa a aplicar o <b>Espírito do Caçador</b>, que libera o Ataque da Fera. Funciona equipado ou guardado na Coleção de Artefatos, então não ocupa acessório</td><td>Loja de ROPs · 30.000 ROPs ou Pacote de Boas-Vindas</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Em que ordem</h4><ol>
+        <li><b>Arco Safira</b> e <b>Colar Safira</b>, e depois o arco até +7.</li>
+        <li><b>Espólio</b>.</li>
+        <li><b>Binóculos da Mira Perfeita</b>: não pedem Pena nem receita.</li>
+        <li>1ª Pena: <b>Traje de Atirador</b>. 2ª Pena: <b>Sapatos Convergentes</b>.</li>
+        <li>Receitas: Pena de Águia e O Sinal.</li>
+      </ol>
+      <p class="small">Chefe: continue trocando os Sapatos pelas Botas Temporais de Destreza.</p></div>
+      <div class="card"><h4>Como funcionam os Dimensionais</h4><ul>
+        <li><b>Arsenal</b>: item base +7 + 1 Pena Dimensional na Sibylla <span class="loc">prontera 189,212</span>. Sai +0 e sem cartas.</li>
+        <li><b>Receita</b>: item base com qualquer refino + receita + <b>10.000.000 z</b>. A receita sai dos Mapas Lendários.</li>
+        <li>Pena: 25% no Devorador de Mundos ou 1.000 Joias da Fenda.</li>
+        <li>Encantador Dimensional <span class="loc">prontera 176,240</span>: a falha <b>destrói o item</b>. Use Lágrima da Deusa.</li>
+      </ul></div>
+    </div>
+    <div class="note gold"><b>Depois da Safira:</b> Arco Safira +9 + 5.000 Fragmentos viram o <b>Arco Esmeralda</b>. O Colar Safira vira o Artefato Esmeralda, que fica na Coleção e libera um acessório. Veja <a href="https://wiki.eddaworld.com.br/index.php/Armas_Prism%C3%A1ticas" target="_blank" rel="noopener">Armas Prismáticas</a>.</div>
+  </article>
+
+  <!-- VARIAÇÕES -->
+  <div class="sub" data-group="equip" id="e-var">
+    <div class="grid">
+      <div class="card searchable" data-search="build critica orelhas felinas rabo de gato preto dimensional dano critico flecha afiada">
+        <h4>Build crítica</h4>
+        <ul>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/5360.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Orelhas Felinas Dimensionais</b> <button class="idc copy" data-copy="5360" title="Copiar o ID 5360">#5360</button></span></span>: topo. CRIT +6, Esquiva +20, dano crítico +20%.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/2855.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Rabo de Gato Preto Dimensional</b> <button class="idc copy" data-copy="2855" title="Copiar o ID 2855">#2855</button></span></span>: acessório. CRIT +14, ASPD +6%. Com as Orelhas, mais dano crítico +20%.</li>
+          <li>Com o Traje de Atirador e Flechas Afiadas.</li>
+          <li class="muted">As Orelhas tomam o lugar do Espólio, que dá +10% no Tiro Preciso. Só compensa se o seu dano vem quase todo do Ataque da Fera crítico.</li>
+        </ul>
+      </div>
+      <div class="card searchable" data-search="falcao ataque aereo garra do falcoeiro pena de aguia assalto do falcao">
+        <h4>Foco no falcão</h4>
+        <ul>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/28321.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Garra do Falcoeiro Dimensional [1]</b> <button class="idc copy" data-copy="28321" title="Copiar o ID 28321">#28321</button></span></span>: acessório. DES +2, dano de Ataque Aéreo +20% por nível de Garras de Aço.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/420030.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Pena de Águia Dimensional</b> <button class="idc copy" data-copy="420030" title="Copiar o ID 420030">#420030</button></span></span>: baixo. 30% de chance de Ataque Aéreo.</li>
+          <li>O Espólio do Cecil e o conjunto Safira também aumentam o Ataque Aéreo.</li>
+        </ul>
+      </div>
+      <div class="card searchable" data-search="defesa bio3 pvp mvp humanoide laco de noiva boneca de marianne lenco da compaixao asas de dragao">
+        <h4>Defesa no Bio3 (PvP do MVP)</h4>
+        <ul>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/5801.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Laço de Noiva Dimensional</b> <button class="idc copy" data-copy="5801" title="Copiar o ID 5801">#5801</button></span></span>: topo. Todos os atributos +4, resistência a Humanoide +20%.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/5342.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Boneca de Marianne Dimensional [1]</b> <button class="idc copy" data-copy="5342" title="Copiar o ID 5342">#5342</button></span></span>: topo. DES +4, resistência a Humanoide +10%.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/19104.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Asas de Dragão Dimensionais</b> <button class="idc copy" data-copy="19104" title="Copiar o ID 19104">#19104</button></span></span>: meio. O Arqueiro recebe −20% de dano à distância.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/18670.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Lenço da Compaixão Dimensional</b> <button class="idc copy" data-copy="18670" title="Copiar o ID 18670">#18670</button></span></span>: baixo. DES +2, resistência a Humanoide +6%.</li>
+          <li>Servem nos guardiões do Bio3 e contra outros jogadores.</li>
+        </ul>
+      </div>
+      <div class="card searchable" data-search="topo generico tiara de pluma bencao de asgard chapeu de lamen">
+        <h4>Outros topos com DES</h4>
+        <ul>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/5293.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Chapéu de Lamen Dimensional</b> <button class="idc copy" data-copy="5293" title="Copiar o ID 5293">#5293</button></span></span>: DES +8. Não refina.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/5480.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Tiara de Pluma Dimensional [1]</b> <button class="idc copy" data-copy="5480" title="Copiar o ID 5480">#5480</button></span></span>: todos os atributos +4, resistência a todas as propriedades +10%.</li>
+          <li><span class="it"><img src="https://static.divine-pride.net/images/items/item/18550.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Bênção de Asgard Dimensional [1]</b> <button class="idc copy" data-copy="18550" title="Copiar o ID 18550">#18550</button></span></span>: os mesmos bônus da Tiara.</li>
+          <li>Usam o topo, então só valem antes do Espólio ou num conjunto de defesa.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" data-group="equip" id="e-build">
   <h3 id="build">Build: Ataque da Fera → Tiro Preciso</h3>
   <div class="grid three">
     <div class="card searchable" data-search="ataque da fera espirito do cacador rajada de flechas">
@@ -902,6 +1104,7 @@ body.searching p.small:not(.searchable){display:none}
     <li>Redução por raça ou elemento: no máximo 80%.</li>
     <li>ASPD máxima 193. Atributo máximo 99.</li>
   </ul></div></details>
+  </div>
 </section>
 
 <!-- ============ CONSUMÍVEIS ============ -->
@@ -1179,10 +1382,10 @@ body.searching p.small:not(.searchable){display:none}
    boxes.forEach(b=>{b.checked=false;b.closest('.check').classList.remove('done')});
    saved={};try{localStorage.removeItem(KEY)}catch(e){};refresh();
  });
- $$('.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+ $$('.copy').forEach(btn=>{const label=btn.textContent;btn.addEventListener('click',async()=>{
    try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copiado!'}catch(e){btn.textContent='Erro'}
-   setTimeout(()=>btn.textContent='Copiar',1200);
- }));
+   setTimeout(()=>btn.textContent=label,1200);
+ })});
 
  const norm=s=>(s||'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[̀-ͯ]/g,'');
  const items=$$('.searchable');

@@ -163,15 +163,24 @@ tr.keep td{opacity:.55}
 
 @media(max-width:800px){.grid,.grid.three,.cmds{grid-template-columns:1fr}.search{width:100%;margin-left:0;order:3}.panel>h2{font-size:1.35rem}}
 @media print{.top,.subnav,.btn{display:none!important}.panel,.sub{display:block!important}body{background:#fff;color:#111}.card,details,.tw,.note,.here{background:#fff!important;color:#111;border:1px solid #ccc}b{color:#000}}
+
+/* seletor de classe */
+.cls{display:inline-flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2px}
+.cls button{border:0;background:transparent;color:var(--muted);padding:5px 12px;border-radius:8px;font-size:.86rem;font-weight:650;white-space:nowrap}
+.cls button:hover{color:#fff}
+.cls button.on{background:#1d3150;color:#fff}
+body[data-cls="sniper"] [data-class="mtk"],body[data-cls="mtk"] [data-class="sniper"]{display:none!important}
 </style>
 </head>
-<body>
+<body data-cls="sniper">
+<script>try{var c=new URLSearchParams(location.search).get('classe')||localStorage.getItem('edda-classe');if(c==='mtk'||c==='sniper')document.body.dataset.cls=c}catch(e){}</script>
 
 <header class="top"><div class="wrap top-in">
-  <div class="brand">Guia Edda <span>· Atirador de Elite</span></div>
+  <div class="brand">Guia Edda <span id="brandCls">· Atirador de Elite</span></div>
+  <div class="cls" id="cls" role="group" aria-label="Classe"><button type="button" data-cls="sniper">Atirador de Elite</button><button type="button" data-cls="mtk">Mestre Taekwon</button></div>
   <input id="search" class="search" type="search" placeholder="Buscar mapa, NPC, item…" aria-label="Buscar no guia">
   <nav class="tabs" id="tabs">
-    <a href="#inicio">Início</a><a href="#rota">Rota</a><a href="#farm">Farm</a><a href="#instancias">Instâncias</a><a href="#equip">Equipamento</a><a href="#consumiveis">Consumíveis</a><a href="#conta">Conta</a><a href="#consulta">Consulta</a>
+    <a href="#inicio">Início</a><a href="#rota">Rota</a><a href="#farm">Farm</a><a href="#instancias">Instâncias</a><a href="#equip">Equipamento</a><a href="#consumiveis">Consumíveis</a><a href="#elos">Elo do Éden</a><a href="#conta">Conta</a><a href="#consulta">Consulta</a>
   </nav>
 </div></header>
 
@@ -180,8 +189,10 @@ tr.keep td{opacity:.55}
 
 <!-- ============ INÍCIO ============ -->
 <section class="panel" id="inicio">
-  <h2>Do Arco Aprimorável ao Arco Safira</h2>
-  <p class="intro">Um roteiro para o Atirador de Elite no Edda World. Marque as tarefas na aba <a href="#rota">Rota</a>: o progresso fica salvo neste navegador.</p>
+  <h2 data-class="sniper">Do Arco Aprimorável ao Arco Safira</h2>
+  <p class="intro" data-class="sniper">Um roteiro para o Atirador de Elite no Edda World. Marque as tarefas na aba <a href="#rota">Rota</a>: o progresso fica salvo neste navegador.</p>
+  <h2 data-class="mtk">Da Atadura Aprimorável à Atadura Celeste</h2>
+  <p class="intro" data-class="mtk">Um roteiro para o Mestre Taekwon no Edda World, com a build de <b>Calor Solar + Chute Aéreo</b> para farmar em área. Marque as tarefas na aba <a href="#rota">Rota</a>: o progresso de cada classe fica salvo neste navegador.</p>
 
   <div class="here" id="here">
     <div class="lbl">📌 Você está aqui</div>
@@ -192,16 +203,23 @@ tr.keep td{opacity:.55}
     <div class="here-foot"><span id="progressCaption"></span><span><a class="btn" href="#s01" id="hereJump">Abrir etapa</a> <button class="btn ghost" id="resetChecks">Zerar</button></span></div>
   </div>
 
-  <div class="facts searchable"><span>EXP <b>10×</b> · drop <b>2×</b></span><span>Nível máximo <b>99/70</b></span><span>Renascer: <b>500.000 z</b></span></div>
+  <div class="facts searchable"><span>EXP <b>10×</b> · drop <b>2×</b></span><span>Nível máximo <b>99/70</b></span><span data-class="sniper">Renascer: <b>500.000 z</b></span><span data-class="mtk">O MTK <b>não renasce</b>: 99/70 direto</span></div>
 
   <div class="grid">
     <div class="card searchable">
       <h4>5 regras</h4>
-      <ol class="rules">
+      <ol class="rules" data-class="sniper">
         <li><b>MoEdda é tudo.</b> Faça contratos do Éden em todas as fases.</li>
         <li><b>Arma primeiro:</b> Aprimorável +10 → Rubi → Safira.</li>
         <li><b>Renasça rápido.</b> Na 1ª vida, só 99/50 e 500k.</li>
         <li><b>Instâncias contam para o Elo Lendário</b> (25 por mês).</li>
+        <li><b>Nunca venda</b> fragmentos, Vontades, Cinzas nem o kit Aprimorável.</li>
+      </ol>
+      <ol class="rules" data-class="mtk">
+        <li><b>MoEdda é tudo.</b> Faça contratos do Éden em todas as fases.</li>
+        <li><b>Arma primeiro:</b> Atadura Aprimorada +10 → Rubi → Safira → Celeste.</li>
+        <li><b>Fique Taekwon até o job 50.</b> Cada job a menos é um ponto de habilidade perdido.</li>
+        <li><b>Milagre sempre ligado.</b> Sem ele, o Calor só funciona no mapa marcado.</li>
         <li><b>Nunca venda</b> fragmentos, Vontades, Cinzas nem o kit Aprimorável.</li>
       </ol>
     </div>
@@ -217,7 +235,7 @@ tr.keep td{opacity:.55}
   </div>
 
   <h3>Linha do tempo</h3>
-  <div class="tw searchable wrap1" data-search="linha do tempo fase foco"><table><thead><tr><th>Nível</th><th>Foco</th><th>Instâncias</th></tr></thead><tbody>
+  <div data-class="sniper" class="tw searchable wrap1" data-search="linha do tempo fase foco"><table><thead><tr><th>Nível</th><th>Foco</th><th>Instâncias</th></tr></thead><tbody>
     <tr><td><a href="#s01">1–10</a></td><td>Tutorial e Caixa do Iniciante</td><td class="muted">—</td></tr>
     <tr><td><a href="#s02">10–40</a></td><td>Grupo Éden, Arco Aprimorável, Caçador</td><td class="muted">—</td></tr>
     <tr><td><a href="#s03">40–70</a></td><td>Kit Aprimorável +10</td><td class="muted">Orcs (opcional, 60+)</td></tr>
@@ -228,17 +246,30 @@ tr.keep td{opacity:.55}
     <tr><td><a href="#s08">T 90+</a></td><td>Set Ferlock e Espólio do Cecil</td><td>Aeroplano · Palácio · Fenda · OGH · Sarah · Torre</td></tr>
     <tr><td><a href="#s09">99/70</a></td><td><b>Arco Safira</b> e Renascimento Dimensional</td><td>OGH Hard · Expedição do Éden</td></tr>
   </tbody></table></div>
+  <div class="tw searchable wrap1" data-class="mtk" data-search="linha do tempo fase foco"><table><thead><tr><th>Nível</th><th>Foco</th><th>Instâncias</th></tr></thead><tbody>
+    <tr><td><a href="#m01">1–10</a></td><td>Tutorial e Caixa do Iniciante</td><td class="muted">—</td></tr>
+    <tr><td><a href="#m02">10–40</a></td><td>Grupo Éden, Atadura Aprimorada, Taekwon</td><td class="muted">—</td></tr>
+    <tr><td><a href="#m03">40–65</a></td><td>Kit Aprimorável +10 e Taekwon job 50</td><td class="muted">Orcs (opcional, 60+)</td></tr>
+    <tr><td><a href="#m04">~65</a></td><td>Mestre Taekwon, Calor Solar e <b>Milagre</b></td><td><a href="#m06">Orcs</a></td></tr>
+    <tr><td><a href="#m05">70+</a></td><td><b>Atadura Rubi</b> e Colar Rubi</td><td>Orcs · Nidhogg (70+)</td></tr>
+    <tr><td><a href="#m07">70–99</a></td><td>Placas 4 e 5: Elo Incursor</td><td>Thanatos · Altar do Selo</td></tr>
+    <tr><td><a href="#m08">90+</a></td><td>Set Ferlock e Espólio MooHyun</td><td>Aeroplano · Palácio · Fenda · OGH · Sarah · Torre</td></tr>
+    <tr><td><a href="#m09">99/70</a></td><td><b>Atadura Safira</b> → Atadura Celeste Esmeralda</td><td>OGH Hard · Expedição do Éden</td></tr>
+  </tbody></table></div>
 </section>
 
 <!-- ============ ROTA ============ -->
 <section class="panel" id="rota">
   <h2>Rota</h2>
   <p class="intro">Uma etapa por vez. O ponto dourado marca a etapa atual.</p>
-  <nav class="subnav" data-group="rota">
+  <nav class="subnav" data-group="rota" data-class="sniper">
     <a href="#s01">01 <small>Começo</small></a><a href="#s02">02 <small>Éden</small></a><a href="#s03">03 <small>Kit +10</small></a><a href="#s04">04 <small>1ª volta</small></a><a href="#s05">05 <small>Renascer</small></a><a href="#s06">06 <small>Rubi</small></a><a href="#s07">07 <small>Orcs</small></a><a href="#s08">08 <small>Ferlock</small></a><a href="#s09">09 <small>Safira</small></a>
   </nav>
+  <nav class="subnav" data-group="rota" data-class="mtk">
+    <a href="#m01">01 <small>Começo</small></a><a href="#m02">02 <small>Éden</small></a><a href="#m03">03 <small>Kit +10</small></a><a href="#m04">04 <small>MTK</small></a><a href="#m05">05 <small>Rubi</small></a><a href="#m06">06 <small>Orcs</small></a><a href="#m07">07 <small>Incursor</small></a><a href="#m08">08 <small>Ferlock</small></a><a href="#m09">09 <small>Safira</small></a>
+  </nav>
 
-  <article class="sub stage searchable" data-group="rota" id="s01" data-search="campo treinamento caixa iniciante kalango new_1-3 manual goma">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s01" data-search="campo treinamento caixa iniciante kalango new_1-3 manual goma">
     <div class="s-head"><div class="s-num">01</div><div><div class="s-lv">Base 1–10</div><h3>Começo</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd>Campo de Treinamento</dd></div>
@@ -252,7 +283,7 @@ tr.keep td{opacity:.55}
     <div class="note">Guarde a <b>Goma de Mascar</b>: ela vale muito no <a href="#bio2">Biolab 2</a>.</div>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s02" data-search="grupo eden placa 1 2 emblema beatriz armeiro ulf moc_para01 arco aprimoravel cacador mestra das classes funcionario edda teleportadora">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s02" data-search="grupo eden placa 1 2 emblema beatriz armeiro ulf moc_para01 arco aprimoravel cacador mestra das classes funcionario edda teleportadora">
     <div class="s-head"><div class="s-num">02</div><div><div class="s-lv">Base 10–40</div><h3>Grupo Éden e primeiro equipamento</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd>Prontera → <span class="loc">moc_para01</span> · Placas 1 e 2</dd></div>
@@ -274,7 +305,7 @@ tr.keep td{opacity:.55}
     <p class="small">A Teleportadora é grátis até o nível 50. O kit Aprimorável mantém refino e encantamentos depois de renascer.</p></div></details>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s03" data-search="refino refinador aprimoravel encantamento les mosk_dun02 fabrica brinquedos xmas_dun02 placa 3">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s03" data-search="refino refinador aprimoravel encantamento les mosk_dun02 fabrica brinquedos xmas_dun02 placa 3">
     <div class="s-head"><div class="s-num">03</div><div><div class="s-lv">Base 40–70</div><h3>Kit Aprimorável +10</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde upar</dt><dd>Les <span class="loc">mosk_dun02</span> ou Fábrica 2 <span class="loc">xmas_dun02</span></dd></div>
@@ -296,7 +327,7 @@ tr.keep td{opacity:.55}
     </ul></div></details>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s04" data-search="placa 4 placa 5 100 contratos elo incursor ordens diarias zeny renascer 99 50">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s04" data-search="placa 4 placa 5 100 contratos elo incursor ordens diarias zeny renascer 99 50">
     <div class="s-head"><div class="s-num">04</div><div><div class="s-lv">Base 70–99</div><h3>Fechar a 1ª volta</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd>Placas 4 e 5 (<a href="#up">onde upar</a>)</dd></div>
@@ -311,7 +342,7 @@ tr.keep td{opacity:.55}
     <div class="note">O Elo Incursor dá <b>+100% de MoEdda</b> e libera as Ordens Diárias. Não compre a arma Rubi agora: ela fica para o trans.</div>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s05" data-search="renascer transcendente aprendiz t cacador t fragmento escarlate ws">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s05" data-search="renascer transcendente aprendiz t cacador t fragmento escarlate ws">
     <div class="s-head"><div class="s-num">05</div><div><div class="s-lv">Trans 1–60</div><h3>Renascer e subir de novo</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd>Mestra das Classes <span class="loc">prontera 158,193</span></dd></div>
@@ -326,7 +357,7 @@ tr.keep td{opacity:.55}
     <div class="note">Arqueiro T. é grátis no job 10. O trans vai até o job 70. Se sobrar Zeny, compre fragmentos com <code>@ws</code>.</div>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s06" data-search="biolab 2 lhz_dun02 biolab 3 lhz_dun03 fragmento escarlate madame carmine arco rubi colar rubi arca escarlate rubi raro">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s06" data-search="biolab 2 lhz_dun02 biolab 3 lhz_dun03 fragmento escarlate madame carmine arco rubi colar rubi arca escarlate rubi raro">
     <div class="s-head"><div class="s-num">06</div><div><div class="s-lv">Trans 60+</div><h3>Arco Rubi e Colar Rubi</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd><a href="#bio2">Biolab 2</a> (solo) ou <a href="#bio3">Biolab 3</a> (grupo)</dd></div>
@@ -346,7 +377,7 @@ tr.keep td{opacity:.55}
     </ul></div></details>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s07" data-search="batalha orcs anel dos orcs insignias orc falso senhora orc gef_fild10 fragmento da fenda loja orc">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s07" data-search="batalha orcs anel dos orcs insignias orc falso senhora orc gef_fild10 fragmento da fenda loja orc">
     <div class="s-head"><div class="s-num">07</div><div><div class="s-lv">Trans 60+ · todo dia</div><h3>Batalha dos Orcs: Anel dos Orcs</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Entrada</dt><dd>Fragmento da Fenda <span class="loc">gef_fild10 242,202</span></dd></div>
@@ -367,7 +398,7 @@ tr.keep td{opacity:.55}
         <li>Cada tentativa custa 1 Insígnia e sorteia um bônus da lista do selo. Repetir troca o bônus.</li>
         <li><b>30% de chance de destruir o anel</b> a cada tentativa, inclusive no Resetar. Comece só com 150 Insígnias guardadas para outro anel.</li>
       </ul>
-      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Grupo</th><th>1º selo</th><th>2º selo</th><th>Para o Atirador</th></tr></thead><tbody>
+      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Grupo</th><th>1º selo</th><th>2º selo</th><th data-mtk="Para o MTK">Para o Atirador</th></tr></thead><tbody>
         <tr><td>Físico</td><td>FOR, AGI ou VIT</td><td>Espírito do Lutador, Pedra de Crítico, ATQ +1%, Vel. de Ataque</td><td class="muted">Não. Sem DES</td></tr>
         <tr><td>Mágico</td><td>INT, DES ou VIT</td><td>Pedra de Encantamento, SP, Fator de Cura, ATQM</td><td class="muted">Não. Tem DES, mas o 2º selo é todo mágico</td></tr>
         <tr><td><b>Distância</b></td><td>DES, SOR ou VIT</td><td>Fatal 1 a 4, CRI +5, CRI +7</td><td><span class="prio a">USE ESTE</span></td></tr>
@@ -380,7 +411,7 @@ tr.keep td{opacity:.55}
     </div></details>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s08" data-search="ferlock aeroplano invasao uniforme sobretudo botas chapeu 250 bilhetes dali02 comissario">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s08" data-search="ferlock aeroplano invasao uniforme sobretudo botas chapeu 250 bilhetes dali02 comissario">
     <div class="s-head"><div class="s-num">08</div><div><div class="s-lv">Trans 90+ · todo dia</div><h3>Invasão ao Aeroplano: set Ferlock</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Entrada</dt><dd>Teleportador → <span class="loc">dali02</span></dd></div>
@@ -401,7 +432,7 @@ tr.keep td{opacity:.55}
     </ul></div></details>
   </article>
 
-  <article class="sub stage searchable" data-group="rota" id="s09" data-search="safira fragmento ceruleo dic_dun01 dic_dun02 dic_dun03 scaraba lady safron vontade guerreiro espolio rekenber cecil colar safira frio dos mortos">
+  <article class="sub stage searchable" data-group="rota" data-class="sniper" id="s09" data-search="safira fragmento ceruleo dic_dun01 dic_dun02 dic_dun03 scaraba lady safron vontade guerreiro espolio rekenber cecil colar safira frio dos mortos">
     <div class="s-head"><div class="s-num">09</div><div><div class="s-lv">Endgame</div><h3>Arco Safira e Espólio do Cecil</h3></div><span class="s-count"></span></div>
     <div class="card"><dl class="kv">
       <div><dt>Arco Safira</dt><dd>Arco Rubi +7 + 1.000 Fragmentos Cerúleos</dd></div>
@@ -431,13 +462,224 @@ tr.keep td{opacity:.55}
       <li>A Vontade cai dos guardiões do Bio3. O Frio dos Mortos cai dos MVPs do Bio3.</li>
     </ul></div></details>
   </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m01" data-search="campo treinamento caixa iniciante kalango new_1-3 manual goma taekwon">
+    <div class="s-head"><div class="s-num">01</div><div><div class="s-lv">Base 1–10</div><h3>Começo</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Campo de Treinamento</dd></div>
+      <div><dt>Objetivo</dt><dd>Nível 10/10 e abrir a Caixa do Iniciante</dd></div>
+      <div><dt>Avance</dt><dd>Kalango <span class="loc">new_1-3 96,174</span> leva a Prontera</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m01a"><span>Cheguei a 10/10.</span></label>
+      <label class="check"><input type="checkbox" data-task="m01b"><span>Abri a Caixa do Iniciante e guardei o Manual de Combate e a Goma de Mascar.</span></label>
+    </div></div>
+    <div class="note">Guarde a <b>Goma de Mascar</b>: ela vale muito no <a href="#bio2">Biolab 2</a>.</div>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m02" data-search="grupo eden placa 1 2 emblema beatriz armeiro ulf moc_para01 atadura aprimorada taekwon mestra das classes kihop chute aereo vembrassa">
+    <div class="s-head"><div class="s-num">02</div><div><div class="s-lv">Base 10–40</div><h3>Grupo Éden e Atadura Aprimorada</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Prontera → <span class="loc">moc_para01</span> · Placas 1 e 2</dd></div>
+      <div><dt>Objetivo</dt><dd>Atadura Aprimorada, depois a defesa</dd></div>
+      <div><dt>Custo</dt><dd>5 MoEdda por peça · Taekwon grátis</dd></div>
+      <div><dt>Avance</dt><dd>Kihop 5 e Chute Aéreo 7</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m02a"><span>Virei Taekwon na Mestra das Classes.</span></label>
+      <label class="check"><input type="checkbox" data-task="m02b"><span>Entrei no Grupo Éden e comecei as placas.</span></label>
+      <label class="check"><input type="checkbox" data-task="m02c"><span>Comprei a Atadura Aprimorada e as peças de defesa.</span></label>
+      <label class="check"><input type="checkbox" data-task="m02d"><span>Aprendi Kihop 5 e Chute Aéreo 7.</span></label>
+    </div></div>
+    <details><summary>Passo a passo</summary><div class="in"><ol>
+      <li><b>Mestra das Classes</b> <span class="loc">prontera 158,193</span>: Taekwon grátis no job 10. Você ganha uma Vembrassa.</li>
+      <li><b>Funcionário Edda</b> <span class="loc">prontera 164,187</span>: entre no Grupo Éden e pegue o Emblema com a Beatriz.</li>
+      <li><b>Armeiro Ulf</b> <span class="loc">moc_para01 21,35</span>: <b>Atadura Aprimorada</b> (210 de ATQ, item novo), depois Casaco, Vembrassa, Bota e Manteau Aprimoráveis e a Presilha.</li>
+      <li>Habilidades: <b>Kihop 5</b> primeiro (+100% de ATQ no Taekwon), depois <b>Chute Aéreo 7</b> (180% em área 3×3 no pouso).</li>
+    </ol>
+    <p class="small">Atributos: FOR e DES primeiro. A Atadura usa uma mão, então a Vembrassa fica no escudo. A ordem completa está em <a href="#me-build">Equipamento → Build</a>.</p></div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m03" data-search="refino refinador aprimoravel encantamento les mosk_dun02 fabrica brinquedos xmas_dun02 placa 3 job 50 taekwon">
+    <div class="s-head"><div class="s-num">03</div><div><div class="s-lv">Base 40–65</div><h3>Kit +10 e Taekwon job 50</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde upar</dt><dd>Les <span class="loc">mosk_dun02</span> ou Fábrica 2 <span class="loc">xmas_dun02</span></dd></div>
+      <div><dt>Objetivo</dt><dd>Kit inteiro +10, começando pela Atadura</dd></div>
+      <div><dt>Custo</dt><dd>1 MoEdda por tentativa. A falha não destrói</dd></div>
+      <div><dt>Avance</dt><dd>Taekwon job 50</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m03a"><span>Atadura Aprimorada +10.</span></label>
+      <label class="check"><input type="checkbox" data-task="m03b"><span>Kit inteiro +10.</span></label>
+      <label class="check"><input type="checkbox" data-task="m03c"><span>Encantei o kit.</span></label>
+      <label class="check"><input type="checkbox" data-task="m03d"><span>Cheguei ao job 50 de Taekwon.</span></label>
+    </div></div>
+    <div class="note warn"><b>Não vire Mestre Taekwon no job 40.</b> A Mestra aceita a partir do 40, mas cada job até o 50 é um ponto de habilidade do Taekwon que você não recupera. A build usa os 49.</div>
+    <details><summary>Refino e encantamento</summary><div class="in"><ul>
+      <li><b>Refinador Aprimorável</b> <span class="loc">moc_para01 19,35</span>. A arma tem 95% de chance até +5.</li>
+      <li><b>Atadura:</b> Linha 1 contra Humanoide (Bathory e Bio), Linha 2 com tamanho Médio.</li>
+      <li><b>Casaco:</b> FOR +1 a 3. <b>Vembrassa:</b> resistência a Humanoide. <b>Manteau:</b> resistência a Neutro. <b>Bota:</b> HP.</li>
+    </ul></div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m04" data-search="mestre taekwon mestra das classes moedas colecionaveis milagre platina sala vip percepcao calor solar oposicao furia estelar bencao estelar feelreset hatereset">
+    <div class="s-head"><div class="s-num">04</div><div><div class="s-lv">Base ~65 · job 50</div><h3>Mestre Taekwon, Calor e Milagre</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Mestra das Classes <span class="loc">prontera 158,193</span> · Sala VIP</dd></div>
+      <div><dt>Custo</dt><dd>10 Moedas Colecionáveis</dd></div>
+      <div><dt>Objetivo</dt><dd>Calor Solar 3, Fúria Estelar e Milagre</dd></div>
+      <div><dt>Avance</dt><dd>Calor e Milagre funcionando: hora do Biolab 2</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m04a"><span>Virei Mestre Taekwon.</span></label>
+      <label class="check"><input type="checkbox" data-task="m04b"><span>Aprendi Percepção 3, Calor Solar 3, Oposição 3 e Fúria Estelar 1.</span></label>
+      <label class="check"><input type="checkbox" data-task="m04c"><span>Aprendi o Milagre no NPC de habilidades de platina da Sala VIP.</span></label>
+      <label class="check"><input type="checkbox" data-task="m04d"><span>Marquei os mapas de farm com a Percepção.</span></label>
+    </div></div>
+    <div class="note gold">O <b>Milagre</b> dura 60 min e custa 50 de SP. Com ele ligado, todo monstro conta como alvo Estelar: a <b>Fúria Estelar</b> (+346% de dano no 99) vale contra tudo, e o Calor funciona em qualquer mapa.</div>
+    <details><summary>Antes do Milagre e ordem das habilidades</summary><div class="in"><ul>
+      <li>Sem o Milagre, o Calor Solar só liga no mapa marcado pela <b>Percepção Solar</b>. <code>@feelreset</code> limpa as marcações.</li>
+      <li>A <b>Oposição</b> marca uma espécie de monstro por astro. <code>@hatereset</code> limpa.</li>
+      <li>A Percepção tem <b>3 marcações, uma por astro</b>: Solar, Lunar e Estelar, cada uma num mapa. Sem o Milagre, cada Calor e cada Proteção só funcionam no mapa do seu astro.</li>
+      <li>Com o Milagre, as marcações só servem para o <b>Conhecimento</b> (peso extra nos 3 mapas marcados). Marque os seus 3 mapas de farm, por exemplo Bio2 (Solar), Bio3 (Lunar) e Scaraba (Estelar).</li>
+      <li>Ordem: Percepção 3 → Calor Solar 3 → Oposição 3 → Fúria Estelar 1 → Proteção Solar 4 → Proteção Lunar 4 → Conhecimento 10 → Sombra 10. Detalhes em <a href="#me-build">Equipamento → Build</a>.</li>
+    </ul></div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m05" data-search="biolab 2 lhz_dun02 biolab 3 lhz_dun03 fragmento escarlate madame carmine atadura rubi colar rubi arca escarlate rubi raro">
+    <div class="s-head"><div class="s-num">05</div><div><div class="s-lv">Base 70+</div><h3>Atadura Rubi e Colar Rubi</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd><a href="#bio2">Biolab 2</a> (solo) ou <a href="#bio3">Biolab 3</a> (grupo)</dd></div>
+      <div><dt>Custo</dt><dd>Atadura 1.000 fragmentos · Colar 3.000</dd></div>
+      <div><dt>Troca</dt><dd>Madame Carmine <span class="loc">prontera 196,219</span></dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m05a"><span>Troquei 1.000 fragmentos pela Atadura Rubi.</span></label>
+      <label class="check"><input type="checkbox" data-task="m05b"><span>Comecei a refinar a Atadura e a juntar para o Colar.</span></label>
+      <label class="check"><input type="checkbox" data-task="m05c"><span>Equipei o Colar Rubi.</span></label>
+    </div></div>
+    <details><summary>O que você ganha</summary><div class="in"><ul>
+      <li><b>Atadura Rubi</b> (nível 45): ATQ 140.</li>
+      <li><b>Colar Rubi</b> (nível 70): com a Atadura, <b>+20%</b> no Chute Aéreo, nos 3 Calores e nos chutes de postura, ou <b>+40% com a Atadura +7</b>.</li>
+      <li>Leve a Atadura a +7: a Safira também exige.</li>
+      <li>Não troque 500 pela Arca Escarlate: ela dá uma arma aleatória.</li>
+      <li>O Rubi Raro da Mineração vale 1 fragmento.</li>
+    </ul></div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m06" data-search="batalha orcs anel dos orcs insignias orc falso senhora orc gef_fild10 fragmento da fenda loja orc fisico for">
+    <div class="s-head"><div class="s-num">06</div><div><div class="s-lv">Base 60+ · todo dia</div><h3>Batalha dos Orcs: Anel dos Orcs</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Entrada</dt><dd>Fragmento da Fenda <span class="loc">gef_fild10 242,202</span></dd></div>
+      <div><dt>Objetivo</dt><dd>Anel dos Orcs (DES +1, HP +200, 2 selos)</dd></div>
+      <div><dt>Custo</dt><dd>50 MoEdda por run · anel = 150 Insígnias</dd></div>
+      <div><dt>Frequência</dt><dd>1× por dia, dá para fazer solo</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m06a"><span>Consegui o Anel dos Orcs.</span></label>
+      <label class="check"><input type="checkbox" data-task="m06b"><span>Encantei o anel no grupo Físico (FOR + ATQ).</span></label>
+    </div></div>
+    <div class="note warn"><b>Mate o Orc Falso antes da Senhora Orc</b>: a morte dela encerra a instância. Os dois são Terra: <span class="tag fire">Brisa 4 · Fogo</span>. As escoltas vêm em bando, bom para o Calor.</div>
+    <p class="small">Preparação completa: <a href="#i-orcs">Instâncias → Orcs</a>.</p>
+    <details id="m06-encanto"><summary>Insígnias e encantamento</summary><div class="in">
+      <ul>
+        <li>Cada run rende de 14 a 38 Insígnias. O Orc Falso também dropa o anel (10%).</li>
+        <li>Na Loja Orc <span class="loc">gef_fild10 233,197</span>, equipe o anel, deixe só ele no inventário, escolha <b>Encantar anel</b> e depois o grupo <b>Físico</b>.</li>
+        <li>Cada tentativa custa 1 Insígnia e sorteia um bônus da lista do selo. Repetir troca o bônus.</li>
+        <li><b>30% de chance de destruir o anel</b> a cada tentativa, inclusive no Resetar. Comece só com 150 Insígnias guardadas para outro anel.</li>
+      </ul>
+      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Grupo</th><th>1º selo</th><th>2º selo</th><th>Para o MTK</th></tr></thead><tbody>
+        <tr><td><b>Físico</b></td><td>FOR, AGI ou VIT</td><td>Espírito do Lutador, Pedra de Crítico, ATQ +1%, Vel. de Ataque</td><td><span class="prio a">USE ESTE</span></td></tr>
+        <tr><td>Mágico</td><td>INT, DES ou VIT</td><td>Pedra de Encantamento, SP, Fator de Cura, ATQM</td><td class="muted">Não. O 2º selo é todo mágico</td></tr>
+        <tr><td>Distância</td><td>DES, SOR ou VIT</td><td>Fatal 1 a 4, CRI +5, CRI +7</td><td class="muted">Não. Sem FOR</td></tr>
+      </tbody></table></div>
+      <div class="tw wrap1" style="margin-top:10px"><table><thead><tr><th>Selo</th><th>Opções no grupo Físico</th><th>Escolha</th></tr></thead><tbody>
+        <tr><td>1º · Atributo</td><td>FOR, AGI ou VIT, de +1 a +5 (15 opções)</td><td><b>FOR +3 ou mais</b>. Sem Insígnias sobrando, aceite FOR ou VIT</td></tr>
+        <tr><td>2º · Bônus</td><td>Espírito do Lutador, Pedra de Crítico, ATQ +1%, Vel. de Ataque</td><td><b>ATQ +1%</b>, ou o Espírito do Lutador se ele der dano <span class="chk" title="A wiki não diz o que o Espírito do Lutador dá. Leia a descrição no jogo">⚠</span>. Crítico e velocidade não ajudam o Calor</td></tr>
+      </tbody></table></div>
+      <p class="small">Chance de conseguir antes de o anel quebrar: FOR com qualquer valor ~44%, FOR +3 ou mais ~32%, FOR +4 ou mais ~24%, FOR +5 ~13%. Aceite o primeiro resultado bom e pare.</p>
+    </div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m07" data-search="placa 4 placa 5 100 contratos elo incursor ordens diarias 99 70">
+    <div class="s-head"><div class="s-num">07</div><div><div class="s-lv">Base 70–99</div><h3>Placas 4 e 5: Elo Incursor</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Placas 4 e 5 (<a href="#up">onde upar</a>)</dd></div>
+      <div><dt>Objetivo</dt><dd>100 contratos da Placa 5 → <b>Elo Incursor</b></dd></div>
+      <div><dt>Avance</dt><dd>90+ para o Aeroplano</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m07a"><span>Liberei o Elo Incursor.</span></label>
+      <label class="check"><input type="checkbox" data-task="m07b"><span>Cheguei a 99/70.</span></label>
+    </div></div>
+    <div class="note">O Elo Incursor dá <b>+100% de MoEdda</b> e libera as Ordens Diárias. O MTK não renasce: no 99/70 a subida acaba, até o <a href="#conta">Renascimento Dimensional</a>.</div>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m08" data-search="ferlock aeroplano invasao uniforme sobretudo botas chapeu 250 bilhetes dali02 comissario espolio moohyun rekenber vontade frio dos mortos">
+    <div class="s-head"><div class="s-num">08</div><div><div class="s-lv">Base 90+ · todo dia</div><h3>Aeroplano: set Ferlock e Espólio MooHyun</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Entrada</dt><dd>Teleportador → <span class="loc">dali02</span></dd></div>
+      <div><dt>Objetivo</dt><dd>Uniforme, Sobretudo e Botas</dd></div>
+      <div><dt>Custo</dt><dd>50 MoEdda por run · 250 Bilhetes por peça</dd></div>
+      <div><dt>Espólio</dt><dd>1.000 Vontades + 5 Frios dos Mortos (<a href="#bio3">Bio3</a>)</dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m08a"><span>Tenho Uniforme, Sobretudo e Botas.</span></label>
+      <label class="check"><input type="checkbox" data-task="m08b"><span>Peguei o Espólio Rekenber (MooHyun).</span></label>
+    </div></div>
+    <div class="note warn">Se morrer e sair, só pode entrar de novo depois das 00h.</div>
+    <p class="small">Preparação completa: <a href="#i-aero">Instâncias → Aeroplano</a>.</p>
+    <details><summary>Bônus do set e dicas</summary><div class="in"><ul>
+      <li><b>3 peças:</b> HP e SP +15%, velocidade +20%.</li>
+      <li>O Chapéu de Ferlock fecha o set de 4 (5% de chance de recuperar 5% do dano em HP e SP), mas ocupa o topo do Rideword e do Espólio. Pule.</li>
+      <li>Troca com o Comissário Ferlock <span class="loc">dali02 136,85</span>.</li>
+      <li>As ondas de 30 monstros são terreno ideal para o Calor. Os chefes são Sombrios: <span class="tag holy">Brisa 7 · Sagrado</span>. O Gremlin quebra armadura e o Beholder petrifica.</li>
+    </ul></div></details>
+    <details><summary>Espólio MooHyun</summary><div class="in"><ul>
+      <li>Topo, nível 90. O MTK equipa direto: a regra "só trans" vale para as classes que renascem.</li>
+      <li>Todos os atributos +3 e +5 de ATQ a cada 2 refinos. No +5: ASPD +5%. No +7: corpo a corpo +7%. No +9: +5% contra todos os tamanhos e resistência a todas as raças +5%.</li>
+      <li>Com a Atadura prismática: Chute Aéreo +5% (Rubi e Safira). <b>Não bonifica o Calor.</b></li>
+      <li>500 Vontades + 3 Frios compram uma caixa aleatória (1 de 16).</li>
+      <li>A Vontade cai dos guardiões do Bio3. O Frio dos Mortos cai dos MVPs do Bio3.</li>
+    </ul></div></details>
+  </article>
+
+  <article class="sub stage searchable" data-group="rota" data-class="mtk" id="m09" data-search="safira fragmento ceruleo dic_dun01 dic_dun02 dic_dun03 scaraba lady safron colar safira esmeralda atadura celeste oliva olivia artefato">
+    <div class="s-head"><div class="s-num">09</div><div><div class="s-lv">Endgame · 99/70</div><h3>Atadura Safira e Atadura Celeste</h3></div><span class="s-count"></span></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Atadura Safira</dt><dd>Atadura Rubi +7 + 1.000 Fragmentos Cerúleos</dd></div>
+      <div><dt>Onde</dt><dd>Scaraba <span class="loc">dic_dun02</span> → <span class="loc">dic_dun03</span></dd></div>
+      <div><dt>Celeste</dt><dd>Atadura Safira +9 + 5.000 Fragmentos Oliva</dd></div>
+      <div><dt>Troca</dt><dd>Lady Safron <span class="loc">prontera 191,219</span> · Olivia <span class="loc">185,219</span></dd></div>
+    </dl>
+    <div class="checks">
+      <label class="check"><input type="checkbox" data-task="m09a"><span>Tenho Atadura Rubi +7 e 1.000 Cerúleos.</span></label>
+      <label class="check"><input type="checkbox" data-task="m09b"><span>Troquei pela Atadura Safira e evoluí o Colar.</span></label>
+      <label class="check"><input type="checkbox" data-task="m09c"><span>Consigo farmar no dic_dun02 ou dic_dun03.</span></label>
+      <label class="check"><input type="checkbox" data-task="m09d"><span>Troquei pela Atadura Celeste Esmeralda e guardei o Artefato.</span></label>
+    </div></div>
+    <div class="note warn"><b>Cartas e encantamentos se perdem</b> em cada troca. A arma nova sai +0. Tire as cartas antes.</div>
+    <details><summary>Fragmento Cerúleo</summary><div class="in"><ul>
+      <li><span class="loc">dic_dun01</span>: 1% no chão.</li>
+      <li><span class="loc">dic_dun02</span>: 5% por jogador + 1,87% no chão.</li>
+      <li><span class="loc">dic_dun03</span>: <b>20% por jogador + 10% no chão</b>. Os ovos dourados não dropam.</li>
+      <li>As Scarabas são Terra: <span class="tag fire">Brisa 4 · Fogo</span> no mapa inteiro.</li>
+      <li>A Safira Rara vale 1 fragmento. Colar Rubi + 3.000 Cerúleos = Colar Safira (nível 90).</li>
+    </ul></div></details>
+    <details><summary>Atadura Celeste Esmeralda</summary><div class="in"><ul>
+      <li>Escolha a <b>Celeste</b>: é ela que bonifica o Chute Aéreo e os 3 Calores. A Atadura Esmeralda comum fica com os chutes de postura.</li>
+      <li>ATQ 175 e +30% com o Artefato na Coleção, mais +10% no +7, no +9 e no +12. Nível 90.</li>
+      <li>Colar Safira + 5.000 Oliva = <b>Artefato Esmeralda</b>. Ele vai para a Coleção de Joias e libera o acessório.</li>
+      <li>Fragmento Oliva: Mina de Einbroch e Mineração. A Esmeralda Rara vale 1.</li>
+    </ul></div></details>
+  </article>
 </section>
 
 <!-- ============ FARM ============ -->
 <section class="panel" id="farm">
   <h2>Farm de fragmentos</h2>
-  <p class="intro">Biolab 2 é o farm solo do Arco Rubi. Biolab 3 é o farm em grupo do Colar Rubi e do Espólio.</p>
-  <nav class="subnav" data-group="farm"><a href="#bio2">Biolab 2 <small>Arco Rubi</small></a><a href="#bio3">Biolab 3 <small>Colar e Espólio</small></a></nav>
+  <p class="intro">Biolab 2 é o farm solo <span data-class="sniper">do Arco Rubi</span><span data-class="mtk">da Atadura Rubi</span>. Biolab 3 é o farm em grupo do Colar Rubi e do Espólio.</p>
+  <nav class="subnav" data-group="farm"><a href="#bio2">Biolab 2 <small><span data-class="sniper">Arco Rubi</span><span data-class="mtk">Atadura Rubi</span></small></a><a href="#bio3">Biolab 3 <small>Colar e Espólio</small></a></nav>
 
   <!-- BIO2 -->
   <div class="sub" data-group="farm" id="bio2">
@@ -445,20 +687,21 @@ tr.keep td{opacity:.55}
       <dl class="kv">
         <div><dt>Mapa</dt><dd><span class="loc">lhz_dun02</span> · solo</dd></div>
         <div><dt>Drop</dt><dd>2,5% no chão (cerca de 5% com as rates) <span class="chk" title="Confira no jogo se as rates multiplicam esse valor">⚠</span></dd></div>
-        <div><dt>Arco Rubi</dt><dd>1.000 fragmentos ≈ 20.000 abates</dd></div>
+        <div><dt><span data-class="sniper">Arco Rubi</span><span data-class="mtk">Atadura Rubi</span></dt><dd>1.000 fragmentos ≈ 20.000 abates</dd></div>
         <div><dt>Melhor buff</dt><dd><b>Goma de Mascar</b> (+50% de drop)</dd></div>
       </dl>
     </div>
     <div class="note gold searchable"><b>Tem grupo?</b> No Bio3 cada jogador recebe 20% por abate, mesmo sem equipamento. Rende cerca de 4× mais. <a href="#bio3-cedo">Como ir cedo →</a></div>
 
     <h3>Os 6 aprendizes</h3>
-    <div class="tw searchable" data-search="aprendizes egnigem cenia wickebine tres armeyer dinze errende ebecee kavach icarus laurell weinder"><table><thead><tr><th>Monstro</th><th>Elemento</th><th>Flecha</th><th>Cuidado</th></tr></thead><tbody>
+    <div class="note searchable" data-class="mtk" data-search="brisa leve calor bando misto neutro laurell">O Calor acerta o bando inteiro com <b>um elemento só</b>. No bando misto, fique <b>sem Brisa Leve</b>: o ataque neutro dá 100% em todos, menos na Laurell (25%). Troque para a <span class="tag ghost">Brisa 5 · Fantasma</span> só quando sobrar ela. A coluna mostra a Brisa para quando você focar um só.</div>
+    <div class="tw searchable" data-search="aprendizes egnigem cenia wickebine tres armeyer dinze errende ebecee kavach icarus laurell weinder"><table><thead><tr><th>Monstro</th><th>Elemento</th><th data-mtk="Brisa Leve">Flecha</th><th>Cuidado</th></tr></thead><tbody>
       <tr><td><b>Egnigem Cenia</b></td><td>Fogo 2</td><td><span class="tag water">Cristal</span></td><td>Conta para a Placa 4</td></tr>
       <tr><td><b>Wickebine Tres</b></td><td>Veneno 3</td><td><span class="tag">Neutra</span></td><td>Rápida, chega perto</td></tr>
       <tr><td><b>Armeyer Dinze</b></td><td>Terra 3</td><td><span class="tag fire">Fogo</span></td><td>Bate forte de perto</td></tr>
       <tr><td><b>Errende Ebecee</b></td><td>Sagrado 2</td><td><span class="tag shadow">Sombria</span></td><td>Cura os outros: mate primeiro</td></tr>
       <tr><td><b>Kavach Icarus</b></td><td>Vento 2</td><td><span class="tag earth">Pedra</span></td><td>Ataca de longe</td></tr>
-      <tr><td><b>Laurell Weinder</b></td><td>Fantasma 2</td><td><span class="tag ghost">Imaterial</span></td><td>Magia de longe. Flecha neutra quase não causa dano</td></tr>
+      <tr><td><b>Laurell Weinder</b></td><td>Fantasma 2</td><td><span class="tag ghost">Imaterial</span></td><td>Magia de longe. <span data-class="sniper">Flecha neutra</span><span data-class="mtk">Ataque neutro</span> quase não causa dano</td></tr>
     </tbody></table></div>
     <p class="small searchable">Todos são <b>Humanoides</b> de tamanho Médio: uma arma contra Humanoide serve para o mapa inteiro. O MVP (Espadachim Egnigem) não liga PvP.</p>
 
@@ -466,11 +709,16 @@ tr.keep td{opacity:.55}
       <div class="card searchable" data-search="equipamento sem rubi arco aprimoravel humanoide capa neutro anel dos orcs">
         <h4>Equipamento</h4>
         <ul>
-          <li>Arco Aprimorável no maior refino possível.</li>
-          <li>Arma encantada contra <b>Humanoide</b>.</li>
-          <li>Capa com resistência a Neutro.</li>
-          <li>Anel dos Orcs (<a href="#s07">etapa 07</a>), feito em paralelo.</li>
-          <li>Flechas: Cristal, Fogo, Sombria, Pedra, Imaterial e neutra.</li>
+          <li data-class="sniper">Arco Aprimorável no maior refino possível.</li>
+          <li data-class="sniper">Arma encantada contra <b>Humanoide</b>.</li>
+          <li data-class="sniper">Capa com resistência a Neutro.</li>
+          <li data-class="sniper">Anel dos Orcs (<a href="#s07">etapa 07</a>), feito em paralelo.</li>
+          <li data-class="sniper">Flechas: Cristal, Fogo, Sombria, Pedra, Imaterial e neutra.</li>
+          <li data-class="mtk">Atadura Aprimorada +10 ou Rubi, com <b>Milagre</b> e Calor Solar.</li>
+          <li data-class="mtk">Arma e Vembrassa encantadas contra <b>Humanoide</b>.</li>
+          <li data-class="mtk">Capa com resistência a Neutro.</li>
+          <li data-class="mtk">Chapéu de Rideword e Carta Exterminador Terrestre para o SP.</li>
+          <li data-class="mtk">Anel dos Orcs (<a href="#m06">etapa 06</a>), feito em paralelo.</li>
         </ul>
       </div>
       <div class="card searchable" data-search="buffs bio2 goma pedra de rate raca do dia curandeira autoloot">
@@ -493,7 +741,8 @@ tr.keep td{opacity:.55}
     <details open id="bio3-cedo" class="searchable" data-search="bio3 sem rubi sem ferlock sem equipamento cedo grupo"><summary>Bio3 antes de ter o equipamento</summary><div class="in"><ul>
       <li>A rolagem vale para <b>quem está no grupo e a até 20 células</b> do abate, mesmo dando pouco dano.</li>
       <li>Você não diminui o drop de ninguém: cada um rola sozinho, até 6 por abate.</li>
-      <li>Vá com Trans 70+ e arco bem refinado. Fique atrás do grupo e leve suas poções.</li>
+      <li data-class="sniper">Vá com Trans 70+ e arco bem refinado. Fique atrás do grupo e leve suas poções.</li>
+      <li data-class="mtk">Vá com 80+ e a Atadura bem refinada. Ligue o Calor no meio do grupo: os guardiões que encostam em você apanham, e você segura o bando para os outros.</li>
       <li>Quando o MVP nascer e o mapa virar PvP, saia primeiro.</li>
       <li>Contas no mesmo dispositivo contam como uma só.</li>
     </ul></div></details>
@@ -512,13 +761,14 @@ tr.keep td{opacity:.55}
     <div class="note searchable" data-search="rolagem 20 celulas 6 jogadores dispositivo bonus de drop">A rolagem por jogador vale para quem está <b>no grupo e a até 20 células</b>, no máximo 6 por abate. Ela vai direto para o inventário e <b>não recebe bônus de drop</b>.</div>
 
     <h3>Os 6 guardiões</h3>
-    <div class="tw searchable" data-search="guardioes seyren windsor eremes guile harword alteisen margaretha sorin cecil damon kathryne keyron"><table><thead><tr><th>Monstro</th><th>Elemento · Raça</th><th>Flecha</th><th>Cuidado</th></tr></thead><tbody>
+    <div class="note searchable" data-class="mtk" data-search="brisa leve calor kathryne neutro fantasma">Fique <b>sem Brisa Leve</b> no bando: o neutro dá 100% em 5 dos 6. A <b>Kathryne é Fantasma 3 e não leva dano neutro</b>: troque para a <span class="tag ghost">Brisa 5 · Fantasma</span> quando for matá-la, ou deixe para quem bate de longe. Com a Brisa 5, os outros guardiões levam só 25% a 50%.</div>
+    <div class="tw searchable" data-search="guardioes seyren windsor eremes guile harword alteisen margaretha sorin cecil damon kathryne keyron"><table><thead><tr><th>Monstro</th><th>Elemento · Raça</th><th data-mtk="Brisa Leve">Flecha</th><th>Cuidado</th></tr></thead><tbody>
       <tr><td><b>Seyren Windsor</b></td><td>Fogo 3 · Demônio</td><td><span class="tag water">Cristal</span></td><td>Corpo a corpo, bate forte</td></tr>
       <tr><td><b>Eremes Guile</b></td><td>Veneno 4 · Demônio</td><td><span class="tag">Neutra</span></td><td>Some e reaparece ao seu lado</td></tr>
       <tr><td><b>Harword Alteisen</b></td><td>Água 4 · Humanoide</td><td><span class="tag wind">Vento</span></td><td>Atordoa de perto</td></tr>
       <tr><td><b>Margaretha Sorin</b></td><td>Sagrado 3 · Humanoide</td><td><span class="tag shadow">Sombria</span></td><td>Cura os outros: <b>mate primeiro</b></td></tr>
       <tr><td><b>Cecil Damon</b></td><td>Vento 3 · Humanoide</td><td><span class="tag earth">Pedra</span></td><td>Alcança você de longe</td></tr>
-      <tr><td><b>Kathryne Keyron</b></td><td>Fantasma 3 · Humanoide</td><td><span class="tag ghost">Imaterial</span></td><td>Magia em área. <b>Flecha neutra não causa dano</b></td></tr>
+      <tr><td><b>Kathryne Keyron</b></td><td>Fantasma 3 · Humanoide</td><td><span class="tag ghost">Imaterial</span></td><td>Magia em área. <b><span data-class="sniper">Flecha neutra</span><span data-class="mtk">Ataque neutro</span> não causa dano</b></td></tr>
     </tbody></table></div>
 
     <div class="note warn searchable" data-search="mvp pvp lorde seyren algoz eremes harword margaretha cecil kathryne mvplive teleporte 30 minutos frio dos mortos arca"><b>Quando nasce o MVP, o mapa inteiro vira PvP</b> e o teleporte fica bloqueado. Deslogar leva você ao ponto de retorno. O PvP acaba quando o MVP morre ou depois de 30 minutos. O MVP dropa o <b>Frio dos Mortos</b> (50%) e a Arca Escarlate (2,5%). Use <code>@mvplive</code> antes de entrar.</div>
@@ -527,20 +777,25 @@ tr.keep td{opacity:.55}
       <div class="card searchable" data-search="equipamento bio3 arco rubi humanoide capa neutro ferlock anel flechas">
         <h4>Equipamento</h4>
         <ul>
-          <li>Arco Rubi refinado. Sem ele, veja <a href="#bio3-cedo">como ir cedo</a>.</li>
-          <li>Arma contra <b>Humanoide</b> (4 dos 6 guardiões).</li>
-          <li>Capa com resistência a Neutro.</li>
-          <li>Set Ferlock (90+) para aguentar mais.</li>
-          <li>As 5 flechas da tabela e uma neutra.</li>
+          <li data-class="sniper">Arco Rubi refinado. Sem ele, veja <a href="#bio3-cedo">como ir cedo</a>.</li>
+          <li data-class="sniper">Arma contra <b>Humanoide</b> (4 dos 6 guardiões).</li>
+          <li data-class="sniper">Capa com resistência a Neutro.</li>
+          <li data-class="sniper">Set Ferlock (90+) para aguentar mais.</li>
+          <li data-class="sniper">As 5 flechas da tabela e uma neutra.</li>
+          <li data-class="mtk">Atadura Rubi refinada. Sem ela, veja <a href="#bio3-cedo">como ir cedo</a>.</li>
+          <li data-class="mtk">Arma contra <b>Humanoide</b> e Vembrassa com <b>Carta Sapo Thara</b> (−30% do dano de 4 dos 6 guardiões).</li>
+          <li data-class="mtk">Capa com resistência a Neutro (Carta Raydric).</li>
+          <li data-class="mtk">Set Ferlock (90+), VIT 55 ou mais e Peixe Fresco para se curar.</li>
         </ul>
       </div>
       <div class="card searchable" data-search="buffs curandeira colar do elo espiritual espirito do cacador curandeira de bolso pergaminhos comida des goma">
         <h4>Buffs</h4>
         <ul>
           <li><b>Curandeira</b> (1.500z): Bênção e Agilidade por 10 min.</li>
-          <li><b>Colar do Elo Espiritual</b> (Loja de ROPs): com ele, a Curandeira também aplica o <b>Espírito do Caçador</b>, que libera o Ataque da Fera.</li>
+          <li data-class="sniper"><b>Colar do Elo Espiritual</b> (Loja de ROPs): com ele, a Curandeira também aplica o <b>Espírito do Caçador</b>, que libera o Ataque da Fera.</li>
+          <li data-class="mtk"><b>Milagre</b> ligado: dura 60 min. Refaça antes de puxar o próximo bando.</li>
           <li><b>Curandeira de Bolso</b>, se você tiver: buffa sem sair do mapa.</li>
-          <li>Comida de DES (Memórias de Sarah) e pergaminhos da Sequência de Votos.</li>
+          <li>Comida de <span data-class="sniper">DES</span><span data-class="mtk">FOR</span> (Memórias de Sarah) e pergaminhos da Sequência de Votos.</li>
           <li class="muted">Goma, Pedras de Rate e PK ajudam pouco aqui: só aumentam o drop do chão.</li>
           <li>Mais opções na aba <a href="#c-kit">Consumíveis</a>.</li>
         </ul>
@@ -553,15 +808,18 @@ tr.keep td{opacity:.55}
         <ul>
           <li>Grupo de 6 é o ideal. Ninguém divide drop.</li>
           <li>Andem juntos: quem fica a mais de 20 células perde a rolagem.</li>
-          <li>Ordem: Margaretha → Kathryne → Cecil → os de corpo a corpo.</li>
-          <li>Ataque da Fera no alvo único, Tiro Preciso em fila.</li>
+          <li data-class="sniper">Ordem: Margaretha → Kathryne → Cecil → os de corpo a corpo.</li>
+          <li data-class="sniper">Ataque da Fera no alvo único, Tiro Preciso em fila.</li>
+          <li data-class="mtk">Você puxa e segura: entre no bando com o Calor ligado e use o Chute Aéreo no centro.</li>
+          <li data-class="mtk">A Margaretha cura os outros: mire o Chute Aéreo nela primeiro.</li>
+          <li data-class="mtk">Harword atordoa e Eremes aparece do seu lado. Se a VIT não aguentar, saia do bando e volte.</li>
         </ul>
       </div>
       <div class="card searchable" data-search="checklist antes de entrar ponto de retorno lighthalzen">
         <h4>Antes de entrar</h4>
         <ul>
           <li>Ponto de retorno salvo em Lighthalzen.</li>
-          <li>Curandeira, flechas, poções e Folhas de Yggdrasil.</li>
+          <li>Curandeira, <span data-class="sniper">flechas</span><span data-class="mtk">Milagre</span>, poções e Folhas de Yggdrasil.</li>
           <li><code>@autoloot</code> ligado (VIP) e peso abaixo de 50%.</li>
           <li><code>@mvplive</code>: veja se o MVP do Bio3 está vivo.</li>
         </ul>
@@ -581,11 +839,11 @@ tr.keep td{opacity:.55}
   <div class="sub" data-group="inst" id="i-resumo">
     <div class="tw searchable" data-search="instancias resumo"><table><thead><tr><th>Instância</th><th>Nível</th><th>Recarga</th><th>Rende</th><th>Prioridade</th></tr></thead><tbody>
       <tr><td><a href="#i-orcs">Batalha dos Orcs</a></td><td>60+</td><td>1×/dia · solo</td><td>Anel dos Orcs</td><td><span class="prio a">ALTA</span></td></tr>
-      <tr><td><a href="#i-nidhogg">Ninho de Nidhogg</a></td><td>70+</td><td>24 h</td><td>Manto nível 90 (só trans)</td><td><span class="prio m">MÉDIA</span></td></tr>
+      <tr><td><a href="#i-nidhogg">Ninho de Nidhogg</a></td><td>70+</td><td>24 h</td><td>Manto nível 90 (só trans<span data-class="mtk">: o MTK não equipa <span class="chk" title="Confira com @ii se o Mestre Taekwon equipa">⚠</span></span>)</td><td><span class="prio m">MÉDIA</span></td></tr>
       <tr><td><a href="#i-altar">Altar do Selo</a></td><td>75+</td><td>12 h · 2+</td><td>Chifres de Bafomé</td><td><span class="prio b">BAIXA</span></td></tr>
-      <tr><td><a href="#thanatos">Thanatos Corrompido</a></td><td>80–99</td><td>48 h</td><td>Cinzas de Herói → Arco de Cinzas</td><td><span class="prio a">ALTA</span></td></tr>
+      <tr><td><a href="#thanatos">Thanatos Corrompido</a></td><td>80–99</td><td>48 h</td><td>Cinzas de Herói<span data-class="sniper"> → Arco de Cinzas</span></td><td><span data-class="sniper"><span class="prio a">ALTA</span></span><span data-class="mtk"><span class="prio m">MÉDIA</span></span></td></tr>
       <tr><td><a href="#i-aero">Invasão ao Aeroplano</a></td><td>90+</td><td>1×/dia · solo</td><td>Set Ferlock</td><td><span class="prio a">ALTA</span></td></tr>
-      <tr><td><a href="#i-palacio">Palácio das Mágoas</a></td><td>90+</td><td>1×/dia · solo</td><td>Abrasivo da Mira</td><td><span class="prio a">ALTA</span> com Cinzas</td></tr>
+      <tr><td><a href="#i-palacio">Palácio das Mágoas</a></td><td>90+</td><td>1×/dia · solo</td><td>Abrasivo da Mira</td><td><span data-class="sniper"><span class="prio a">ALTA</span> com Cinzas</span><span data-class="mtk"><span class="prio b">BAIXA</span></span></td></tr>
       <tr><td><a href="#i-fenda">Fenda Dimensional</a></td><td>90+</td><td>1×/dia</td><td>Equipamento Dimensional</td><td><span class="prio a">ALTA</span></td></tr>
       <tr><td><a href="#ogh">Maldição de Glastheim</a></td><td>90+ / 99</td><td>1×/dia por modo</td><td>Botas Temporais</td><td><span class="prio m">MÉDIA</span></td></tr>
       <tr><td><a href="#i-sarah">Memórias de Sarah</a></td><td>90+</td><td>1×/dia</td><td>Comidas de atributo +8 a +10</td><td><span class="prio m">MÉDIA</span></td></tr>
@@ -618,7 +876,7 @@ tr.keep td{opacity:.55}
         <li><span class="tag holy">Prata</span> para Orcs Esqueletos, Orcs Zumbis e Almas Penadas.</li>
         <li><span class="tag water">Cristal</span> para os Grand Orcs (Fogo).</li>
         <li>Frasco de Revestimento: o Orc Falso quebra armadura.</li>
-        <li>Caixa do Ressentimento ou Acarajé para o Orc Falso (990.000 HP).</li>
+        <li>Caixa do Respercepcao ou Acarajé para o Orc Falso (990.000 HP).</li>
       </ul></div>
       <div class="card"><h4>⚠️ Cuidado</h4><ul>
         <li>Só o <b>líder</b> acende os braseiros. Se ele cair, ninguém avança.</li>
@@ -690,7 +948,8 @@ tr.keep td{opacity:.55}
       <div class="card"><h4>🎒 Leve</h4><ul>
         <li><span class="tag holy">Prata</span> para os guardiões e os Mortos-Vivos.</li>
         <li><span class="tag shadow">Sombria</span> para os Anjos Sagrados dos andares do meio.</li>
-        <li><b>Não use flecha neutra</b>: os guardiões são Fantasma 4 e não levam dano neutro.</li>
+        <li data-class="sniper"><b>Não use flecha neutra</b>: os guardiões são Fantasma 4 e não levam dano neutro.</li>
+        <li data-class="mtk"><b>Ligue a Brisa Leve nv. 5 (Fantasma)</b>: os guardiões são Fantasma 4, não levam dano neutro e levam 200% de Fantasma.</li>
         <li>Muitas poções: são 616 monstros, e Teleporte e Asa de Mosca não funcionam.</li>
       </ul></div>
       <div class="card"><h4>⚠️ Cuidado</h4><ul>
@@ -729,7 +988,7 @@ tr.keep td{opacity:.55}
   </article>
 
   <article class="sub searchable" data-group="inst" id="i-palacio" data-search="palacio das magoas dali02 guarda real sinistro fragmentos de cinzas abrasivo da mira angustia torturante viajante das dimensoes">
-    <h3 class="ih">Palácio das Mágoas <span class="prio a">ALTA</span> <small class="muted">se usar o Arco de Cinzas</small></h3>
+    <h3 class="ih">Palácio das Mágoas <span class="prio a">ALTA</span> <small class="muted"><span data-class="sniper">se usar o Arco de Cinzas</span><span data-class="mtk">só para o Atirador</span></small></h3>
     <div class="card"><dl class="kv">
       <div><dt>Entrada</dt><dd>Guarda Real Sinistro <span class="loc">dali02 43,129</span> · 50 MoEdda</dd></div>
       <div><dt>Grupo</dt><dd>Solo · nível 90+</dd></div>
@@ -763,7 +1022,7 @@ tr.keep td{opacity:.55}
     </dl></div>
     <div class="grid">
       <div class="card"><h4>🎒 Leve</h4><ul>
-        <li>Flechas de 5 elementos: os cavaleiros são de Fogo, Água, Terra, Sagrado e Sombrio (<span class="tag water">Cristal</span> <span class="tag wind">Vento</span> <span class="tag fire">Fogo</span> <span class="tag shadow">Sombria</span> <span class="tag holy">Prata</span>).</li>
+        <li><span data-class="sniper">Flechas de 5 elementos</span><span data-class="mtk">Troque a Brisa Leve a cada cavaleiro</span>: os cavaleiros são de Fogo, Água, Terra, Sagrado e Sombrio (<span class="tag water">Cristal</span> <span class="tag wind">Vento</span> <span class="tag fire">Fogo</span> <span class="tag shadow">Sombria</span> <span class="tag holy">Prata</span>).</li>
         <li><span class="tag holy">Prata</span> para o Devorador de Mundos (Sombrio 4).</li>
         <li>Dano em área: são 400 cavaleiros com pouco HP.</li>
       </ul></div>
@@ -774,7 +1033,7 @@ tr.keep td{opacity:.55}
         <li>Morreu? O portal de Prontera leva de volta de graça.</li>
       </ul></div>
     </div>
-    <p class="small">A Sibylla <span class="loc">prontera 189,212</span> troca um item +7 e 1 Pena pela versão Dimensional +0. Para o Atirador: <b>Traje de Atirador</b> e Sapatos Convergentes (veja <a href="#e-f4">Equipamento → Fase 4</a>). A Travessa de Orleans é escudo e não serve com arco.</p>
+    <p class="small">A Sibylla <span class="loc">prontera 189,212</span> troca um item +7 e 1 Pena pela versão Dimensional +0. <span data-class="sniper">Para o Atirador: <b>Traje de Atirador</b> e Sapatos Convergentes (veja <a href="#e-f4">Equipamento → Fase 4</a>). A Travessa de Orleans é escudo e não serve com arco.</span><span data-class="mtk">Para o MTK, a Fenda serve mais pelas Joias e pela Pena. O que vale de verdade são as receitas de chapéu (veja <a href="#me-f4">Equipamento → Fase 4</a>).</span></p>
   </article>
 
   <article class="sub searchable" data-group="inst" id="ogh" data-search="ogh maldicao de glastheim glast_01 hugin amdarais cristais temporais botas temporais manuscritos cavaleiro branco colecionador de cartas segundo arco varmundt">
@@ -793,12 +1052,13 @@ tr.keep td{opacity:.55}
       </ul></div>
       <div class="card"><h4>⚠️ Cuidado</h4><ul>
         <li>Pegue a recompensa com Varmundt no 1º andar: sem ela, o portal do 2º andar não abre para você.</li>
-        <li>O Amdarais reflete golpes de perto. De longe, o Atirador leva vantagem.</li>
+        <li data-class="sniper">O Amdarais reflete golpes de perto. De longe, o Atirador leva vantagem.</li>
+        <li data-class="mtk"><b>O Amdarais reflete golpes de perto</b>, e o dano do Calor também pode voltar. Desligue o Calor nele e bata com cuidado de HP.</li>
         <li>Com a propriedade Morto-Vivo, cura causa dano. Avise o Sacerdote.</li>
         <li>Normal e Hard têm recargas separadas. No 99, faça os dois.</li>
       </ul></div>
     </div>
-    <p class="small">As <b>Botas Temporais de Destreza</b> dão +5% de dano à distância. Os Manuscritos de Glast Heim compram as Cartas Cavaleiro Branco no Colecionador de Cartas. Um segundo arco com outras cartas ajuda, mas custa caro.</p>
+    <p class="small"><span data-class="sniper">As <b>Botas Temporais de Destreza</b> dão +5% de dano à distância. </span>Os Manuscritos de Glast Heim compram as Cartas Cavaleiro Branco no Colecionador de Cartas. <span data-class="sniper">Um segundo arco com outras cartas ajuda, mas custa caro.</span></p>
   </article>
 
   <article class="sub searchable" data-group="inst" id="i-sarah" data-search="memorias de sarah sara payon aventureiro leon lorde irine comidas des torrada tonico hwergelmir">
@@ -834,7 +1094,7 @@ tr.keep td{opacity:.55}
     </dl></div>
     <div class="grid">
       <div class="card"><h4>🎒 Leve</h4><ul>
-        <li>Flechas de todos os elementos: os MVPs mudam a cada andar.</li>
+        <li><span data-class="sniper">Flechas de todos os elementos</span><span data-class="mtk">Brisa Leve no elemento de cada andar</span>: os MVPs mudam a cada andar.</li>
         <li><span class="tag ghost">Imaterial</span> para o Naght Sieger (Fantasma 4).</li>
         <li>Muitos consumíveis: são 45 andares de 101 monstros.</li>
       </ul></div>
@@ -852,12 +1112,15 @@ tr.keep td{opacity:.55}
 <section class="panel" id="equip">
   <h2>Equipamento e build</h2>
   <p class="intro">Um conjunto para cada fase da rota. Troque só o que a fase muda e salve cada conjunto com <code>@eqsetup</code>.</p>
-  <nav class="subnav" data-group="equip">
+  <nav class="subnav" data-group="equip" data-class="sniper">
     <a href="#e-resumo">Resumo</a><a href="#e-f1">Fase 1 <small>Aprimorável</small></a><a href="#e-f2">Fase 2 <small>Rubi</small></a><a href="#e-f3">Fase 3 <small>Ferlock</small></a><a href="#e-f4">Fase 4 <small>Safira e Dimensional</small></a><a href="#e-var">Variações</a><a href="#e-build">Build e flechas</a>
+  </nav>
+  <nav class="subnav" data-group="equip" data-class="mtk">
+    <a href="#me-resumo">Resumo</a><a href="#me-f1">Fase 1 <small>Aprimorável</small></a><a href="#me-f2">Fase 2 <small>Rubi</small></a><a href="#me-f3">Fase 3 <small>Ferlock</small></a><a href="#me-f4">Fase 4 <small>Safira e Celeste</small></a><a href="#me-build">Build e habilidades</a>
   </nav>
 
   <!-- RESUMO -->
-  <div class="sub" data-group="equip" id="e-resumo">
+  <div class="sub" data-group="equip" data-class="sniper" id="e-resumo">
     <div class="tw searchable eqt" data-search="resumo conjuntos slots fases equipamento"><table><thead><tr><th>Slot</th><th><a href="#e-f1">Fase 1</a> · base 10–99</th><th><a href="#e-f2">Fase 2</a> · trans 1–89</th><th><a href="#e-f3">Fase 3</a> · trans 90+</th><th><a href="#e-f4">Fase 4</a> · endgame</th></tr></thead><tbody>
       <tr><td><b>Topo</b></td><td><span class="muted">visual</span></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/19144.png" alt="" onerror="this.style.visibility='hidden'"><span>Chapéu de Ferlock <button class="idc copy" data-copy="19144" title="Copiar o ID 19144">#19144</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400198.png" alt="" onerror="this.style.visibility='hidden'"><span>Espólio Rekenber (Cecil) <button class="idc copy" data-copy="400198" title="Copiar o ID 400198">#400198</button></span></span></td></tr>
       <tr><td><b>Meio</b></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2296.png" alt="" onerror="this.style.visibility='hidden'"><span>Binóculos da Mira Perfeita <button class="idc copy" data-copy="2296" title="Copiar o ID 2296">#2296</button></span></span></td></tr>
@@ -875,7 +1138,7 @@ tr.keep td{opacity:.55}
   </div>
 
   <!-- FASE 1 -->
-  <article class="sub searchable" data-group="equip" id="e-f1" data-search="fase 1 kit aprimoravel arco aprimorado malha bota sobrepeliz presilha armeiro ulf refino encantamento">
+  <article class="sub searchable" data-group="equip" data-class="sniper" id="e-f1" data-search="fase 1 kit aprimoravel arco aprimorado malha bota sobrepeliz presilha armeiro ulf refino encantamento">
     <div class="s-head"><div class="s-num">F1</div><div><div class="s-lv">Base 10–99 · etapas <a href="#s02">02</a> a <a href="#s04">04</a></div><h3>Kit Aprimorável</h3></div></div>
     <div class="card"><dl class="kv">
       <div><dt>Onde</dt><dd>Armeiro Ulf <span class="loc">moc_para01 21,35</span></dd></div>
@@ -909,7 +1172,7 @@ tr.keep td{opacity:.55}
   </article>
 
   <!-- FASE 2 -->
-  <article class="sub searchable" data-group="equip" id="e-f2" data-search="fase 2 arco rubi colar rubi anel dos orcs olhos bionicos desentupidor madame carmine fragmento escarlate insignias">
+  <article class="sub searchable" data-group="equip" data-class="sniper" id="e-f2" data-search="fase 2 arco rubi colar rubi anel dos orcs olhos bionicos desentupidor madame carmine fragmento escarlate insignias">
     <div class="s-head"><div class="s-num">F2</div><div><div class="s-lv">Trans 1–89 · etapas <a href="#s05">05</a> a <a href="#s07">07</a></div><h3>Rubi + Anel dos Orcs</h3></div></div>
     <p class="small">As linhas em cinza vêm da fase anterior. Mudam a arma, os acessórios e o Meio.</p>
     <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
@@ -928,7 +1191,7 @@ tr.keep td{opacity:.55}
   </article>
 
   <!-- FASE 3 -->
-  <article class="sub searchable" data-group="equip" id="e-f3" data-search="fase 3 set ferlock uniforme sobretudo botas chapeu botas temporais destreza pele do guardiao manto nidhogg pena de aguia arco de cinzas abrasivo da mira eqsetup carta raydric neutro">
+  <article class="sub searchable" data-group="equip" data-class="sniper" id="e-f3" data-search="fase 3 set ferlock uniforme sobretudo botas chapeu botas temporais destreza pele do guardiao manto nidhogg pena de aguia arco de cinzas abrasivo da mira eqsetup carta raydric neutro">
     <div class="s-head"><div class="s-num">F3</div><div><div class="s-lv">Trans 90+ · etapa <a href="#s08">08</a></div><h3>Set Ferlock</h3></div></div>
     <p class="small">O set Ferlock troca as três peças de defesa do kit. Arco, Colar, Anel e Olhos Biônicos continuam.</p>
     <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
@@ -968,7 +1231,7 @@ tr.keep td{opacity:.55}
   </article>
 
   <!-- FASE 4 -->
-  <article class="sub searchable" data-group="equip" id="e-f4" data-search="fase 4 endgame arco safira colar safira espolio do cecil binoculos da mira perfeita olhos bionicos pena de aguia traje de atirador dimensional sapatos convergentes o sinal dimensional sibylla pena dimensional mapa lendario receita esmeralda espada magica de thanatos carta empatia dama da guarda combo">
+  <article class="sub searchable" data-group="equip" data-class="sniper" id="e-f4" data-search="fase 4 endgame arco safira colar safira espolio do cecil binoculos da mira perfeita olhos bionicos pena de aguia traje de atirador dimensional sapatos convergentes o sinal dimensional sibylla pena dimensional mapa lendario receita esmeralda espada magica de thanatos carta empatia dama da guarda combo">
     <div class="s-head"><div class="s-num">F4</div><div><div class="s-lv">Endgame · etapa <a href="#s09">09</a> · <a href="#i-fenda">Fenda</a></div><h3>Safira, Espólio e Dimensionais</h3></div></div>
     <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
       <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400198.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Espólio Rekenber (Cecil) [1]</b> <button class="idc copy" data-copy="400198" title="Copiar o ID 400198">#400198</button></span></span></td><td>Nível 90, só trans. Todos os atributos +3. Com a Safira: <b>+10%</b> no Tiro Preciso, Ataque Aéreo e Assalto do Falcão. No +5: ASPD +5%. No +7: dano à distância +7%. No +9: +5% contra todos os tamanhos</td><td>Rekenber · 1.000 Vontades + 5 Frios</td></tr>
@@ -1003,7 +1266,7 @@ tr.keep td{opacity:.55}
   </article>
 
   <!-- VARIAÇÕES -->
-  <div class="sub" data-group="equip" id="e-var">
+  <div class="sub" data-group="equip" data-class="sniper" id="e-var">
     <div class="grid">
       <div class="card searchable" data-search="build critica orelhas felinas rabo de gato preto dimensional dano critico flecha afiada">
         <h4>Build crítica</h4>
@@ -1044,7 +1307,7 @@ tr.keep td{opacity:.55}
     </div>
   </div>
 
-  <div class="sub" data-group="equip" id="e-build">
+  <div class="sub" data-group="equip" data-class="sniper" id="e-build">
   <h3 id="build">Build: Ataque da Fera → Tiro Preciso</h3>
   <div class="grid three">
     <div class="card searchable" data-search="ataque da fera espirito do cacador rajada de flechas">
@@ -1074,7 +1337,7 @@ tr.keep td{opacity:.55}
   </div>
 
   <h3>Flechas por elemento</h3>
-  <div class="tw searchable wrap1" data-search="flechas elemento fogo cristal agua vento pedra terra sombria imaterial prata afiada"><table><thead><tr><th>Flecha</th><th>Use contra</th><th>Exemplos</th></tr></thead><tbody>
+  <div class="tw searchable wrap1" data-search="flechas elemento fogo cristal agua vento pedra terra sombria imaterial prata afiada"><table><thead><tr><th data-mtk="Brisa Leve">Flecha</th><th>Use contra</th><th>Exemplos</th></tr></thead><tbody>
     <tr><td><span class="tag fire">Fogo</span></td><td>Terra</td><td>Plantas do início, Pessegueira, Tengu, Orcs, Armeyer</td></tr>
     <tr><td><span class="tag water">Cristal</span></td><td>Fogo</td><td>Egnigem Cenia, Seyren Windsor</td></tr>
     <tr><td><span class="tag wind">Vento</span></td><td>Água</td><td>Harword Alteisen</td></tr>
@@ -1087,7 +1350,7 @@ tr.keep td{opacity:.55}
 
   <h3 id="fabricar">Fabricar flechas</h3>
   <p class="small">Use a habilidade <b>Fabricar Flechas</b> (habilidade de quest do Arqueiro): escolha um material do inventário e ele vira o número de flechas da tabela. O número entre parênteses é o ID: use <code>@whodrops ID</code> para achar quem dropa. Flecha vende por 0z no NPC, então fabrique só o que vai usar.</p>
-  <div class="tw searchable wrap1" data-search="fabricar flechas arrow crafting material sangue escarlate coracao flamejante cristal azul gelo mistico guelra frescor do vento vento bruto olho de gato vida verdejante natureza grandiosa runa da escuridao dullahan armadura de osso escudo quebrado flor de valhalla zargonio canino afiado emveretarcon folha afiada antena afiada"><table><thead><tr><th>Flecha</th><th>Material (ID) → quantidade</th></tr></thead><tbody>
+  <div class="tw searchable wrap1" data-search="fabricar flechas arrow crafting material sangue escarlate coracao flamejante cristal azul gelo mistico guelra frescor do vento vento bruto olho de gato vida verdejante natureza grandiosa runa da escuridao dullahan armadura de osso escudo quebrado flor de valhalla zargonio canino afiado emveretarcon folha afiada antena afiada"><table><thead><tr><th data-mtk="Brisa Leve">Flecha</th><th>Material (ID) → quantidade</th></tr></thead><tbody>
     <tr><td><span class="tag fire">Fogo</span></td><td>Coração Flamejante (994) → <b>1800</b> · Sangue Escarlate (990) → 600 · Coração Incandescente (7097) → 150 · Lenha em Brasa (7098) → 100</td></tr>
     <tr><td><span class="tag water">Cristal</span></td><td>Gelo Místico (995) → <b>450</b> · Dente de Peixe Ancestral (1053) → 300 · Cristal Azul (991) → 150 · Guelra (956) → 150</td></tr>
     <tr><td><span class="tag wind">Vento</span></td><td>Vento Bruto (996) → <b>450</b> · Olho de Gato (7263) → 200 · Frescor do Vento (992) → 150</td></tr>
@@ -1106,31 +1369,304 @@ tr.keep td{opacity:.55}
     <li>ASPD máxima 193. Atributo máximo 99.</li>
   </ul></div></details>
   </div>
+
+  <!-- MTK · RESUMO -->
+  <div class="sub" data-group="equip" data-class="mtk" id="me-resumo">
+    <div class="tw searchable eqt" data-search="resumo conjuntos slots fases equipamento mestre taekwon atadura"><table><thead><tr><th>Slot</th><th><a href="#me-f1">Fase 1</a> · base 10–69</th><th><a href="#me-f2">Fase 2</a> · base 70–89</th><th><a href="#me-f3">Fase 3</a> · base 90+</th><th><a href="#me-f4">Fase 4</a> · endgame</th></tr></thead><tbody>
+      <tr><td><b>Topo</b></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5208.png" alt="" onerror="this.style.visibility='hidden'"><span>Chapéu de Rideword [1] <button class="idc copy" data-copy="5208" title="Copiar o ID 5208">#5208</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400241.png" alt="" onerror="this.style.visibility='hidden'"><span>Espólio Rekenber (MooHyun) [1] <button class="idc copy" data-copy="400241" title="Copiar o ID 400241">#400241</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400241.png" alt="" onerror="this.style.visibility='hidden'"><span>Espólio Rekenber (MooHyun) [1] <button class="idc copy" data-copy="400241" title="Copiar o ID 400241">#400241</button></span></span> <span class="muted">ou Rideword Dimensional</span></td></tr>
+      <tr><td><b>Meio</b></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos Dimensionais <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td></tr>
+      <tr><td><b>Baixo</b></td><td><span class="muted">visual</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5403.png" alt="" onerror="this.style.visibility='hidden'"><span>Peixe Fresco <button class="idc copy" data-copy="5403" title="Copiar o ID 5403">#5403</button></span></span> <span class="chk" title="A wiki não traz os bônus desse item no Edda. Confira com @ii antes de comprar">⚠</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5403.png" alt="" onerror="this.style.visibility='hidden'"><span>Peixe Fresco <button class="idc copy" data-copy="5403" title="Copiar o ID 5403">#5403</button></span></span> <span class="chk" title="A wiki não traz os bônus desse item no Edda. Confira com @ii antes de comprar">⚠</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420031.png" alt="" onerror="this.style.visibility='hidden'"><span>Máscara Azulada Dimensional <button class="idc copy" data-copy="420031" title="Copiar o ID 420031">#420031</button></span></span> <span class="muted">ou Peixe Fresco Dimensional</span></td></tr>
+      <tr><td><b>Arma</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28543.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Aprimorada [1] <button class="idc copy" data-copy="28543" title="Copiar o ID 28543">#28543</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Rubi</span></span> <span class="chk" title="A wiki não traz o ID da Atadura Rubi. Procure com @ws Atadura">⚠</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Rubi</span></span> <span class="chk" title="A wiki não traz o ID da Atadura Rubi. Procure com @ws Atadura">⚠</span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Safira</span></span> <span class="chk" title="A wiki não traz o ID da Atadura Safira. Procure com @ws Atadura">⚠</span> → <span class="it"><img src="https://static.divine-pride.net/images/items/item/560060.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Celeste Esmeralda <button class="idc copy" data-copy="560060" title="Copiar o ID 560060">#560060</button></span></span></td></tr>
+      <tr><td><b>Escudo</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span></td></tr>
+      <tr><td><b>Armadura</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15016.png" alt="" onerror="this.style.visibility='hidden'"><span>Casaco Aprimorável [1] <button class="idc copy" data-copy="15016" title="Copiar o ID 15016">#15016</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15016.png" alt="" onerror="this.style.visibility='hidden'"><span>Casaco Aprimorável [1] <button class="idc copy" data-copy="15016" title="Copiar o ID 15016">#15016</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span>Uniforme do Ferlock [1] <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span>Uniforme do Ferlock [1] <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span></td></tr>
+      <tr><td><b>Capa</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2563.png" alt="" onerror="this.style.visibility='hidden'"><span>Manteau Aprimorável [1] <button class="idc copy" data-copy="2563" title="Copiar o ID 2563">#2563</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2563.png" alt="" onerror="this.style.visibility='hidden'"><span>Manteau Aprimorável [1] <button class="idc copy" data-copy="2563" title="Copiar o ID 2563">#2563</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobretudo do Ferlock [1] <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobretudo do Ferlock [1] <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span></td></tr>
+      <tr><td><b>Calçado</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span>Botas do Ferlock <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span>Botas do Ferlock <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td></tr>
+      <tr><td><b>Acessório 1</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi [1] <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi [1] <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490063.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Safira [1] <button class="idc copy" data-copy="490063" title="Copiar o ID 490063">#490063</button></span></span> → Artefato na Coleção</td></tr>
+      <tr><td><b>Acessório 2</b></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/7314.png" alt="" onerror="this.style.visibility='hidden'"><span>O Sinal Dimensional <button class="idc copy" data-copy="7314" title="Copiar o ID 7314">#7314</button></span></span></td></tr>
+      <tr><td><b>Pet</b></td><td><span class="it"><span>Súcubo</span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td><td><span class="it"><span>Loli Ruri</span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td><td><span class="it"><span>Loli Ruri</span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td><td><span class="it"><span>Loli Ruri</span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td></tr>
+    </tbody></table></div>
+    <div class="note">A Atadura usa <b>uma mão</b>: o MTK tem escudo, ao contrário do Atirador. A Vembrassa Aprimorável com a Carta Sapo Thara corta 30% do dano dos Humanoides, que são 4 dos 6 guardiões do Bio3.</div>
+    <p class="small searchable">Clique no <b>#ID</b> para copiar o número. Use com <code>@ii</code>, <code>@ws</code> ou <code>@whodrops</code> para conferir o item no jogo. Os IDs e as imagens são os que a wiki do Edda usa. Nos itens Dimensionais, a wiki mostra a imagem do item base, então o ID no jogo pode ser outro. A wiki não traz o ID da Atadura Rubi e da Safira.</p>
+  </div>
+
+  <!-- MTK · FASE 1 -->
+  <article class="sub searchable" data-group="equip" data-class="mtk" id="me-f1" data-search="pet sucubo succubus mosca cacadora fase 1 kit aprimoravel atadura aprimorada casaco vembrassa manteau bota presilha armeiro ulf refino encantamento">
+    <div class="s-head"><div class="s-num">F1</div><div><div class="s-lv">Base 10–69 · etapas <a href="#m02">02</a> a <a href="#m04">04</a></div><h3>Kit Aprimorável</h3></div></div>
+    <div class="card"><dl class="kv">
+      <div><dt>Onde</dt><dd>Armeiro Ulf <span class="loc">moc_para01 21,35</span></dd></div>
+      <div><dt>Custo</dt><dd>5 MoEdda por peça · refino e encantamento 1 MoEdda</dd></div>
+      <div><dt>Vantagem</dt><dd>Sobe sozinho com o nível de base</dd></div>
+    </dl></div>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="muted">Visual</span></td><td>O Rideword entra na F2</td><td>—</td></tr>
+      <tr><td>Meio</td><td><span class="muted">Visual</span></td><td>Os Olhos Biônicos entram na F2</td><td>—</td></tr>
+      <tr><td>Baixo</td><td><span class="muted">Visual</span></td><td>O Peixe Fresco entra na F2</td><td>—</td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28543.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Atadura Aprimorada [1]</b> <button class="idc copy" data-copy="28543" title="Copiar o ID 28543">#28543</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4115.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Mosca Caçadora <button class="idc copy" data-copy="4115" title="Copiar o ID 4115">#4115</button></span></span> <span class="chk" title="Confira com @ii 4115 o nome e o efeito no Edda">⚠</span></td><td>210 de ATQ, mais 5 a cada 10 níveis (+45 no 99). No +10: dano físico +5%. <b>Encante:</b> Linha 1 contra Humanoide, Linha 2 com tamanho Médio. A carta dá <b>3% de chance de recuperar 15% do dano em HP</b> a cada acerto. Com o Calor batendo no bando todo, ela rola várias vezes por segundo e economiza poção</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Escudo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Vembrassa Aprimorável [1]</b> <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span></td><td>DEF 3, HP máx. +3%. <b>Encante:</b> resistência a Humanoide +1 a 5%</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15016.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Casaco Aprimorável [1]</b> <button class="idc copy" data-copy="15016" title="Copiar o ID 15016">#15016</button></span></span></td><td>DEF 5, HP máx. +3%. <b>Encante:</b> FOR +1 a 3</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2563.png" alt="" onerror="this.style.visibility='hidden'"><span>Manteau Aprimorável [1] <button class="idc copy" data-copy="2563" title="Copiar o ID 2563">#2563</button></span></span></td><td>DEF 4, HP máx. +3%. <b>Encante:</b> resistência a Neutro</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td>DEF 4, HP máx. +3%. <b>Encante:</b> HP máx. +100 a 500</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td>SP máx. +50, HP máx. +3%. Não refina nem encanta</td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2828.png" alt="" onerror="this.style.visibility='hidden'"><span>Presilha Aprimorável [1] <button class="idc copy" data-copy="2828" title="Copiar o ID 2828">#2828</button></span></span></td><td>Uma segunda Presilha, para o outro lado <span class="chk" title="A wiki não traz os bônus desse item. Confira com @ii antes de comprar">⚠</span></td><td>Armeiro Ulf · 5 MoEdda</td></tr>
+      <tr><td>Pet</td><td><span class="it"><span><b>Súcubo</b></span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td><td>Leal: chance de recuperar em HP uma parte do dano causado. Soma com a Mosca Caçadora: no Calor, as duas rolam a cada acerto</td><td>Ovo no mercado ou domado. <code>@mi Súcubo</code></td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Ordem de refino</h4><ol>
+        <li><b>Atadura até +10.</b> 95% até +5, depois 60%, 50%, 20%, 20% e 19%.</li>
+        <li>Casaco e Vembrassa. Nelas a chance cai antes: 60% no +5 e 9% no +10.</li>
+        <li>Bota e Manteau por último.</li>
+      </ol><p class="small">A falha não quebra nem volta o refino. Só custa outro MoEdda.</p></div>
+      <div class="card"><h4>Por que esse kit</h4><ul>
+        <li>Cada peça que não é arma dá HP máx. +3%. Com o escudo, são 6 peças: +18%.</li>
+        <li>O encantamento acerta 80% das vezes e a falha não destrói o item.</li>
+        <li>As peças ficam presas à conta e passam entre seus personagens pelo armazém.</li>
+      </ul></div>
+    </div>
+    <div class="note gold"><b>Mosca Caçadora só no começo.</b> Na <a href="#me-f2">fase 2</a> a Atadura Rubi pede a Carta Hydra (+20% contra Humanoide no Bio). A carta da Aprimorada se perde na troca: tire antes. Se ainda faltar HP no Bio2, fique com a Mosca na Rubi e deixe a Hydra para depois.</div>
+  </article>
+
+  <!-- MTK · FASE 2 -->
+  <article class="sub searchable" data-group="equip" data-class="mtk" id="me-f2" data-search="pet loli ruri lora fase 2 atadura rubi colar rubi anel dos orcs olhos bionicos chapeu de rideword peixe fresco carta exterminador terrestre sapo thara raydric hydra madame carmine">
+    <div class="s-head"><div class="s-num">F2</div><div><div class="s-lv">Base 70–89 · etapas <a href="#m05">05</a> a <a href="#m07">07</a></div><h3>Rubi + Anel dos Orcs</h3></div></div>
+    <p class="small">As linhas em cinza vêm da fase anterior. Entram a arma, os acessórios, os chapéus e as cartas de farm.</p>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5208.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Chapéu de Rideword [1]</b> <button class="idc copy" data-copy="5208" title="Copiar o ID 5208">#5208</button></span></span> <span class="chk" title="A wiki só traz os bônus da versão Dimensional. Confira a normal com @ii 5208">⚠</span></td><td>Converte parte do dano em HP e SP. O dreno vale em <b>cada acerto do Calor</b>, então rende muito no meio do bando</td><td><code>@ws</code></td></tr>
+      <tr><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Olhos Biônicos</b> <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td>DES +1, dano físico +3%. É a base dos Olhos Biônicos Dimensionais</td><td><code>@ws</code></td></tr>
+      <tr><td>Baixo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5403.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Peixe Fresco</b> <button class="idc copy" data-copy="5403" title="Copiar o ID 5403">#5403</button></span></span> <span class="chk" title="A wiki não traz os bônus desse item no Edda. Confira com @ii antes de comprar">⚠</span></td><td>Ao matar, chance de derrubar Peixe Fresco, que cura. Poção de graça no farm em área</td><td><code>@ws</code></td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Atadura Rubi</b></span></span> <span class="chk" title="A wiki não traz o ID da Atadura Rubi. Procure com @ws Atadura">⚠</span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4035.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Hydra <button class="idc copy" data-copy="4035" title="Copiar o ID 4035">#4035</button></span></span> <span class="chk" title="Confira com @ii se a sua Atadura Rubi tem slot">⚠</span></td><td>ATQ 140, nível 45. Com o Colar: <b>+20%</b> no Chute Aéreo, nos 3 Calores e nos chutes, ou <b>+40% com a Atadura +7</b>. A Carta Hydra dá +20% contra Humanoide (Bio)</td><td>Madame Carmine · 1.000 Escarlates</td></tr>
+      <tr><td>Escudo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4058.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Sapo Thara <button class="idc copy" data-copy="4058" title="Copiar o ID 4058">#4058</button></span></span></td><td>A <b>Carta Sapo Thara</b> tira 30% do dano de Humanoide</td><td>F1. Carta: <code>@whodrops 4058</code></td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15016.png" alt="" onerror="this.style.visibility='hidden'"><span>Casaco Aprimorável [1] <button class="idc copy" data-copy="15016" title="Copiar o ID 15016">#15016</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4279.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Exterminador Terrestre <button class="idc copy" data-copy="4279" title="Copiar o ID 4279">#4279</button></span></span></td><td><b>+10 de SP por abate</b>, mas zera a regeneração natural de SP (a da INT). Combina com a versão de atributos com INT 22</td><td>F1. Carta: Exterminador Terrestre <span class="loc">mag_dun02</span></td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2563.png" alt="" onerror="this.style.visibility='hidden'"><span>Manteau Aprimorável [1] <button class="idc copy" data-copy="2563" title="Copiar o ID 2563">#2563</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4133.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Raydric <button class="idc copy" data-copy="4133" title="Copiar o ID 4133">#4133</button></span></span></td><td>A Carta Raydric tira 20% do dano Neutro: quase todo ataque físico de monstro é Neutro</td><td>F1. Carta: <code>@whodrops 4133</code></td></tr>
+      <tr class="keep"><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2460.png" alt="" onerror="this.style.visibility='hidden'"><span>Bota Aprimorável [1] <button class="idc copy" data-copy="2460" title="Copiar o ID 2460">#2460</button></span></span></td><td>Mantenha</td><td>F1</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Colar Rubi [1]</b> <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td>Nível 70. Ativa o conjunto com a Atadura Rubi</td><td>Madame Carmine · 3.000 Escarlates</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Anel dos Orcs</b> <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td>Nível 60. DES +1, HP +200 e 2 selos. <b>Grupo de encantamento: Físico</b>. 1º selo FOR (+3 ou mais), 2º selo ATQ +1%. Cada tentativa tem <b>30% de chance de destruir o anel</b>. <a href="#m06-encanto">Como encantar →</a></td><td>Loja Orc · 150 Insígnias</td></tr>
+      <tr><td>Pet</td><td><span class="it"><span><b>Loli Ruri</b></span></span> <span class="chk" title="Confira o bônus do pet no Edda: segure o mouse sobre o ovo ou use @ii no ovo">⚠</span></td><td>Leal: HP máx. +3% e chance de lançar Curar quando você apanha. Entra quando o HP já vem do kit e dos acessórios e o que falta é aguentar o dano do Bio</td><td>Ovo no mercado ou domado. <code>@mi Loli Ruri</code></td></tr>
+    </tbody></table></div>
+    <div class="note">Enquanto o Colar Rubi não chega, use o Anel dos Orcs e uma Presilha nos dois acessórios.</div>
+    <div class="note gold"><b>Sem a Carta Exterminador?</b> Use a versão de atributos com INT 40 (<a href="#me-build">Build</a>): aí o SP vem da regeneração e do Rideword.</div>
+  </article>
+
+  <!-- MTK · FASE 3 -->
+  <article class="sub searchable" data-group="equip" data-class="mtk" id="me-f3" data-search="fase 3 set ferlock uniforme sobretudo botas espolio moohyun rideword eqsetup carta raydric neutro exterminador">
+    <div class="s-head"><div class="s-num">F3</div><div><div class="s-lv">Base 90+ · etapa <a href="#m08">08</a></div><h3>Set Ferlock e Espólio</h3></div></div>
+    <p class="small">O set Ferlock troca a armadura, a capa e o calçado do kit. Passe as cartas para as peças novas.</p>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400241.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Espólio Rekenber (MooHyun) [1]</b> <button class="idc copy" data-copy="400241" title="Copiar o ID 400241">#400241</button></span></span></td><td>Todos os atributos +3, ATQ +5 a cada 2 refinos. No +7: corpo a corpo +7%. Com a Atadura: Chute Aéreo +5%. Guarde o Rideword para quando faltar SP</td><td>Rekenber · 1.000 Vontades + 5 Frios</td></tr>
+      <tr class="keep"><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span>Olhos Biônicos <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span></td><td>Mantenha</td><td>F2</td></tr>
+      <tr class="keep"><td>Baixo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5403.png" alt="" onerror="this.style.visibility='hidden'"><span>Peixe Fresco <button class="idc copy" data-copy="5403" title="Copiar o ID 5403">#5403</button></span></span> <span class="chk" title="A wiki não traz os bônus desse item no Edda. Confira com @ii antes de comprar">⚠</span></td><td>Mantenha</td><td>F2</td></tr>
+      <tr class="keep"><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span>Atadura Rubi</span></span> <span class="chk" title="A wiki não traz o ID da Atadura Rubi. Procure com @ws Atadura">⚠</span></td><td>Leve a <b>+7</b> antes de trocar pela Safira</td><td>F2</td></tr>
+      <tr class="keep"><td>Escudo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span> + Sapo Thara</td><td>Mantenha</td><td>F2</td></tr>
+      <tr><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Uniforme do Ferlock [1]</b> <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4279.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Exterminador Terrestre <button class="idc copy" data-copy="4279" title="Copiar o ID 4279">#4279</button></span></span></td><td>HP +500, SP +50, DEFM +10, todos os atributos +1. Mais HP e SP no +7, +9 e +12</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Sobretudo do Ferlock [1]</b> <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span><br>+ <span class="it"><img src="https://static.divine-pride.net/images/items/item/4133.png" alt="" onerror="this.style.visibility='hidden'"><span>Carta Raydric <button class="idc copy" data-copy="4133" title="Copiar o ID 4133">#4133</button></span></span></td><td>Resistência a Neutro +5%, Esquiva +10. Com a Raydric, 25% contra Neutro</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Botas do Ferlock</b> <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td><td>AGI +1 e velocidade de ataque +5%. Fecha o bônus de 3 peças</td><td>Comissário Ferlock · 250 Bilhetes</td></tr>
+      <tr class="keep"><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490057.png" alt="" onerror="this.style.visibility='hidden'"><span>Colar Rubi [1] <button class="idc copy" data-copy="490057" title="Copiar o ID 490057">#490057</button></span></span></td><td>Mantenha</td><td>F2</td></tr>
+      <tr class="keep"><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/28522.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel dos Orcs <button class="idc copy" data-copy="500232" title="Copiar o ID 500232">#500232</button></span></span></td><td>Mantenha. Se ainda não encantou, use o grupo <b>Físico</b> (<a href="#m06-encanto">etapa 06</a>)</td><td>F2</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Bônus do set</h4><ul>
+        <li><b>3 peças:</b> HP e SP máx. +15%, velocidade de movimento +20%.</li>
+        <li>Refino somado de 30 ou mais nas 3 peças: mais 5% de HP e SP.</li>
+        <li>O Chapéu de Ferlock (4ª peça) ocupa o topo: o Espólio e o Rideword valem mais.</li>
+      </ul></div>
+      <div class="card"><h4>Salve dois conjuntos com <code>@eqsetup</code></h4><ul>
+        <li><b>Farm</b>: a tabela acima, com Rideword no topo se o SP estiver acabando.</li>
+        <li><b>Chefe</b>: Espólio no topo e Máscara de Fugitivo (ATQ +30) no baixo. O Calor rende pouco em chefe: use Chute Aéreo e ataque normal.</li>
+        <li>Morrendo para magia ou elemento? Troque o Sobretudo pelo Pedaço de Pele do Guardião (resistência a todas as propriedades +7%, <a href="#i-nidhogg">Nidhogg</a>).</li>
+      </ul></div>
+    </div>
+    <div class="card"><h4>Prepare a Fase 4 em paralelo</h4><ul>
+      <li>Faça as Ordens Lendárias para juntar Moedas Lendárias: 3 compram um Mapa Lendário, que pode dar uma receita.</li>
+      <li>Receitas que interessam ao MTK: <b>Máscara Azulada</b> (Niflheim), <b>Rideword</b> (Vanaheim), <b>Peixe Fresco</b> e <b>Olhos Biônicos</b> (Niflheim), <b>O Sinal</b> (Jotunheim).</li>
+      <li>Refine a Atadura Rubi a +7 e junte Fragmentos Cerúleos.</li>
+    </ul></div>
+  </article>
+
+  <!-- MTK · FASE 4 -->
+  <article class="sub searchable" data-group="equip" data-class="mtk" id="me-f4" data-search="fase 4 endgame atadura safira atadura celeste esmeralda colar safira artefato espolio moohyun mascara azulada rideword dimensional peixe fresco dimensional olhos bionicos dimensionais espirito olimpico o sinal anel do senhor das chamas sibylla receita">
+    <div class="s-head"><div class="s-num">F4</div><div><div class="s-lv">Endgame · etapa <a href="#m09">09</a> · <a href="#i-fenda">Fenda</a></div><h3>Safira, Celeste e Dimensionais</h3></div></div>
+    <div class="tw wrap1 eqt"><table><thead><tr><th>Slot</th><th>Item</th><th>Bônus e motivo</th><th>Onde · custo</th></tr></thead><tbody>
+      <tr><td>Topo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/400241.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Espólio Rekenber (MooHyun) [1]</b> <button class="idc copy" data-copy="400241" title="Copiar o ID 400241">#400241</button></span></span><br>ou <span class="it"><img src="https://static.divine-pride.net/images/items/item/5208.png" alt="" onerror="this.style.visibility='hidden'"><span>Chapéu de Rideword Dimensional [1] <button class="idc copy" data-copy="5208" title="Copiar o ID 5208">#5208</button></span></span></td><td><b>Espólio +7</b> para dano. O <b>Rideword Dimensional</b> tem 10% de chance de converter 16% do dano em HP e 2% de converter 8% em SP, e perde 20 de HP a cada 10 s: use se o SP for o problema</td><td>Espólio: Rekenber. Rideword: receita de Vanaheim + 10.000.000 z</td></tr>
+      <tr><td>Meio</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/5325.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Olhos Biônicos Dimensionais</b> <button class="idc copy" data-copy="5325" title="Copiar o ID 5325">#5325</button></span></span><br>ou <span class="it"><img src="https://static.divine-pride.net/images/items/item/5389.png" alt="" onerror="this.style.visibility='hidden'"><span>Espírito Olímpico Dimensional <button class="idc copy" data-copy="5389" title="Copiar o ID 5389">#5389</button></span></span></td><td>Olhos: DES +2, dano físico +6%. Espírito Olímpico: FOR +4 e Precisão +30, se você estiver errando nos guardiões</td><td>Receita de Niflheim · de Vanaheim</td></tr>
+      <tr><td>Baixo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/420031.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Máscara Azulada Dimensional</b> <button class="idc copy" data-copy="420031" title="Copiar o ID 420031">#420031</button></span></span><br>ou <span class="it"><img src="https://static.divine-pride.net/images/items/item/5403.png" alt="" onerror="this.style.visibility='hidden'"><span>Peixe Fresco Dimensional <button class="idc copy" data-copy="5403" title="Copiar o ID 5403">#5403</button></span></span></td><td>Máscara: <b>corpo a corpo +10%</b>. Peixe Fresco: 10% de chance de derrubar um Peixe por abate e cura dele +50%, para farm longo</td><td>Receita de Niflheim</td></tr>
+      <tr><td>Arma</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/1839.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Atadura Safira</b></span></span> <span class="chk" title="A wiki não traz o ID da Atadura Safira. Procure com @ws Atadura">⚠</span><br>→ <span class="it"><img src="https://static.divine-pride.net/images/items/item/560060.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Atadura Celeste Esmeralda</b> <button class="idc copy" data-copy="560060" title="Copiar o ID 560060">#560060</button></span></span></td><td>Safira: ATQ 175, conjunto <b>+33%</b> ou <b>+65% no +7</b>. Celeste: +30% com o Artefato, mais +10% no +7, +9 e +12, só no Chute Aéreo e nos Calores</td><td>Lady Safron · Rubi +7 + 1.000 Cerúleos. Olivia · Safira +9 + 5.000 Oliva</td></tr>
+      <tr class="keep"><td>Escudo</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/2149.png" alt="" onerror="this.style.visibility='hidden'"><span>Vembrassa Aprimorável [1] <button class="idc copy" data-copy="2149" title="Copiar o ID 2149">#2149</button></span></span> + Sapo Thara</td><td>Mantenha</td><td>F2</td></tr>
+      <tr class="keep"><td>Armadura</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/15117.png" alt="" onerror="this.style.visibility='hidden'"><span>Uniforme do Ferlock [1] <button class="idc copy" data-copy="15117" title="Copiar o ID 15117">#15117</button></span></span> + Exterminador</td><td>Mantenha o set: HP e SP +15% valem mais que qualquer armadura sozinha</td><td>F3</td></tr>
+      <tr class="keep"><td>Capa</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/20744.png" alt="" onerror="this.style.visibility='hidden'"><span>Sobretudo do Ferlock [1] <button class="idc copy" data-copy="20744" title="Copiar o ID 20744">#20744</button></span></span> + Raydric</td><td>Mantenha</td><td>F3</td></tr>
+      <tr class="keep"><td>Calçado</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/22047.png" alt="" onerror="this.style.visibility='hidden'"><span>Botas do Ferlock <button class="idc copy" data-copy="22047" title="Copiar o ID 22047">#22047</button></span></span></td><td>Mantenha</td><td>F3</td></tr>
+      <tr><td>Acessório 1</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/490063.png" alt="" onerror="this.style.visibility='hidden'"><span><b>Colar Safira [1]</b> <button class="idc copy" data-copy="490063" title="Copiar o ID 490063">#490063</button></span></span> → Artefato</td><td>Nível 90. Ativa o conjunto com a Safira. Vira o Artefato Esmeralda, que vai para a Coleção e libera este slot para o <span class="it"><img src="https://static.divine-pride.net/images/items/item/2678.png" alt="" onerror="this.style.visibility='hidden'"><span>Anel do Senhor das Chamas Dimensional <button class="idc copy" data-copy="2678" title="Copiar o ID 2678">#2678</button></span></span></td><td>Lady Safron · Colar Rubi + 3.000 Cerúleos</td></tr>
+      <tr><td>Acessório 2</td><td><span class="it"><img src="https://static.divine-pride.net/images/items/item/7314.png" alt="" onerror="this.style.visibility='hidden'"><span><b>O Sinal Dimensional</b> <button class="idc copy" data-copy="7314" title="Copiar o ID 7314">#7314</button></span></span></td><td>Dano físico +10%. Até lá, mantenha o Anel dos Orcs</td><td>O Sinal + receita de Jotunheim + 10.000.000 z</td></tr>
+    </tbody></table></div>
+    <div class="grid">
+      <div class="card"><h4>Em que ordem</h4><ol>
+        <li><b>Atadura Safira</b> e <b>Colar Safira</b>, depois a Atadura até +7 e +9.</li>
+        <li><b>Espólio MooHyun</b> até +7.</li>
+        <li>Receitas: <b>Máscara Azulada</b>, depois O Sinal e Olhos Biônicos.</li>
+        <li><b>Atadura Celeste Esmeralda</b> e Artefato. No slot livre, o Anel do Senhor das Chamas Dimensional (FOR +4, VIT +2, ATQ +30).</li>
+      </ol></div>
+      <div class="card"><h4>Como funcionam os Dimensionais</h4><ul>
+        <li><b>Receita</b>: item base com qualquer refino + receita + <b>10.000.000 z</b> na Sibylla <span class="loc">prontera 189,212</span>. A receita sai dos Mapas Lendários.</li>
+        <li><b>Arsenal</b>: item base +7 + 1 Pena Dimensional. Sai +0 e sem cartas.</li>
+        <li>Pena: 25% no Devorador de Mundos ou 1.000 Joias da Fenda.</li>
+        <li>Encantador Dimensional <span class="loc">prontera 176,240</span>: a falha <b>destrói o item</b>. Use Lágrima da Deusa.</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <!-- MTK · BUILD -->
+  <div class="sub" data-group="equip" data-class="mtk" id="me-build">
+  <h3 id="mbuild">Build: Calor Solar + Chute Aéreo</h3>
+  <div class="grid three">
+    <div class="card searchable" data-search="calor solar aura area toggle">
+      <h4>1 · Calor Solar</h4>
+      <ul>
+        <li>Aura de 220% em área grande, sem empurrão. Liga e desliga, custa 150 de SP.</li>
+        <li>Acerta em intervalo fixo: <b>não depende de velocidade de ataque</b>.</li>
+        <li>É o dano principal no bando.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="chute aereo flying kick area 3x3">
+      <h4>2 · Chute Aéreo</h4>
+      <ul>
+        <li>180% em área 3×3 no pouso. Pode dar crítico.</li>
+        <li>Recarga de 1 s com o Calor ligado.</li>
+        <li>Use no centro do bando e no alvo que precisa morrer primeiro.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="milagre furia estelar kihop bencao estelar">
+      <h4>Multiplicadores</h4>
+      <ul>
+        <li><b>Milagre</b> (60 min): todo monstro vira alvo Estelar.</li>
+        <li><b>Fúria Estelar</b>: +3,5% de dano por nível de base (+346% no 99).</li>
+        <li><b>Kihop</b>: +55% de ATQ no Mestre Taekwon.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Atributos no 99</h3>
+  <div class="tw searchable wrap1" data-search="atributos status for agi vit int des sor distribuicao"><table><thead><tr><th>Versão</th><th>FOR</th><th>AGI</th><th>VIT</th><th>INT</th><th>DES</th><th>SOR</th><th>De onde vem o SP</th></tr></thead><tbody>
+    <tr><td><b>Com a Carta Exterminador</b> <span class="prio a">RECOMENDADA</span></td><td>95</td><td>1</td><td><b>66</b></td><td><b>22</b></td><td>68</td><td>1</td><td>+10 por abate e Rideword</td></tr>
+    <tr><td>Sem a Carta Exterminador</td><td>95</td><td>1</td><td>55</td><td>40</td><td>68</td><td>1</td><td>Regeneração e Rideword</td></tr>
+  </tbody></table></div>
+  <div class="grid">
+    <div class="card searchable" data-search="por que atributos for des vit int agi esquiva">
+      <h4>Por quê</h4>
+      <ul>
+        <li><b>FOR</b>: dano do Calor e do Chute.</li>
+        <li><b>DES</b>: acerto contra os guardiões e a fórmula da Proteção.</li>
+        <li><b>VIT</b>: você farma no meio do bando.</li>
+        <li><b>INT</b>: SP máximo. Na versão sem a carta, também a regeneração.</li>
+        <li><b>AGI 1</b>: o Calor não usa velocidade de ataque, e a esquiva some quando você está cercado (cada monstro além do 2º corta 10%).</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="ordem subir atributos">
+      <h4>Ordem para subir</h4>
+      <ol>
+        <li>FOR e DES até virar Mestre Taekwon.</li>
+        <li>VIT quando começar o Bio2.</li>
+        <li>INT junto com o Calor.</li>
+      </ol>
+      <p class="small">Sente falta de esquiva? A alternativa é AGI no lugar de parte da VIT. Ela só compensa contra poucos monstros por vez.</p>
+    </div>
+  </div>
+
+  <h3>Habilidades</h3>
+  <div>
+    <div class="tw searchable wrap1" data-search="habilidades taekwon kihop chute aereo brisa leve corrida salto regeneracao"><table><thead><tr><th>Taekwon · 49 pontos</th><th>Nv</th><th>Por quê</th></tr></thead><tbody>
+      <tr><td>Kihop</td><td>5</td><td>+100% de ATQ no Taekwon, +55% no MTK</td></tr>
+      <tr><td>Chute Aéreo</td><td>7</td><td>Área 3×3. Seu farm já no Taekwon</td></tr>
+      <tr><td>Regeneração de SP</td><td>10</td><td>Sustenta o Calor. No Edda regenera sem sentar</td></tr>
+      <tr><td>Regeneração de HP</td><td>5</td><td>Pré-requisito da Brisa Leve</td></tr>
+      <tr><td>Brisa Leve</td><td>7</td><td>Troca o elemento dos seus ataques</td></tr>
+      <tr><td>Corrida</td><td>10</td><td>ATQ nos chutes e mobilidade</td></tr>
+      <tr><td>Salto</td><td>5</td><td>Fuga e mobilidade</td></tr>
+    </tbody></table></div>
+    <div class="tw searchable wrap1" data-search="habilidades mestre taekwon percepcao calor oposicao furia bencao protecao conhecimento sombra milagre uniao"><table><thead><tr><th>Mestre Taekwon · 69 pontos</th><th>Nv</th><th>Por quê</th></tr></thead><tbody>
+      <tr><td>Percepção</td><td>3</td><td>Pré-requisito. Marca até 3 mapas</td></tr>
+      <tr><td><b>Calor Solar</b></td><td>3</td><td>O AoE principal</td></tr>
+      <tr><td>Oposição</td><td>3</td><td>Pré-requisito da Fúria Estelar</td></tr>
+      <tr><td><b>Fúria Estelar</b></td><td>1</td><td>No Edda o bônus é igual em qualquer nível</td></tr>
+      <tr><td>Proteção Solar</td><td>4</td><td>ATQ +8% no 99. O nível só muda a duração: 80 s por nível (5 min 20 s no 4)</td></tr>
+      <tr><td>Proteção Lunar</td><td>4</td><td>HP máx. +8% no 99. Mesma duração</td></tr>
+      <tr><td>Conhecimento</td><td>10</td><td>Peso +100% nos 3 mapas marcados. Acima de 50% de peso, a regeneração natural para e a das habilidades cai pela metade. Pré-requisito da União</td></tr>
+      <tr><td>Sombra</td><td>10</td><td>Intervalo entre ataques −30%, só no job 70. Pouco útil com o Calor; ajuda no ataque normal contra chefe e MVP. Pegue por último</td></tr>
+      <tr><td><b>Milagre</b> (Platina)</td><td>—</td><td>NPC da Sala VIP. Ligue a cada 60 min</td></tr>
+    </tbody></table></div>
+  </div>
+  <p class="small searchable">Sobram 31 pontos no MTK: União (pede Conhecimento 9; velocidade e 1% de HP por ataque), Proteção Estelar (só velocidade de ataque, que o Calor não usa), ou Auxílio e chutes, para uma build de chutes depois. Não pegue Calor Lunar ou Estelar: só um Calor fica ligado por vez. A Bênção Estelar (+100% de EXP com o Milagre) só vale se você for subir de novo depois de um Renascimento Dimensional.</p>
+
+  <h3>Brisa Leve: o elemento do Calor</h3>
+  <div class="tw searchable wrap1" data-search="brisa leve elemento nivel terra vento agua fogo fantasma sombrio sagrado"><table><thead><tr><th>Nível</th><th>Elemento</th><th>Use contra</th><th>Exemplos</th></tr></thead><tbody>
+    <tr><td><span class="tag">Sem Brisa</span></td><td>Neutro</td><td>Bando misto, Neutro, Veneno</td><td>Bio2 e Bio3 inteiros (menos Laurell e Kathryne)</td></tr>
+    <tr><td><span class="tag earth">Brisa 1</span></td><td>Terra</td><td>Vento</td><td>Kavach Icarus, Cecil Damon</td></tr>
+    <tr><td><span class="tag wind">Brisa 2</span></td><td>Vento</td><td>Água</td><td>Harword Alteisen</td></tr>
+    <tr><td><span class="tag water">Brisa 3</span></td><td>Água</td><td>Fogo</td><td>Egnigem Cenia, Seyren Windsor</td></tr>
+    <tr><td><span class="tag fire">Brisa 4</span></td><td>Fogo</td><td>Terra</td><td>Plantas do início, Tengu, Orcs, Scarabas</td></tr>
+    <tr><td><span class="tag ghost">Brisa 5</span></td><td>Fantasma</td><td>Fantasma</td><td>Laurell Weinder, Kathryne Keyron, guardiões de Thanatos</td></tr>
+    <tr><td><span class="tag shadow">Brisa 6</span></td><td>Sombrio</td><td>Sagrado</td><td>Errende Ebecee, Margaretha Sorin</td></tr>
+    <tr><td><span class="tag holy">Brisa 7</span></td><td>Sagrado</td><td>Sombrio e Morto-Vivo</td><td>Chefes do Aeroplano, Nidhogg</td></tr>
+  </tbody></table></div>
+  <p class="small searchable">O Calor usa o elemento da arma, então a Brisa muda o Calor inteiro. Num bando misto, um elemento ajuda uns e atrapalha outros: Fantasma, por exemplo, dá só 25% a 50% nos outros guardiões do Bio3. No Edda, usar a Brisa no mesmo nível desliga, e em outro nível troca o elemento. Dura 5 min.</p>
+
+  <div class="grid">
+    <div class="card searchable" data-search="regras calor um por vez chefes sp por acerto">
+      <h4>Regras do Calor</h4>
+      <ul>
+        <li><b>Só um Calor fica ligado por vez</b>: os três dividem o mesmo efeito.</li>
+        <li>Com o Calor ligado, os chutes de postura não armam.</li>
+        <li>Em chefe, o Calor acerta 1 vez a cada 5 no emulador base. Use Chute Aéreo e ataque normal.</li>
+        <li>No emulador base, cada acerto em monstro gasta 2 de SP <span class="chk" title="O Edda mudou o Calor para liga e desliga com 150 de SP. Confira no jogo quanto ele gasta">⚠</span>.</li>
+      </ul>
+    </div>
+    <div class="card searchable" data-search="sp sustento rideword exterminador suco de gato pocao de mana">
+      <h4>Manter o SP</h4>
+      <ul>
+        <li><b>Chapéu de Rideword</b>: o dreno vale em cada acerto do Calor.</li>
+        <li><b>Carta Exterminador Terrestre</b>: +10 de SP por abate.</li>
+        <li><b>Suco de Gato</b>: −15% de consumo de SP por 1 h (<a href="#c-alquimia">Alquimia</a>).</li>
+        <li><b>Poção Menor de Mana</b>: 5% do SP a cada 5 s (<a href="#c-presenca">Presença</a>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <details class="searchable" data-search="conferir no jogo testes calor sp bencao agi"><summary>Para conferir no jogo</summary><div class="in"><ul>
+    <li><b>SP do Calor:</b> ligue no meio do bando e veja quanto SP cai por segundo. Isso decide entre INT 22 e INT 40.</li>
+    <li><b>Velocidade de ataque:</b> conte os números do Calor por segundo, tome uma Poção de Ouro e conte de novo. Se não mudar, a AGI não ajuda (é o que o emulador indica).</li>
+    <li><b>Carta Exterminador:</b> confira se a regeneração da habilidade de SP do Taekwon continua com ela.</li>
+  </ul></div></details>
+
+  <details class="searchable" data-search="critico formula sor def soft cap 70 aspd"><summary>Regras de combate do servidor</summary><div class="in"><ul>
+    <li><b>Crítico:</b> +40% de dano. A SOR do alvo reduz a sua chance.</li>
+    <li><b>DEF:</b> conta inteira até 70. Acima disso, só 30% conta.</li>
+    <li>Redução por raça ou elemento: no máximo 80%.</li>
+    <li>ASPD máxima 193. Atributo máximo 99.</li>
+  </ul></div></details>
+  </div>
 </section>
 
 <!-- ============ CONSUMÍVEIS ============ -->
 <section class="panel" id="consumiveis">
   <h2>Consumíveis</h2>
   <p class="intro">O que vale levar e onde conseguir sem gastar Zeny à toa.</p>
-  <nav class="subnav" data-group="cons"><a href="#c-kit">Kit do Atirador</a><a href="#c-presenca">Pontos de Presença</a><a href="#c-moedda">Loja de MoEddas</a><a href="#c-alquimia">Alquimia</a><a href="#c-outras">Outras fontes</a></nav>
+  <nav class="subnav" data-group="cons"><a href="#c-kit"><span data-class="sniper">Kit do Atirador</span><span data-class="mtk">Kit do MTK</span></a><a href="#c-presenca">Pontos de Presença</a><a href="#c-moedda">Loja de MoEddas</a><a href="#c-alquimia">Alquimia</a><a href="#c-outras">Outras fontes</a></nav>
 
   <div class="sub" data-group="cons" id="c-kit">
     <div class="tw searchable wrap1" data-search="kit atirador melhores consumiveis"><table><thead><tr><th>Para quê</th><th>Item</th><th>Efeito</th><th>Onde</th></tr></thead><tbody>
       <tr><td><b>Dano</b></td><td>Acarajé</td><td>Velocidade de ataque +10% e Precisão +5 por 5 min</td><td>Loja de MoEddas · 10</td></tr>
       <tr><td><b>Dano</b></td><td>Ativador Vermelho Aprimorado</td><td>+10% de dano físico por 8 min</td><td>Alquimia (livro Avançado)</td></tr>
       <tr><td><b>Dano</b></td><td>Poção de Ouro</td><td>Velocidade de ataque por 15 min</td><td>Pontos de Presença · 20</td></tr>
-      <tr><td><b>Dano</b></td><td>Tônico de Hwergelmir</td><td>DES +10 por 10 min</td><td>Memórias de Sarah</td></tr>
+      <tr data-class="sniper"><td><b>Dano</b></td><td>Tônico de Hwergelmir</td><td>DES +10 por 10 min</td><td>Memórias de Sarah</td></tr>
+      <tr data-class="mtk"><td><b>Dano</b></td><td>Comida de FOR</td><td>FOR +8 a +10 por 10 min</td><td>Memórias de Sarah</td></tr>
       <tr><td><b>Dano</b></td><td>Rodízio Nível 5</td><td>Todos os atributos +5 por 5 min</td><td>Loja de MoEddas · 10</td></tr>
       <tr><td><b>Crítico</b></td><td>Abrasivo · Sanduíche do Deserto</td><td>CRIT +30 · CRIT +7, por 5 min</td><td>Loja de MoEddas · 10 · 5</td></tr>
-      <tr><td><b>Chefe</b></td><td>Caixa do Ressentimento</td><td>ATQ +20 por 60 s</td><td>Loja de MoEddas · 5</td></tr>
+      <tr><td><b>Chefe</b></td><td>Caixa do Respercepcao</td><td>ATQ +20 por 60 s</td><td>Loja de MoEddas · 5</td></tr>
       <tr><td><b>Fôlego</b></td><td>Poção Menor de Vida · de Mana</td><td>5% do HP ou SP a cada 5 s, por 10 min</td><td>Pontos de Presença · 20</td></tr>
       <tr><td><b>Fôlego</b></td><td>Infusão de Cogumelos</td><td>Cura 30% a 80% do HP, mais ASPD</td><td>Alquimia</td></tr>
-      <tr><td><b>Fôlego</b></td><td>Suco de Gato</td><td>−15% de consumo de SP por 1 h</td><td>Alquimia (livro Iniciante)</td></tr>
+      <tr><td><b>Fôlego</b></td><td>Suco de Gato</td><td>−15% de consumo de SP por 1 h<span data-class="mtk">. <b>Essencial para o Calor</b></span></td><td>Alquimia (livro Iniciante)</td></tr>
       <tr><td><b>Status</b></td><td>Poção de Recuperação</td><td>Remove veneno, silêncio, maldição e Morto-Vivo</td><td>Pontos de Presença · 20</td></tr>
       <tr><td><b>Status</b></td><td>Poção de Mega Resistência</td><td>+10 de resistência a status por 1 h</td><td>Logue e Ganhe · Alquimia</td></tr>
       <tr><td><b>Emergência</b></td><td>Folha de Yggdrasil</td><td>Ressuscita um aliado</td><td>Sala VIP · 4.000 z</td></tr>
     </tbody></table></div>
-    <p class="small">Os itens da Loja de MoEddas perdem o efeito quando você morre. Para Bio3 e chefes, junte Acarajé + Ativador Vermelho + comida de DES.</p>
+    <p class="small">Os itens da Loja de MoEddas perdem o efeito quando você morre. Para Bio3 e chefes, junte <span data-class="sniper">Acarajé + Ativador Vermelho + comida de DES.</span><span data-class="mtk">Ativador Vermelho + comida de FOR + Suco de Gato. O Acarajé dá velocidade de ataque, que o Calor não usa.</span></p>
   </div>
 
   <div class="sub" data-group="cons" id="c-presenca">
@@ -1160,7 +1696,7 @@ tr.keep td{opacity:.55}
       <tr><td>Sanduíche do Deserto de Arunafeltz</td><td>CRIT +7 por 5 min</td><td>5</td></tr>
       <tr><td>Jubileu de Abacaxi de Schwartzwald</td><td>Precisão +10 e Esquiva +20 por 5 min</td><td>5</td></tr>
       <tr><td>Bolo de Morango de Rune-Midgard</td><td>ATQ e ATQM +5 por 5 min</td><td>5</td></tr>
-      <tr><td>Caixa do Ressentimento</td><td>ATQ +20 por 60 s</td><td>5</td></tr>
+      <tr><td>Caixa do Respercepcao</td><td>ATQ +20 por 60 s</td><td>5</td></tr>
       <tr><td>Caixa da Escuridão</td><td>Concentração nível 1</td><td>5</td></tr>
       <tr><td>Caixa do Trovão</td><td>Velocidade de movimento maior por 20 s</td><td>5</td></tr>
       <tr><td>Fragmento Dimensional</td><td>Material da Linha 1 do Encantamento Dimensional</td><td>250</td></tr>
@@ -1192,11 +1728,60 @@ tr.keep td{opacity:.55}
       <tr><td><b>Loja de MVP</b> <span class="loc">prontera 125,174</span></td><td>Balão de MVP: +10% de EXP e drop por 15 dias (60 pontos). Cada ponto também vale 50 MoEdda.</td></tr>
       <tr><td><b>Loja Kachua</b></td><td>Curandeira de Bolso [7D] e Asa de Mosca Dourada [7D] por 1 Cupom K. Os cupons vêm do Passe e da Máquina de Prêmios.</td></tr>
       <tr><td><b>Sala VIP</b></td><td>Folha de Yggdrasil por 4.000 z. Encantador Elemental: arma com Fogo, Água, Terra ou Vento por 15 min.</td></tr>
-      <tr><td><b>Curandeira</b></td><td>Bênção e Agilidade nível 10 por 10 min (1.500 z). Com o Colar do Elo Espiritual, também o Espírito do Caçador.</td></tr>
+      <tr><td><b>Curandeira</b></td><td>Bênção e Agilidade nível 10 por 10 min (1.500 z).<span data-class="sniper"> Com o Colar do Elo Espiritual, também o Espírito do Caçador.</span></td></tr>
       <tr><td><b>Loja Cheffênia</b> <span class="loc">pvp_n_1-3 94,95</span></td><td>Mastela (4.250 z) e Fruto de Yggdrasil (50.000 z). Os itens marcados [Cheffenia] só funcionam lá dentro.</td></tr>
-      <tr><td><b>Memórias de Sarah</b></td><td>Comidas +8 a +10 de cada atributo. Para o Atirador, as de DES.</td></tr>
+      <tr><td><b>Memórias de Sarah</b></td><td>Comidas +8 a +10 de cada atributo. <span data-class="sniper">Para o Atirador, as de DES.</span><span data-class="mtk">Para o MTK, as de FOR.</span></td></tr>
     </tbody></table></div>
   </div>
+</section>
+
+<!-- ============ ELO DO ÉDEN ============ -->
+<section class="panel" id="elos">
+  <h2>Elo do Éden</h2>
+  <p class="intro">25 missões nas Placas 1 a 4 e 50 na Placa 5, sempre em lotes de 3 para usar o Éden de Bolso.</p>
+
+  <div class="card searchable" data-search="eden de bolso lote 3 missoes ciclo placa elo"><h4>O ciclo</h4><ol>
+    <li>Aceite as <b>3 missões do lote</b> no QG <span class="loc">moc_para01</span>. Com mais de 3, o Éden de Bolso não funciona.</li>
+    <li>Vá pelo Teleportador e mate os 3 alvos juntos. O abate conta em qualquer mapa.</li>
+    <li>Entregue pelo <b>Éden de Bolso</b> e pegue o mesmo lote de novo.</li>
+  </ol></div>
+
+  <div class="tw searchable" data-search="elo do eden placa missoes contratos lote rota byalan orcs amatsu tartarugas"><table><thead><tr><th>Placa</th><th>Mapa</th><th>Lote de 3</th><th>A pé</th><th data-mtk="Brisa">Flecha</th><th>Lotes</th></tr></thead><tbody>
+    <tr><td><b>Placa 1</b></td><td><b>Byalan 2</b> <span class="loc">iz_dun01</span></td><td>Vadon · Kukre · Hidra<br><span class="small">20 abates de cada</span></td><td>1 mapa</td><td><span class="tag wind">Vento</span></td><td>9</td></tr>
+    <tr><td><b>Placa 2</b></td><td><b>Orcs</b> <span class="loc">gef_fild10</span> → <span class="loc">orcsdun01</span> → <span class="loc">orcsdun02</span> <span class="chk" title="Confira se o Teleportador leva direto">⚠</span></td><td>Senhora Orc · Orc Zumbi · Orc Esqueleto<br><span class="small">40 abates de cada</span></td><td>1 a 2 mapas</td><td><span class="tag fire">Fogo</span></td><td>9</td></tr>
+    <tr><td><b>Placa 3</b></td><td><b>Amatsu</b> <span class="loc">ama_dun01</span> → <span class="loc">ama_dun02</span> <span class="chk" title="Confira se o Teleportador leva direto">⚠</span></td><td>Miyabi Ningyo · Soldado Atirador · Sapo Venenoso<br><span class="small">60 abates de cada</span></td><td>0 a 1 mapa</td><td><span class="tag holy">Prata</span></td><td>9</td></tr>
+    <tr><td><b>Placa 4</b></td><td><b>Tartarugas 1 e 2</b> <span class="loc">tur_dun01</span> → <span class="loc">tur_dun02</span></td><td>Coelho · Lavadeira · Batedor<br><span class="small">80 abates de cada</span></td><td>0 a 1 mapa</td><td><span class="tag">Neutra</span></td><td>9</td></tr>
+    <tr><td><b>Placa 5</b></td><td><b>Tartarugas 2 e 3</b> <span class="loc">tur_dun02</span> → <span class="loc">tur_dun03</span></td><td>Solidificador · Congelador · Agressor<br><span class="small">100 abates de cada</span></td><td>1 a 2 mapas</td><td><span class="tag">Neutra</span></td><td>17</td></tr>
+  </tbody></table></div>
+
+  <div class="card searchable"><h4>Progresso</h4><div class="checks">
+    <label class="check"><input type="checkbox" data-task="elo1"><span>Placa 1: 25 missões entregues.</span></label>
+    <label class="check"><input type="checkbox" data-task="elo2"><span>Placa 2: 25 missões entregues.</span></label>
+    <label class="check"><input type="checkbox" data-task="elo3"><span>Placa 3: 25 missões entregues.</span></label>
+    <label class="check"><input type="checkbox" data-task="elo4"><span>Placa 4: 25 missões entregues.</span></label>
+    <label class="check"><input type="checkbox" data-task="elo5"><span>Placa 5: 50 missões entregues.</span></label>
+  </div></div>
+
+  <h3>Alternativas</h3>
+  <div class="grid">
+    <div class="card searchable" data-search="magma mag_dun02 exterminador terrestre voador pesadelo sombrio placa 4 5"><h4>Magma 2 <span class="loc">mag_dun02</span></h4><ul>
+      <li>1 missão da Placa 4 (Exterminador Terrestre) e 2 da Placa 5 (Exterminador Voador e Pesadelo Sombrio).</li>
+      <li>É o mapa mais cheio da lista, mas os monstros levam cerca de 5 min para renascer.</li>
+      <li data-class="mtk">Também adianta a <b>carta Exterminador Terrestre</b> da build.</li>
+    </ul></div>
+    <div class="card searchable" data-search="byalan 4 iz_dun03 fen cavalo-marinho peixe-espada placa 2 3"><h4>Byalan 4 <span class="loc">iz_dun03</span></h4><ul>
+      <li>1 missão da Placa 2 (Fen) e 2 da Placa 3 (Cavalo-Marinho e Peixe-Espada), todas no mesmo mapa.</li>
+      <li>Use se Orcs ou Amatsu não tiverem teleporte direto. São 3 mapas a pé desde a entrada.</li>
+    </ul></div>
+    <div class="card searchable" data-search="prisao glast heim gl_prison gl_prison1 zumbi prisioneiro injusticado esqueleto prisioneiro placa 4"><h4>Prisão de Glast Heim <span class="loc">gl_prison</span></h4><ul>
+      <li>3 missões da Placa 4: Zumbi Prisioneiro, Injustiçado e Esqueleto Prisioneiro <span class="loc">gl_prison1</span>.</li>
+      <li>Não pegue Fendark nem Rybio: há poucos no mapa.</li>
+    </ul></div>
+    <div class="card searchable" data-search="niflheim nif_fild02 loli ruri serial killer"><h4>Evite: Niflheim</h4><ul>
+      <li>Loli Ruri e Serial Killer são raros demais para 100 abates de cada.</li>
+    </ul></div>
+  </div>
+  <p class="small">Densidade e tempo de renascimento vêm dos spawns padrão do rAthena pré-renovação; o Edda pode ter mudado algum mapa. A Wiki lista 50 missões na Placa 1 e 100 nas demais: se o Mural de Elos pedir mais, repita os mesmos lotes.</p>
 </section>
 
 <!-- ============ CONTA ============ -->
@@ -1212,6 +1797,7 @@ tr.keep td{opacity:.55}
         <li>Explorador, Desbravador e Expedicionário: 100 contratos das Placas 2, 3 e 4.</li>
         <li><b>Incursor:</b> 100 da Placa 5 (+100% e Ordens Diárias).</li>
         <li><b>Lendário:</b> 25 instâncias no mês (+150%).</li>
+        <li><a href="#elos">Rotas por placa</a></li>
       </ul>
     </div>
     <div class="card searchable" data-search="runas incursor pedra runica imperfeitas perfeitas">
@@ -1232,20 +1818,21 @@ tr.keep td{opacity:.55}
   </div>
 
   <h3>Progressão de conta</h3>
-  <p class="small searchable">Cada classe que você sobe a 50, 70, 80, 90 ou 99 dá um bônus permanente para a conta.</p>
-  <div class="tw searchable" data-search="progressao de conta arquimago menestrel criador ninja professor desordeiro mestre-ferreiro espiritualista"><table><thead><tr><th>Classe</th><th>Bônus no 99</th><th>Para o Atirador</th></tr></thead><tbody>
+  <p class="small searchable">Cada classe que você sobe a 50, 70, 80, 90 ou 99 dá um bônus permanente para a conta.<span data-class="mtk"> O próprio MTK no 99 dá +5% de cura recebida de itens.</span></p>
+  <div class="tw searchable" data-search="progressao de conta arquimago menestrel criador ninja professor desordeiro mestre-ferreiro espiritualista"><table><thead><tr><th>Classe</th><th>Bônus no 99</th><th data-mtk="Para o MTK">Para o Atirador</th></tr></thead><tbody>
     <tr><td>Arquimago</td><td>+5% de dano físico</td><td><span class="prio a">ALTA</span></td></tr>
-    <tr><td>Menestrel</td><td>+10% de ASPD</td><td><span class="prio a">ALTA</span></td></tr>
+    <tr><td>Menestrel</td><td>+10% de ASPD</td><td><span data-class="sniper"><span class="prio a">ALTA</span></span><span data-class="mtk"><span class="prio b">BAIXA</span> (o Calor não usa)</span></td></tr>
     <tr><td>Criador</td><td>Ignora 10% da DEF</td><td><span class="prio a">ALTA</span></td></tr>
-    <tr><td>Ninja</td><td>+5 de Crítico</td><td><span class="prio a">ALTA</span> na build crítica</td></tr>
-    <tr><td>Professor · Desordeiro · Mestre-Ferreiro</td><td>+5% contra Grande · Médio · Pequeno</td><td><span class="prio m">DEPENDE</span></td></tr>
+    <tr><td>Ninja</td><td>+5 de Crítico</td><td><span data-class="sniper"><span class="prio a">ALTA</span> na build crítica</span><span data-class="mtk"><span class="prio b">BAIXA</span></span></td></tr>
+    <tr><td>Professor · Desordeiro · Mestre-Ferreiro</td><td>+5% contra Grande · Médio · Pequeno</td><td><span data-class="sniper"><span class="prio m">DEPENDE</span></span><span data-class="mtk"><span class="prio a">ALTA</span> o Desordeiro (Médio: todo o Bio)</span></td></tr>
     <tr><td>Espiritualista</td><td>+5% contra Chefes</td><td><span class="prio m">MVPs</span></td></tr>
   </tbody></table></div>
 
   <details class="searchable" data-search="renascimento dimensional ullr freyja loki orbe valquiria 7 dias"><summary>Renascimento Dimensional</summary><div class="in"><ul>
-    <li>Requisito: <b>99/70 trans</b>. Custa 1 Orbe Dimensional (5 relíquias das Ordens Lendárias + 1.000.000 z).</li>
-    <li>Intervalo de 7 dias entre rituais. Cada anel tira 5% de EXP para sempre.</li>
-    <li>Caminhos: <b>Ullr</b> (DES, dano à distância), <b>Freyja</b> (SOR, crítico) e Loki (AGI, ASPD).</li>
+    <li>Requisito: <b>99/70 <span data-class="sniper">trans</span><span data-class="mtk">(o MTK entra como classe expandida)</span></b>. Custa 1 Orbe Dimensional (5 relíquias das Ordens Lendárias + 1.000.000 z).</li>
+    <li>Intervalo de 7 dias entre rituais. <span data-class="sniper">Cada anel tira 5% de EXP para sempre.</span><span data-class="mtk">Classe expandida perde mais EXP: −15% no 1º anel e −10% a cada anel seguinte, até −90%.</span></li>
+    <li>Caminhos: <span data-class="sniper"><b>Ullr</b> (DES, dano à distância), <b>Freyja</b> (SOR, crítico) e Loki (AGI, ASPD).</span><span data-class="mtk"><b>Thor</b> (FOR, corpo a corpo até +15%) e <b>Heimdall</b> (VIT, HP e resistência a todas as propriedades até +15%).</span></li><span data-class="mtk">
+    <li><b>O ritual remove as habilidades de platina</b>: aprenda o Milagre de novo na Sala VIP.</li></span>
     <li><b>O ritual apaga contratos e Ordens em andamento.</b> Entregue tudo antes.</li>
   </ul></div></details>
 </section>
@@ -1264,6 +1851,7 @@ tr.keep td{opacity:.55}
       <tr><td>61–80</td><td>Pessegueira <span class="loc">gon_dun01</span> → Bathory <span class="loc">alde_dun04</span></td><td>Arma contra Humanoide na Bathory</td></tr>
       <tr><td>81–99</td><td>Nepenthes <span class="loc">man_fild01</span> → Tengu <span class="loc">ama_dun03</span></td><td>O Tengu é Terra: <span class="tag fire">Fogo</span></td></tr>
     </tbody></table></div>
+    <p class="small" data-class="mtk">No MTK, procure mapas com bando: o Chute Aéreo pega 3×3 já no Taekwon, e com o Calor o farm rende mais quanto mais monstros encostam. As plantas do início batem de perto: use VIT e a <span class="tag fire">Brisa 4 · Fogo</span>.</p>
     <p class="small">Prefira a raça da Raça do Dia (+20% de EXP). Depois de 8.000 abates do mesmo monstro, a carta é garantida (<code>@bestiario</code>).</p>
   </div>
 
@@ -1272,10 +1860,12 @@ tr.keep td{opacity:.55}
       <tr><td>Mestra das Classes</td><td><span class="loc">prontera 158,193</span></td><td>Classe, renascer, Valquíria Dimensional</td></tr>
       <tr><td>Funcionário Edda</td><td><span class="loc">prontera 164,187</span></td><td>Grupo Éden</td></tr>
       <tr><td>Teleportador</td><td><span class="loc">prontera 145,191</span></td><td>Mapas e instâncias</td></tr>
-      <tr><td>Madame Carmine</td><td><span class="loc">prontera 196,219</span></td><td>Arco e Colar Rubi</td></tr>
+      <tr><td>Madame Carmine</td><td><span class="loc">prontera 196,219</span></td><td><span data-class="sniper">Arco</span><span data-class="mtk">Atadura</span> e Colar Rubi</td></tr>
       <tr><td>Rekenber</td><td><span class="loc">prontera 196,219</span></td><td>Espólios</td></tr>
-      <tr><td>Lady Safron</td><td><span class="loc">prontera 191,219</span></td><td>Arco e Colar Safira</td></tr>
+      <tr><td>Lady Safron</td><td><span class="loc">prontera 191,219</span></td><td><span data-class="sniper">Arco</span><span data-class="mtk">Atadura</span> e Colar Safira</td></tr>
       <tr><td>Encantador Dimensional</td><td><span class="loc">prontera 176,240</span></td><td>Encantamentos</td></tr>
+      <tr data-class="mtk"><td>Olivia</td><td><span class="loc">prontera 185,219</span></td><td>Atadura Celeste e Artefato Esmeralda</td></tr>
+      <tr data-class="mtk"><td>NPC de habilidades de platina</td><td>Sala VIP</td><td>Milagre</td></tr>
       <tr><td>Pedra Rúnica</td><td><span class="loc">prontera 116,185</span></td><td>Runas</td></tr>
       <tr><td>Armeiro Ulf · Refinador</td><td><span class="loc">moc_para01 21,35</span> · <span class="loc">19,35</span></td><td>Kit Aprimorável e refino</td></tr>
       <tr><td>Fragmento da Fenda · Loja Orc</td><td><span class="loc">gef_fild10 242,202</span> · <span class="loc">233,197</span></td><td>Batalha dos Orcs</td></tr>
@@ -1306,8 +1896,8 @@ tr.keep td{opacity:.55}
 
   <div class="sub" data-group="consulta" id="fontes">
     <div class="card searchable" data-search="fontes wiki">
-      <p>Dados da <a href="https://wiki.eddaworld.com.br/index.php/P%C3%A1gina_Principal" target="_blank" rel="noopener">Wiki do Edda</a> e de conferências feitas no jogo, revisados em 30/11/2026. O símbolo <span class="chk">⚠</span> marca o que ainda precisa ser conferido no jogo.</p>
-      <p class="small">Páginas principais: <a href="https://wiki.eddaworld.com.br/index.php/Trilha_do_Iniciante" target="_blank" rel="noopener">Trilha do Iniciante</a> · <a href="https://wiki.eddaworld.com.br/index.php/Armas_Prism%C3%A1ticas" target="_blank" rel="noopener">Armas Prismáticas</a> · <a href="https://wiki.eddaworld.com.br/index.php/Esp%C3%B3lios_Rekenber" target="_blank" rel="noopener">Espólios Rekenber</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_MVP" target="_blank" rel="noopener">Sistema MVP</a> · <a href="https://wiki.eddaworld.com.br/index.php/Batalha_dos_Orcs" target="_blank" rel="noopener">Batalha dos Orcs</a> · <a href="https://wiki.eddaworld.com.br/index.php/Invas%C3%A3o_ao_Aeroplano" target="_blank" rel="noopener">Invasão ao Aeroplano</a> · <a href="https://wiki.eddaworld.com.br/index.php/Thanatos_Corrompido" target="_blank" rel="noopener">Thanatos Corrompido</a> · <a href="https://wiki.eddaworld.com.br/index.php/Maldi%C3%A7%C3%A3o_de_Glastheim" target="_blank" rel="noopener">Maldição de Glastheim</a> · <a href="https://wiki.eddaworld.com.br/index.php/Curandeira" target="_blank" rel="noopener">Curandeira</a> · <a href="https://wiki.eddaworld.com.br/index.php/Minera%C3%A7%C3%A3o" target="_blank" rel="noopener">Mineração</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Progress%C3%A3o" target="_blank" rel="noopener">Sistema de Progressão</a> · <a href="https://wiki.eddaworld.com.br/index.php/Renascimento_Dimensional" target="_blank" rel="noopener">Renascimento Dimensional</a> · <a href="https://wiki.eddaworld.com.br/index.php/Informa%C3%A7%C3%B5es_do_Servidor" target="_blank" rel="noopener">Informações do Servidor</a></p>
+      <p>Dados da <a href="https://wiki.eddaworld.com.br/index.php/P%C3%A1gina_Principal" target="_blank" rel="noopener">Wiki do Edda</a> e de conferências feitas no jogo, revisados em 01/12/2026. O símbolo <span class="chk">⚠</span> marca o que ainda precisa ser conferido no jogo.</p>
+      <p class="small">Páginas principais: <a href="https://wiki.eddaworld.com.br/index.php/Trilha_do_Iniciante" target="_blank" rel="noopener">Trilha do Iniciante</a> · <a href="https://wiki.eddaworld.com.br/index.php/Balanceamento_de_Classes" target="_blank" rel="noopener">Balanceamento de Classes</a> · <a href="https://wiki.eddaworld.com.br/index.php/Equipamentos_Aprimor%C3%A1veis" target="_blank" rel="noopener">Equipamentos Aprimoráveis</a> · <a href="https://wiki.eddaworld.com.br/index.php/Equipamentos_Dimensionais" target="_blank" rel="noopener">Equipamentos Dimensionais</a> · <a href="https://wiki.eddaworld.com.br/index.php/Armas_Prism%C3%A1ticas" target="_blank" rel="noopener">Armas Prismáticas</a> · <a href="https://wiki.eddaworld.com.br/index.php/Esp%C3%B3lios_Rekenber" target="_blank" rel="noopener">Espólios Rekenber</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_MVP" target="_blank" rel="noopener">Sistema MVP</a> · <a href="https://wiki.eddaworld.com.br/index.php/Batalha_dos_Orcs" target="_blank" rel="noopener">Batalha dos Orcs</a> · <a href="https://wiki.eddaworld.com.br/index.php/Invas%C3%A3o_ao_Aeroplano" target="_blank" rel="noopener">Invasão ao Aeroplano</a> · <a href="https://wiki.eddaworld.com.br/index.php/Thanatos_Corrompido" target="_blank" rel="noopener">Thanatos Corrompido</a> · <a href="https://wiki.eddaworld.com.br/index.php/Maldi%C3%A7%C3%A3o_de_Glastheim" target="_blank" rel="noopener">Maldição de Glastheim</a> · <a href="https://wiki.eddaworld.com.br/index.php/Curandeira" target="_blank" rel="noopener">Curandeira</a> · <a href="https://wiki.eddaworld.com.br/index.php/Minera%C3%A7%C3%A3o" target="_blank" rel="noopener">Mineração</a> · <a href="https://wiki.eddaworld.com.br/index.php/Sistema_de_Progress%C3%A3o" target="_blank" rel="noopener">Sistema de Progressão</a> · <a href="https://wiki.eddaworld.com.br/index.php/Renascimento_Dimensional" target="_blank" rel="noopener">Renascimento Dimensional</a> · <a href="https://wiki.eddaworld.com.br/index.php/Informa%C3%A7%C3%B5es_do_Servidor" target="_blank" rel="noopener">Informações do Servidor</a></p>
     </div>
   </div>
 </section>
@@ -1317,11 +1907,23 @@ tr.keep td{opacity:.55}
 
 <script>
 (()=>{
- const KEY='edda-progressao-sniper-checks-v1';
+ const KEY='edda-progressao-sniper-checks-v1',CKEY='edda-classe';
  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
- const panels=$$('.panel'),tabs=$$('#tabs a'),stages=$$('.stage'),boxes=$$('input[data-task]');
+ const NAMES={sniper:'Atirador de Elite',mtk:'Mestre Taekwon'};
+ const DONE={sniper:'Agora: refino, Runas, Progressão de conta e Renascimento Dimensional.',mtk:'Agora: Atadura +9, Runas, Progressão de conta e Renascimento Dimensional (Thor).'};
+ // Equivalent sections between classes, so links in shared text keep working.
+ const ALIAS={s01:'m01',s02:'m02',s03:'m03',s04:'m07',s05:'m04',s06:'m05',s07:'m06','s07-encanto':'m06-encanto',s08:'m08',s09:'m09',
+   'e-resumo':'me-resumo','e-f1':'me-f1','e-f2':'me-f2','e-f3':'me-f3','e-f4':'me-f4','e-var':'me-build','e-build':'me-build',build:'me-build',fabricar:'me-build'};
+ const BACK={};Object.entries(ALIAS).forEach(([s,m])=>{if(!(m in BACK))BACK[m]=s});BACK.mbuild='e-build';
+ // Arrow element tags become the matching Brisa Leve level for the MTK.
+ const BRISA={'Fogo':'Brisa 4 · Fogo','Flecha de Fogo':'Brisa 4 · Fogo','Cristal':'Brisa 3 · Água','Vento':'Brisa 2 · Vento','Pedra':'Brisa 1 · Terra',
+   'Sombria':'Brisa 6 · Sombrio','Imaterial':'Brisa 5 · Fantasma','Prata':'Brisa 7 · Sagrado','Flecha de Prata':'Brisa 7 · Sagrado','Neutra':'Sem Brisa','Afiada':'Sem Brisa'};
+ const panels=$$('.panel'),tabs=$$('#tabs a'),allStages=$$('.stage'),allBoxes=$$('input[data-task]');
+ const tags=$$('.tag'),swaps=$$('[data-mtk]');
+ tags.forEach(t=>t.dataset.s=t.textContent);swaps.forEach(e=>e.dataset.s=e.textContent);
  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
- let current=null;
+ let cls='sniper',stages=[],boxes=[],current=null;
+ const inClass=el=>!el.closest(`[data-class]:not([data-class="${cls}"])`);
  const navLink=(g,id)=>$(`.subnav[data-group="${g}"] a[href="#${id}"]`);
 
  function showSub(el){
@@ -1332,17 +1934,26 @@ tr.keep td{opacity:.55}
  function showPanel(p){
    panels.forEach(x=>x.classList.toggle('on',x===p));
    tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p.id));
-   $$('.subnav',p).forEach(n=>{
-     const g=n.dataset.group;
-     if(!$(`.sub.on[data-group="${g}"]`,p)){
-       const def=g==='rota'?(current||stages[0]):$(`.sub[data-group="${g}"]`,p);
+   new Set($$('.subnav',p).map(n=>n.dataset.group)).forEach(g=>{
+     const on=$$(`.sub.on[data-group="${g}"]`,p).find(inClass);
+     if(!on){
+       const def=g==='rota'?(current||stages[0]):$$(`.sub[data-group="${g}"]`,p).find(inClass);
        if(def)showSub(def);
      }
    });
  }
+ function resolve(id){
+   let el=document.getElementById(id);
+   if(el&&!inClass(el)){
+     const alt=document.getElementById((cls==='mtk'?ALIAS:BACK)[id]);
+     el=alt&&inClass(alt)?alt:el.closest('.panel');
+   }
+   return el;
+ }
  function go(id){
    if(document.body.classList.contains('searching')){$('#search').value='';search('')}
-   const el=document.getElementById(id)||$('#inicio');
+   const el=resolve(id)||$('#inicio');
+   if(el.id&&id&&el.id!==id)history.replaceState(null,'','#'+el.id);
    const p=el.classList.contains('panel')?el:el.closest('.panel');
    const sub=el.classList.contains('sub')?el:el.closest('.sub');
    if(sub)showSub(sub);
@@ -1361,17 +1972,17 @@ tr.keep td{opacity:.55}
      if(!ok&&!current)current=s;
    });
    stages.forEach(s=>navLink('rota',s.id).classList.toggle('cur',s===current));
-   const done=boxes.filter(b=>b.checked).length,pct=Math.round(done/boxes.length*100);
+   const done=boxes.filter(b=>b.checked).length,pct=boxes.length?Math.round(done/boxes.length*100):0;
    $('#progressFill').style.width=pct+'%';
    $('#progressCaption').textContent=done+' de '+boxes.length+' tarefas · '+pct+'%';
    const ul=$('#hereTasks');ul.innerHTML='';
-   if(!current){$('#hereTitle').textContent='Rota concluída 🎉';$('#hereWhere').textContent='Agora: refino, Runas, Progressão de conta e Renascimento Dimensional.';$('#hereJump').href='#conta';return}
+   if(!current){$('#hereTitle').textContent='Rota concluída 🎉';$('#hereWhere').textContent=DONE[cls];$('#hereJump').href='#conta';return}
    $('#hereTitle').textContent=$('.s-num',current).textContent+' · '+$('h3',current).textContent;
    $('#hereWhere').textContent=$('.s-lv',current).textContent+' · '+($('.kv dd',current)?.textContent||'');
    $$('input[data-task]:not(:checked)',current).forEach(b=>{const li=document.createElement('li');li.textContent=b.nextElementSibling.textContent;ul.appendChild(li)});
    $('#hereJump').href='#'+current.id;
  }
- boxes.forEach(b=>{
+ allBoxes.forEach(b=>{
    b.checked=!!saved[b.dataset.task];b.closest('.check').classList.toggle('done',b.checked);
    b.addEventListener('change',()=>{
      saved[b.dataset.task]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
@@ -1379,9 +1990,9 @@ tr.keep td{opacity:.55}
    });
  });
  $('#resetChecks').addEventListener('click',()=>{
-   if(!confirm('Apagar todas as marcações deste navegador?'))return;
-   boxes.forEach(b=>{b.checked=false;b.closest('.check').classList.remove('done')});
-   saved={};try{localStorage.removeItem(KEY)}catch(e){};refresh();
+   if(!confirm('Apagar as marcações do '+NAMES[cls]+' neste navegador?'))return;
+   boxes.forEach(b=>{b.checked=false;b.closest('.check').classList.remove('done');delete saved[b.dataset.task]});
+   try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};refresh();
  });
  $$('.copy').forEach(btn=>{const label=btn.textContent;btn.addEventListener('click',async()=>{
    try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='Copiado!'}catch(e){btn.textContent='Erro'}
@@ -1394,7 +2005,8 @@ tr.keep td{opacity:.55}
    const q=norm(v.trim());
    document.body.classList.toggle('searching',!!q);
    items.forEach(el=>{
-     const rows=$$('tbody tr, .cmd',el);
+     if(!inClass(el))return;
+     const rows=$$('tbody tr, .cmd',el).filter(inClass);
      if(rows.length&&q){
        const rh=rows.map(r=>norm(r.textContent).includes(q));
        rows.forEach((r,i)=>r.classList.toggle('hidden',!rh[i]));
@@ -1407,13 +2019,34 @@ tr.keep td{opacity:.55}
      if(q&&hit)$$('details',el).concat(el.tagName==='DETAILS'?[el]:[]).forEach(d=>{if(norm(d.textContent).includes(q))d.open=true});
    });
    let any=false;
-   panels.forEach(p=>{const vis=!q||$$('.searchable',p).some(x=>!x.classList.contains('hidden'));p.classList.toggle('empty',!vis);any=any||vis});
+   panels.forEach(p=>{const vis=!q||$$('.searchable',p).some(x=>inClass(x)&&!x.classList.contains('hidden'));p.classList.toggle('empty',!vis);any=any||vis});
    $('#noResults').style.display=any?'none':'block';
-   if(!q){const h=location.hash.slice(1);const el=document.getElementById(h);showPanel(el?(el.classList.contains('panel')?el:el.closest('.panel')):$('#inicio'))}
+   if(!q){const el=resolve(location.hash.slice(1));showPanel(el?(el.classList.contains('panel')?el:el.closest('.panel')):$('#inicio'))}
  }
  $('#search').addEventListener('input',e=>search(e.target.value));
 
- refresh();
+ function setClass(c){
+   cls=NAMES[c]?c:'sniper';
+   document.body.dataset.cls=cls;
+   try{localStorage.setItem(CKEY,cls)}catch(e){}
+   $('#brandCls').textContent='· '+NAMES[cls];
+   document.title='Guia do '+NAMES[cls]+' | Edda World';
+   $$('#cls button').forEach(b=>{b.classList.toggle('on',b.dataset.cls===cls);b.setAttribute('aria-pressed',b.dataset.cls===cls)});
+   tags.forEach(t=>t.textContent=cls==='mtk'&&BRISA[t.dataset.s]||t.dataset.s);
+   swaps.forEach(e=>e.textContent=cls==='mtk'?e.dataset.mtk:e.dataset.s);
+   stages=allStages.filter(inClass);boxes=allBoxes.filter(b=>inClass(b)&&b.closest('.stage'));
+   refresh();
+ }
+ $$('#cls button').forEach(b=>b.addEventListener('click',()=>{
+   if(b.dataset.cls===cls)return;
+   setClass(b.dataset.cls);
+   const q=$('#search').value;
+   if(q)search(q);else go(location.hash.slice(1)||'inicio');
+ }));
+
+ let start=document.body.dataset.cls;
+ try{const u=new URLSearchParams(location.search).get('classe');if(NAMES[u])start=u}catch(e){}
+ setClass(start);
  go(location.hash.slice(1)||'inicio');
 })();
 </script>
